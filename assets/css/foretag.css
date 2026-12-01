@@ -916,4 +916,7 @@ html:not(.js-pa) .offer .o-utanjs,
   .offer .o-ref-logga img{filter:none !important;}
 }
 .offer .o-sumtot b{line-height:1.15;}
+@container (min-width: 1024px){
+  .offer .o-main > .ampy-testimonials{grid-row:3;}
+}
 .offer{width:100%;}
