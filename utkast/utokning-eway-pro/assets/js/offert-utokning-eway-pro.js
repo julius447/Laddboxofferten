@@ -58,7 +58,8 @@
     var takBiter=gtAvdrag<Math.floor(gtBrutto/2);
     var total=gtNetto+rot;
     $("prodSpec").textContent="+"+modOrd(n)+", +"+kwh(n*MODELL.modul_kwh)+" kWh";
-    $("calcModNamn").textContent="Batterimoduler, "+modOrd(n);
+    $("calcModNamn").textContent="Batterimoduler, +"+modOrd(n);
+    $("incSpec").textContent=n+" st \u00e0 "+kwh(MODELL.modul_kwh)+" kWh";
     $("calcGross").textContent=kr(modBrutto);
     var ovrigtGt=gtBrutto-modBrutto;
     $("calcGtRad").classList.toggle("dold", ovrigtGt<=0);
