@@ -1,0 +1,129 @@
+
+@font-face{
+  font-family:"AmpyOutfit";
+  src:url("/wp-content/uploads/ampy-fonts/Outfit-VariableFont_wght.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+.ampy-cert{
+  --ampy-cert-navy:#090b32;
+  --ampy-cert-teal:#5eb1bf;
+  --ampy-cert-pad-y:var(--apspace-xl,clamp(25px,calc(3.23cqw + 14.7px),56px));
+  --ampy-cert-pad-x:var(--apspace-xl,clamp(25px,calc(3.23cqw + 14.7px),56px));
+  --ampy-cert-card-h:113px;
+  position:relative;
+  overflow:hidden;                    
+  display:flex;
+  align-items:center;
+  padding:var(--ampy-cert-pad-y) var(--ampy-cert-pad-x);
+  margin:var(--space-l,clamp(30px,calc(30px + 0.0067 * (100cqw - 380px)),36px)) 0;
+  background-image:linear-gradient(90deg,var(--ampy-cert-navy),var(--ampy-cert-teal));
+  isolation:isolate;
+  font-family:"AmpyOutfit","Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;      
+  text-size-adjust:100%;
+}
+.ampy-cert,
+.ampy-cert *,
+.ampy-cert *::before,
+.ampy-cert *::after{box-sizing:border-box}
+.ampy-cert :where(h1,h2,h3,h4,p,figure,ul,ol){margin:0}
+.ampy-cert :where(img,svg){display:block;max-width:100%}
+.ampy-cert__marks{
+  list-style:none;
+  margin:0;
+  padding:0;
+  flex:1 1 0;
+  min-width:0;
+  max-width:492px;                    
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:var(--apspace-s,clamp(12.8px,calc(0.73cqw + 10.5px),19.8px));
+  row-gap:16px;
+}
+.ampy-cert__marks>li{display:flex}
+.ampy-cert__mark{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:var(--ampy-cert-card-h);
+  padding:16px 18px;
+  background:var(--white,#fff);
+  border-radius:var(--apradius-l,clamp(16px,calc(0.42cqw + 14.7px),20px));
+  text-decoration:none;
+  box-shadow:0 2px 10px rgba(9,11,50,.10),
+             0 12px 34px rgba(9,11,50,.10),
+             inset 0 0 0 1px rgba(9,11,50,.07);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .ampy-cert__mark:hover{
+    transform:translateY(-2px);
+    box-shadow:0 4px 14px rgba(9,11,50,.13), 0 18px 44px rgba(9,11,50,.14);
+  }
+}
+.ampy-cert__mark{scroll-margin-block:96px}
+.ampy-cert__mark:focus-visible{
+  transform:translateY(-2px);
+  outline:3px solid #fff;
+  outline-offset:3px;
+  box-shadow:0 0 0 6px var(--ampy-cert-navy),
+             0 4px 14px rgba(9,11,50,.13), 0 18px 44px rgba(9,11,50,.14);
+}
+.ampy-cert__mark:focus{
+  outline:3px solid #fff;
+  outline-offset:3px;
+  box-shadow:0 0 0 6px var(--ampy-cert-navy),
+             0 4px 14px rgba(9,11,50,.13), 0 18px 44px rgba(9,11,50,.14);
+}
+.ampy-cert__mark:focus:not(:focus-visible){
+  outline:none;
+  box-shadow:0 2px 10px rgba(9,11,50,.10),
+             0 12px 34px rgba(9,11,50,.10),
+             inset 0 0 0 1px rgba(9,11,50,.07);
+}
+.ampy-cert__mark img{
+  width:auto;
+  max-width:100%;
+  height:var(--ampy-cert-lh);
+  object-fit:contain;
+}
+.ampy-cert__mark--in   {--ampy-cert-lh:35px}   
+.ampy-cert__mark--esv  {--ampy-cert-lh:70px}   
+.ampy-cert__mark--id06 {--ampy-cert-lh:43px}   
+.ampy-cert__mark--th   {--ampy-cert-lh:28px}   
+@container (max-width:900px){
+  .ampy-cert{
+    --ampy-cert-pad-y:var(--apspace-2xl,clamp(31.3px,calc(4.99cqw + 15.3px),79.2px));
+    --ampy-cert-card-h:96px;
+    background-image:linear-gradient(180deg,
+      var(--ampy-cert-navy) 0%,
+      var(--ampy-cert-navy) 34%,
+      var(--ampy-cert-teal) 100%);
+  }
+  .ampy-cert__marks{
+    flex:none;
+    width:100%;
+    max-width:492px;
+    margin-left:auto;margin-right:auto;
+    gap:16px;                          
+  }
+  .ampy-cert__mark{padding:12px 14px}
+  .ampy-cert__mark--in   {--ampy-cert-lh:25px}
+  .ampy-cert__mark--esv  {--ampy-cert-lh:56px}
+  .ampy-cert__mark--id06 {--ampy-cert-lh:30px}
+  .ampy-cert__mark--th   {--ampy-cert-lh:20px}
+}
+@container (max-width:389px){
+  .ampy-cert{--ampy-cert-pad-x:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ampy-cert__mark{transition:none}
+  .ampy-cert__mark:hover{transform:none}
+  .ampy-cert__mark:focus-visible{transform:none}
+}
+.offer .ampy-cert__marks{margin-left:auto;margin-right:auto;}
+.offer .ampy-cert__marks{margin:0;}
