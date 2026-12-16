@@ -57,6 +57,8 @@
     var takBiter=gtAvdrag<Math.floor(gtBrutto/2);
     var total=gtNetto+rot;
     $("prodSpec").textContent="+"+modOrd(n)+", +"+kwh(n*MODELL.modul_kwh)+" kWh";
+    var valdRad=document.querySelector('input[name="moduler"]:checked');
+    if(valdRad) $("prodKwh").textContent=kr(+valdRad.getAttribute("data-kwhpris"))+" per kWh, monterat";
     $("calcModNamn").textContent="Moduler och montering, +"+modOrd(n);
     $("incSpec").textContent=n+" st \u00e0 "+kwh(MODELL.modul_kwh)+" kWh";
     $("calcGross").textContent=kr(modBrutto);
@@ -91,6 +93,12 @@
     $("sumBrutto").textContent=kr(gtBrutto+rot);
     $("barTotal").textContent=kr(total);
     $("barBrutto").textContent=kr(gtBrutto+rot);
+    if(document.querySelector(".offer.o-b")){
+      ["calcNet","sumTotal"].forEach(function(id){
+        var el=$(id), t=el.textContent.replace(/ kr$/,"");
+        el.textContent=t+" "; var k=document.createElement("small"); k.textContent="kr"; el.appendChild(k);
+      });
+    }
     rensningsknappar();
   }
   document.querySelectorAll('input[name="moduler"], input[name="elcentralpkg"], input[name="laddboxpkg"], input.add').forEach(function(i){
