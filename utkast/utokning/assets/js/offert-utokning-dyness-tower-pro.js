@@ -3,13 +3,12 @@
   var kr=function(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" kr"; };
   var $=function(i){ return document.getElementById(i); };
   var val=function(n){ var e=document.querySelector('input[name="'+n+'"]:checked'); return e?e.value:"0"; };
-  var MODELL={"id": "eway-pro", "namn": "Eway Pro", "modul_kwh": 9.22, "modul_brutto": 14562, "max": 5, "forval": 1};
+  var MODELL={"id": "dyness-tower-pro", "namn": "Dyness Tower Pro", "modul_kwh": 3.84, "modul_brutto": 17500, "max": 4, "forval": 1};
   var POTT=100000;
   var PERSONER=2;
   var GRANNRABATT=3000;
   var CEN={"5900": "Byte av elcentral, liten central", "9750": "Byte av elcentral, medel central", "17250": "Byte av elcentral, stor central"};
   var LBP={"4450": "Laddbox Bas, Zaptec Go", "5740": "Laddbox Plus, Zaptec Go", "9170": "Laddbox Premium, Zaptec Go"};
-  var FAST={"rad": "Montering, driftsättning och frakt", "saknas": "Pris saknas"};
   function netto(b){ return b - Math.min(Math.floor(b/2), POTT); }
   function kwh(v){ return String(Math.round(v*100)/100).replace(".",","); }
   function modOrd(n){ return n+(n===1?" modul":" moduler"); }
@@ -58,7 +57,7 @@
     var takBiter=gtAvdrag<Math.floor(gtBrutto/2);
     var total=gtNetto+rot;
     $("prodSpec").textContent="+"+modOrd(n)+", +"+kwh(n*MODELL.modul_kwh)+" kWh";
-    $("calcModNamn").textContent="Batterimoduler, +"+modOrd(n);
+    $("calcModNamn").textContent="Moduler och montering, +"+modOrd(n);
     $("incSpec").textContent=n+" st \u00e0 "+kwh(MODELL.modul_kwh)+" kWh";
     $("calcGross").textContent=kr(modBrutto);
     var ovrigtGt=gtBrutto-modBrutto;
@@ -74,7 +73,6 @@
     $("calcNet").textContent=kr(total);
     var gtRader=netto(modBrutto);
     var rows='<div class="o-sumrow"><span>'+MODELL.namn+', +'+modOrd(n)+' (+'+kwh(n*MODELL.modul_kwh)+' kWh)</span><span class="kr">'+kr(netto(modBrutto))+'</span></div>';
-    rows+='<div class="o-sumrow sub"><span>'+FAST.rad+'</span><span>'+FAST.saknas+'</span></div>';
     valda.forEach(function(v){
       var p = v.rot ? v.pris : netto(v.brutto);
       if(!v.rot) gtRader += p;
