@@ -1119,7 +1119,7 @@ html:not(.js-pa) .offer .o-utanjs,
 .offer.o-b .o-opts--moduler .o-opt:has(input:checked){background:var(--dimma);box-shadow:inset 3px 0 0 var(--ek);}
 .offer.o-b .o-modbild{background:transparent;width:76px;height:92px;padding:0;}
 .offer.o-b .o-opt:has(input:checked) .o-modbild{background:transparent;}
-.offer.o-b .o-opts--moduler .o-opt .txt b{font-weight:500;font-size:17px;line-height:24px;color:var(--kol);}
+.offer.o-b .o-opts--moduler .o-opt .txt b{font-weight:500;font-size:20px;line-height:28px;letter-spacing:-.01em;color:var(--kol);}
 .offer.o-b .o-opts--moduler .o-opt .txt span{font-size:15px;line-height:24px;color:var(--sten);}
 .offer.o-b .o-opts--moduler .o-opt .amt{font-weight:400;font-size:20px;line-height:28px;color:var(--skog);letter-spacing:-.01em;}
 .offer.o-b .o-perkwh{font-size:13px;line-height:20px;color:var(--ek);font-weight:500;}
@@ -1226,5 +1226,16 @@ html:not(.js-pa) .offer .o-utanjs,
   .offer.o-b .o-vet{align-items:center;}
   .offer.o-b .o-vet__bild{height:380px;min-height:0;padding:0;overflow:visible;justify-content:center;}
   .offer.o-b .o-vet__bild img{width:auto;height:100%;max-width:none;flex:none;}
+}
+@container (max-width: 711.98px){
+  .offer .o-opts--moduler .o-opt{grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"bild txt" "bild amt" "bild kwh";grid-template-rows:auto auto auto;align-content:center;row-gap:0;}
+  .offer .o-opts--moduler .o-opt .txt{align-self:end;}
+  .offer .o-opts--moduler .o-opt .amt{align-self:auto;text-align:left;margin-top:var(--s1);
+    font-size:15px;line-height:24px;font-weight:600;}
+  .offer .o-perkwh{align-self:start;text-align:left;}
+  .offer.o-b .o-opts--moduler .o-opt{grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"bild txt mark" "bild amt mark" "bild kwh mark";}
+  .offer.o-b .o-opts--moduler .o-opt .amt{font-size:17px;line-height:24px;font-weight:400;}
 }
 .offer{width:100%;}
