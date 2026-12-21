@@ -1,0 +1,262 @@
+/* Ampy 1.0.0 beta. Byggd av build/bygg.py ur tokens/ampy.tokens.json. Ändra inte här.
+   Ladda tillgangar/typsnitt/typsnitt.css först. */
+:root {
+  --ampy-farg-skog: #203d25;
+  --ampy-farg-djupskog: #14291a;
+  --ampy-farg-sno: #f7f8f5;
+  --ampy-farg-dimma: #ebefea;
+  --ampy-farg-ek: #7a5a3e;
+  --ampy-farg-ljusek: #c4a27d;
+  --ampy-farg-rokek: #4a3527;
+  --ampy-farg-lavgra: #b2c3b2;
+  --ampy-farg-mossa: #3d5742;
+  --ampy-farg-kol: #17201a;
+  --ampy-farg-sten: #4d5a50;
+  --ampy-farg-linje-ljus: #d5dbd4;
+  --ampy-farg-linje-dimma: #cbd3ca;
+  --ampy-farg-frost: #e1ebe2;
+  --ampy-farg-vit: #ffffff;
+  --ampy-farg-ok-ljus: #2e7d46;
+  --ampy-farg-varning-ljus: #8f5a00;
+  --ampy-farg-fel-ljus: #b3261e;
+  --ampy-farg-ok-mork: #80dd8f;
+  --ampy-farg-varning-mork: #f3c264;
+  --ampy-farg-fel-mork: #f47c6b;
+  --ampy-roll-skog-yta: var(--ampy-farg-skog);
+  --ampy-roll-skog-yta-djup: var(--ampy-farg-djupskog);
+  --ampy-roll-skog-text: var(--ampy-farg-sno);
+  --ampy-roll-skog-text-dampad: var(--ampy-farg-lavgra);
+  --ampy-roll-skog-linje: var(--ampy-farg-mossa);
+  --ampy-roll-skog-streck: var(--ampy-farg-ljusek);
+  --ampy-roll-skog-knapp: var(--ampy-farg-sno);
+  --ampy-roll-skog-knapp-text: var(--ampy-farg-skog);
+  --ampy-roll-skog-knapp-hover: var(--ampy-farg-vit);
+  --ampy-roll-skog-knapp-tryck: var(--ampy-farg-frost);
+  --ampy-roll-skog-fokus: var(--ampy-farg-sno);
+  --ampy-roll-sno-yta: var(--ampy-farg-sno);
+  --ampy-roll-sno-rubrik: var(--ampy-farg-skog);
+  --ampy-roll-sno-text: var(--ampy-farg-kol);
+  --ampy-roll-sno-text-dampad: var(--ampy-farg-sten);
+  --ampy-roll-sno-linje: var(--ampy-farg-linje-ljus);
+  --ampy-roll-sno-ruta: var(--ampy-farg-vit);
+  --ampy-roll-sno-ruta-kant: var(--ampy-farg-linje-ljus);
+  --ampy-roll-sno-vald: var(--ampy-farg-ek);
+  --ampy-roll-sno-lage: var(--ampy-farg-dimma);
+  --ampy-roll-sno-streck: var(--ampy-farg-ek);
+  --ampy-roll-sno-etikett: var(--ampy-farg-ek);
+  --ampy-roll-sno-knapp: var(--ampy-farg-skog);
+  --ampy-roll-sno-knapp-text: var(--ampy-farg-sno);
+  --ampy-roll-sno-knapp-hover: var(--ampy-farg-djupskog);
+  --ampy-roll-sno-falt-kant: var(--ampy-farg-sten);
+  --ampy-roll-sno-fokus: var(--ampy-farg-skog);
+  --ampy-roll-ek-yta: var(--ampy-farg-ek);
+  --ampy-roll-ek-text: var(--ampy-farg-sno);
+  --ampy-roll-ek-text-dampad: var(--ampy-farg-sno);
+  --ampy-roll-ek-linje: var(--ampy-farg-ljusek);
+  --ampy-roll-ek-knapp: var(--ampy-farg-sno);
+  --ampy-roll-ek-knapp-text: var(--ampy-farg-skog);
+  --ampy-roll-ek-knapp-hover: var(--ampy-farg-vit);
+  --ampy-roll-ek-fokus: var(--ampy-farg-sno);
+  --ampy-typsnitt-serif: 'Instrument Serif', Georgia, serif;
+  --ampy-typsnitt-sans: 'Geist', Arial, Helvetica, sans-serif;
+  --ampy-vikt-serif: 400;
+  --ampy-vikt-brod: 400;
+  --ampy-vikt-medium: 500;
+  --ampy-vikt-h3: 600;
+  --ampy-vikt-latt: 300;
+  --ampy-text-dator-h1: 96px;
+  --ampy-text-dator-h2: 56px;
+  --ampy-text-dator-h3: 24px;
+  --ampy-text-dator-ingress: 21px;
+  --ampy-text-dator-brod: 18px;
+  --ampy-text-dator-knapp: 17px;
+  --ampy-text-dator-liten: 15px;
+  --ampy-text-dator-etikett: 13px;
+  --ampy-text-dator-pris: 72px;
+  --ampy-text-dator-pris-kr: 28px;
+  --ampy-text-mobil-h1: 44px;
+  --ampy-text-mobil-h2: 34px;
+  --ampy-text-mobil-h3: 20px;
+  --ampy-text-mobil-ingress: 18px;
+  --ampy-text-mobil-brod: 17px;
+  --ampy-text-mobil-knapp: 17px;
+  --ampy-text-mobil-liten: 15px;
+  --ampy-text-mobil-etikett: 13px;
+  --ampy-text-mobil-pris: 56px;
+  --ampy-text-mobil-pris-kr: 22px;
+  --ampy-text-annons-rubrik: 176px;
+  --ampy-text-annons-pris: 136px;
+  --ampy-text-annons-pris-kampanj: 312px;
+  --ampy-text-annons-text: 30px;
+  --ampy-text-annons-liten: 28px;
+  --ampy-text-annons-knapp: 36px;
+  --ampy-radavstand-h1: 1;
+  --ampy-radavstand-h2: 1.08;
+  --ampy-radavstand-h3: 1.3;
+  --ampy-radavstand-ingress: 1.5;
+  --ampy-radavstand-brod: 1.55;
+  --ampy-sparrning-rubrik: -0.01em;
+  --ampy-sparrning-pris: -0.02em;
+  --ampy-sparrning-etikett: 0.08em;
+  --ampy-avstand-4: 4px;
+  --ampy-avstand-8: 8px;
+  --ampy-avstand-12: 12px;
+  --ampy-avstand-16: 16px;
+  --ampy-avstand-24: 24px;
+  --ampy-avstand-32: 32px;
+  --ampy-avstand-48: 48px;
+  --ampy-avstand-64: 64px;
+  --ampy-avstand-96: 96px;
+  --ampy-avstand-128: 128px;
+  --ampy-marginal-dator: 64px;
+  --ampy-marginal-mobil: 24px;
+  --ampy-marginal-annons: 64px;
+  --ampy-radie-rak: 0;
+  --ampy-radie-mjuk: 8px;
+  --ampy-radie-mjuk-annons: 16px;
+  --ampy-radie-rund: 999px;
+  --ampy-radie-knapp: var(--ampy-radie-rund);
+  --ampy-matt-knapp-hojd: 56px;
+  --ampy-matt-knapp-hojd-meny: 48px;
+  --ampy-matt-knapp-hojd-meny-mobil: 44px;
+  --ampy-matt-knapp-hojd-annons: 96px;
+  --ampy-matt-falt-hojd: 56px;
+  --ampy-matt-klickyta-minst: 44px;
+  --ampy-matt-harlinje: 1px;
+  --ampy-matt-harlinje-annons: 1.5px;
+  --ampy-matt-vald-kant: 2px;
+  --ampy-matt-knapp-fran-horn: 24px;
+  --ampy-matt-streck-bredd: 64px;
+  --ampy-matt-streck-hojd: 3px;
+  --ampy-matt-fokusring: 2px;
+  --ampy-matt-innehall-max: 1312px;
+  --ampy-matt-sektion-tat-mobil: 48px;
+  --ampy-matt-sektion-tat-dator: 64px;
+  --ampy-matt-sektion-normal-mobil: 64px;
+  --ampy-matt-sektion-normal-dator: 96px;
+  --ampy-matt-sektion-stor-mobil: 64px;
+  --ampy-matt-sektion-stor-dator: 128px;
+  --ampy-matt-pil-flytt: 4px;
+  --ampy-matt-tryck-ned: 1px;
+  --ampy-matt-under-knapp: 8px;
+  --ampy-tid-snabb: 160ms;
+  --ampy-tid-lugn: 240ms;
+  --ampy-tid-tak: 300ms;
+  --ampy-kurva-ut: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Ytor. Sätt klassen på sektionen, så får allt i den rätt färger. */
+.ampy-skog, .ampy-djupskog { background: var(--ampy-roll-skog-yta); color: var(--ampy-roll-skog-text);
+  --a-rubrik: var(--ampy-roll-skog-text); --a-dampad: var(--ampy-roll-skog-text-dampad); --a-linje: var(--ampy-roll-skog-linje); --a-streck: var(--ampy-roll-skog-streck); --a-etikett: var(--ampy-roll-skog-text-dampad);
+  --a-knapp: var(--ampy-roll-skog-knapp); --a-knapp-text: var(--ampy-roll-skog-knapp-text); --a-knapp-hover: var(--ampy-roll-skog-knapp-hover); --a-knapp-tryck: var(--ampy-roll-skog-knapp-tryck); --a-fokus: var(--ampy-roll-skog-fokus); }
+.ampy-djupskog { background: var(--ampy-roll-skog-yta-djup); }
+.ampy-sno { background: var(--ampy-roll-sno-yta); color: var(--ampy-roll-sno-text);
+  --a-rubrik: var(--ampy-roll-sno-rubrik); --a-dampad: var(--ampy-roll-sno-text-dampad); --a-linje: var(--ampy-roll-sno-linje); --a-streck: var(--ampy-roll-sno-streck); --a-etikett: var(--ampy-roll-sno-etikett);
+  --a-knapp: var(--ampy-roll-sno-knapp); --a-knapp-text: var(--ampy-roll-sno-knapp-text); --a-knapp-hover: var(--ampy-roll-sno-knapp-hover); --a-knapp-tryck: var(--ampy-roll-sno-knapp-hover); --a-fokus: var(--ampy-roll-sno-fokus); }
+/* Ek-sektionen: en hel sektion i Relief, Ådring eller Årsringar på Ek, högst en per sida.
+   <section class="ampy-ek" style="background-image:url(relief-ek.jpg)">. Aldrig hero, formulär eller sidfot, aldrig kant i kant med Skog. */
+.ampy-ek { background: var(--ampy-roll-ek-yta) center/cover; color: var(--ampy-roll-ek-text);
+  --a-rubrik: var(--ampy-roll-ek-text); --a-dampad: var(--ampy-roll-ek-text-dampad); --a-linje: var(--ampy-roll-ek-linje); --a-streck: var(--ampy-roll-ek-linje); --a-etikett: var(--ampy-roll-ek-text);
+  --a-knapp: var(--ampy-roll-ek-knapp); --a-knapp-text: var(--ampy-roll-ek-knapp-text); --a-knapp-hover: var(--ampy-roll-ek-knapp-hover); --a-knapp-tryck: var(--ampy-roll-ek-knapp-hover); --a-fokus: var(--ampy-roll-ek-fokus); }
+/* Ingen mintgrön yta. Dimma är bara ett läge (hovring, laddar, inaktivt), aldrig en sektion eller ruta. */
+
+/* Bredd och sektionsluft (beslut 17 december, p11). Innehållet slutar växa vid 1312 px: över 1440 växer bara marginalen.
+   Tre nivåer luft: tät när samma ämne fortsätter, normal vid nytt ämne, stor efter första skärmen och före sista formuläret. */
+.ampy-behallare { width: 100%; max-width: calc(var(--ampy-matt-innehall-max) + 2 * var(--ampy-marginal-mobil)); margin-inline: auto; padding-inline: var(--ampy-marginal-mobil); }
+.ampy-sektion { padding-block: clamp(var(--ampy-matt-sektion-normal-mobil), 6.7vw, var(--ampy-matt-sektion-normal-dator)); }
+.ampy-sektion--tat { padding-block: clamp(var(--ampy-matt-sektion-tat-mobil), 4.4vw, var(--ampy-matt-sektion-tat-dator)); }
+.ampy-sektion--stor { padding-block: clamp(var(--ampy-matt-sektion-stor-mobil), 8.9vw, var(--ampy-matt-sektion-stor-dator)); }
+
+/* Fyra bildformat, alltid med fast förhållande. Ingen zoom vid hovring. */
+.ampy-bild { display: block; width: 100%; object-fit: cover; }
+.ampy-bild--1x1 { aspect-ratio: 1 / 1; } .ampy-bild--4x5 { aspect-ratio: 4 / 5; } .ampy-bild--3x2 { aspect-ratio: 3 / 2; } .ampy-bild--16x9 { aspect-ratio: 16 / 9; }
+
+/* Text */
+.ampy-h1, .ampy-h2 { font-family: var(--ampy-typsnitt-serif); font-weight: 400; letter-spacing: var(--ampy-sparrning-rubrik); color: var(--a-rubrik); text-wrap: balance; margin: 0; }
+.ampy-h1 { font-size: var(--ampy-text-mobil-h1); line-height: var(--ampy-radavstand-h1); }
+.ampy-h2 { font-size: var(--ampy-text-mobil-h2); line-height: var(--ampy-radavstand-h2); }
+.ampy-h3 { font-family: var(--ampy-typsnitt-sans); font-weight: var(--ampy-vikt-h3); font-size: var(--ampy-text-mobil-h3); line-height: var(--ampy-radavstand-h3); letter-spacing: -0.01em; margin: 0; }
+.ampy-ingress { font-size: var(--ampy-text-mobil-ingress); line-height: var(--ampy-radavstand-ingress); color: var(--a-dampad); max-width: 30em; }
+.ampy-brod { font-family: var(--ampy-typsnitt-sans); font-size: var(--ampy-text-mobil-brod); line-height: var(--ampy-radavstand-brod); max-width: 34em; }
+.ampy-etikett { font-size: var(--ampy-text-dator-etikett); font-weight: 500; letter-spacing: var(--ampy-sparrning-etikett); text-transform: uppercase; color: var(--a-etikett); }
+.ampy-streck { display: block; width: var(--ampy-matt-streck-bredd); height: var(--ampy-matt-streck-hojd); background: var(--a-streck); border: 0; }
+
+/* Pris: <p class="ampy-pris">5&nbsp;890<small>kr</small></p> */
+.ampy-pris { display: flex; align-items: baseline; gap: 8px; margin: 0; padding-top: 32px; border-top: 1px solid var(--a-rubrik); font-family: var(--ampy-typsnitt-sans); font-weight: 400; font-size: var(--ampy-text-mobil-pris); line-height: .9; letter-spacing: var(--ampy-sparrning-pris); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; color: var(--a-rubrik); }
+.ampy-pris small { font-size: var(--ampy-text-mobil-pris-kr); letter-spacing: 0; }
+.ampy-prisrad { font-size: 15px; line-height: 1.5; color: var(--a-dampad); margin: 12px 0 0; }
+
+/* Knapp */
+.ampy-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: var(--ampy-matt-knapp-hojd); padding: 0 32px; border: 0; border-radius: var(--ampy-radie-rund); font: 500 17px/1 var(--ampy-typsnitt-sans); background: var(--a-knapp); color: var(--a-knapp-text); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--ampy-tid-snabb) var(--ampy-kurva-ut); }
+.ampy-knapp:hover, .ampy-knapp.ar-hover { background: var(--a-knapp-hover); }
+.ampy-knapp:active, .ampy-knapp.ar-tryck { background: var(--a-knapp-tryck); transform: translateY(var(--ampy-matt-tryck-ned)); }
+/* Pilen: <span class="ampy-pil" aria-hidden="true">&rarr;</span>. Den rör sig 4 px vid hovring. Ingen skugga, inget lyft, ingen skalning. */
+.ampy-pil { display: inline-block; transition: transform var(--ampy-tid-snabb) var(--ampy-kurva-ut); }
+.ampy-knapp:hover .ampy-pil, .ampy-knapp.ar-hover .ampy-pil, .ampy-lank:hover .ampy-pil { transform: translateX(var(--ampy-matt-pil-flytt)); }
+/* Raden under knappen: "Vi ringer dig inom en timme, vardagar 7 till 17." Bara under Få offert och formulärets knapp. */
+.ampy-under { margin: var(--ampy-matt-under-knapp) 0 0; font: 400 15px/1.4 var(--ampy-typsnitt-sans); color: var(--a-dampad); }
+.ampy-knapp:focus-visible, .ampy-knapp.ar-fokus, .ampy-lank:focus-visible { outline: var(--ampy-matt-fokusring) solid var(--a-fokus); outline-offset: 3px; }
+.ampy-knapp[disabled], .ampy-knapp.ar-inaktiv { background: var(--a-linje); color: var(--a-dampad); cursor: default; }
+.ampy-knapp--ram { background: transparent; color: var(--a-rubrik); box-shadow: inset 0 0 0 1px currentColor; }
+.ampy-knapp--ram:hover { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+.ampy-lank { color: var(--a-rubrik); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--a-streck); padding-bottom: 4px; }
+
+/* Fält */
+.ampy-falt { display: block; font-family: var(--ampy-typsnitt-sans); }
+.ampy-falt > span { display: block; font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+.ampy-falt input { width: 100%; height: var(--ampy-matt-falt-hojd); padding: 0 16px; font: 400 17px/1 var(--ampy-typsnitt-sans); color: var(--ampy-farg-kol); background: var(--ampy-farg-sno); border: 1px solid var(--ampy-roll-sno-falt-kant); border-radius: 0; }
+.ampy-falt input::placeholder { color: var(--ampy-farg-sten); opacity: 1; }
+.ampy-falt input:focus, .ampy-falt.ar-fokus input { outline: 0; border-color: var(--ampy-farg-skog); box-shadow: inset 0 0 0 1px var(--ampy-farg-skog); }
+.ampy-falt.ar-fel input { border-color: var(--ampy-farg-fel-ljus); box-shadow: inset 0 0 0 1px var(--ampy-farg-fel-ljus); }
+.ampy-falt em { display: flex; gap: 8px; font-style: normal; font-size: 15px; line-height: 1.4; color: var(--ampy-farg-fel-ljus); margin-top: 8px; }
+
+/* Lista över vad som ingår */
+.ampy-lista { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--a-linje); font-size: var(--ampy-text-mobil-brod); }
+.ampy-lista li { display: flex; gap: 16px; padding: 16px 0; margin: 0; border-top: 1px solid var(--a-linje); }
+.ampy-lista li::before { content: "+"; color: var(--a-streck); width: 12px; }
+
+/* Ruta: lyfter en grupp på Snö. Vit, 1 px Linje, mjuk radie. Aldrig ram i ram: inuti delar vi med hårlinjer. */
+.ampy-ruta { padding: 24px; background: var(--ampy-roll-sno-ruta); color: var(--ampy-roll-sno-text); border-radius: var(--ampy-radie-mjuk); box-shadow: inset 0 0 0 1px var(--ampy-roll-sno-ruta-kant); }
+
+/* Valruta: <label class="ampy-valruta"><input type="radio" name="x"><span class="ampy-bock"></span>...</label>
+   Vald ruta får 2 px Ek och den bruna bocken. Ingen fyllning, och priset byter inte färg. */
+.ampy-valruta { position: relative; display: block; padding: 24px; background: var(--ampy-roll-sno-ruta); color: var(--ampy-roll-sno-text); border-radius: var(--ampy-radie-mjuk); box-shadow: inset 0 0 0 1px var(--ampy-roll-sno-ruta-kant); cursor: pointer; transition: box-shadow var(--ampy-tid-snabb) var(--ampy-kurva-ut); }
+.ampy-valruta:hover { box-shadow: inset 0 0 0 1px var(--ampy-roll-sno-text-dampad); }
+.ampy-valruta.ar-vald, .ampy-valruta:has(input:checked) { box-shadow: inset 0 0 0 var(--ampy-matt-vald-kant) var(--ampy-roll-sno-vald); }
+.ampy-valruta:has(input:focus-visible) { outline: var(--ampy-matt-fokusring) solid var(--ampy-roll-sno-fokus); outline-offset: 3px; }
+.ampy-valruta input { position: absolute; opacity: 0; pointer-events: none; }
+.ampy-bock { position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; border-radius: var(--ampy-radie-rund); box-shadow: inset 0 0 0 1.5px var(--ampy-roll-sno-text-dampad); }
+.ampy-bock.ar-vald, .ar-vald > .ampy-bock, :checked ~ .ampy-bock, .ampy-upplysning::before { background: var(--ampy-roll-sno-vald); box-shadow: none; }
+.ampy-bock.ar-vald::after, .ar-vald > .ampy-bock::after, :checked ~ .ampy-bock::after, .ampy-upplysning::after { content: ""; position: absolute; left: 9px; top: 5px; width: 5px; height: 10px; border: solid var(--ampy-farg-sno); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ampy-skog .ampy-bock.ar-vald, .ampy-skog .ar-vald > .ampy-bock { background: var(--ampy-farg-ljusek); }
+
+/* Upplysning: en rad mellan två hårlinjer med bocken före. Ingen ruta och ingen fyllning. */
+.ampy-upplysning { position: relative; padding: 16px 0 16px 40px; border-top: 1px solid var(--a-linje); border-bottom: 1px solid var(--a-linje); }
+.ampy-upplysning::before { content: ""; position: absolute; left: 0; top: 16px; width: 24px; height: 24px; border-radius: var(--ampy-radie-rund); }
+.ampy-upplysning::after { left: 9px; top: 21px; }
+.ampy-upplysning b { display: block; font-weight: 500; }
+.ampy-upplysning p { margin: 4px 0 0; color: var(--a-dampad); }
+
+/* Skugga bara på det som ligger ovanpå sidan: fäst meny, rullgardin, dialog och en frilagd produkt. Aldrig på kort, rutor eller knappar. */
+.ampy-ovanpa { box-shadow: 0 1px 2px rgba(23, 32, 26, .08), 0 12px 32px rgba(23, 32, 26, .12); }
+
+/* Frågor och svar, byggd på <details> */
+.ampy-fraga { border-top: 1px solid var(--a-linje); }
+.ampy-fraga:last-of-type { border-bottom: 1px solid var(--a-linje); }
+.ampy-fraga summary { display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; font-weight: 500; cursor: pointer; list-style: none; }
+.ampy-fraga summary::-webkit-details-marker { display: none; }
+.ampy-fraga summary::after { content: "+"; font-weight: 400; color: var(--a-streck); }
+.ampy-fraga[open] summary::after { content: "\2212"; }
+.ampy-fraga p { margin: 0 0 24px; color: var(--a-dampad); max-width: 34em; }
+
+@media (min-width: 768px) {
+  .ampy-h1 { font-size: clamp(64px, 6.7vw, var(--ampy-text-dator-h1)); }
+  .ampy-h2 { font-size: clamp(44px, 3.9vw, var(--ampy-text-dator-h2)); }
+  .ampy-h3 { font-size: var(--ampy-text-dator-h3); }
+  .ampy-ingress { font-size: var(--ampy-text-dator-ingress); }
+  .ampy-brod, .ampy-lista { font-size: var(--ampy-text-dator-brod); }
+  .ampy-pris { font-size: var(--ampy-text-dator-pris); }
+  .ampy-pris small { font-size: var(--ampy-text-dator-pris-kr); }
+  .ampy-behallare { max-width: calc(var(--ampy-matt-innehall-max) + 2 * var(--ampy-marginal-dator)); padding-inline: var(--ampy-marginal-dator); }
+}
+@media (prefers-reduced-motion: reduce) { .ampy-knapp, .ampy-valruta, .ampy-pil { transition: none; } .ampy-knapp:active, .ampy-knapp:hover .ampy-pil, .ampy-lank:hover .ampy-pil { transform: none; } }
