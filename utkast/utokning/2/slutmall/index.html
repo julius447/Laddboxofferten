@@ -7,6 +7,12 @@
 <meta name="description" content="Välj antal moduler och se priset efter avdrag för grön teknik.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f7f8f5">
+<!-- Ligger här och inte i stil.css, så att felrutan aldrig syns ovanför en offert som fungerar. -->
+<style>
+  .felruta { display: none; }
+  html[data-fel] .felruta { display: grid; }
+  html[data-fel] main, html[data-fel] .fot, html[data-fel] .list { display: none; }
+</style>
 <link rel="stylesheet" href="../varumarke/typsnitt/typsnitt.css">
 <link rel="stylesheet" href="../varumarke/ampy.css">
 <link rel="stylesheet" href="../greenely/greenely.css">
@@ -18,14 +24,17 @@
 <!-- Visas när priset inte går att räkna ut: inget skript, trasig data eller okänd modell. Aldrig en halv offert. -->
 <div class="felruta">
   <img src="../varumarke/logotyp/ampy-logotyp-skog.svg" alt="Ampy" width="112" height="30">
-  <p class="felruta__rubrik">Vi hittar inte offerten</p>
-  <p>Ladda om sidan, eller ring oss så hjälper vi dig.</p>
+  <p class="felruta__rubrik">Offerten kunde inte visas</p>
+  <p>Prova att ladda om sidan. Hjälper inte det, ring så går vi igenom den.</p>
   <p><a class="nummer" href="tel:+46102657979">010-265&nbsp;79&nbsp;79</a></p>
 </div>
 
 <main>
 
-<!-- SCENEN STÅR KVAR, SPALTEN RULLAR. Samma scen i offerten, tacket och nejet. -->
+<!-- SCENEN STÅR KVAR, SPALTEN RULLAR. Samma scen i alla vyer.
+     <html data-vy>   offert, tack, avbojd, angrad, fullt
+     <html data-lage> okant, ryms, torn, gar-inte, fullt (ur motorn). torn = priset räcker inte, så det går inte att acceptera.
+     Två delar flyttas av skript.js när fönstret byter form: .kop till .vanster på stående iPad, .omdome in i spalten på mobil. -->
 <div class="tva">
 
   <header class="topp">
@@ -36,18 +45,23 @@
 
   <div class="halsning" data-vy-bara="offert">
     <h1>Hej <span data-t="kund"></span>, här är din offert på fler batterimoduler</h1>
-    <p class="bi">Offerten gäller till och med <span class="hel" data-t="giltig"></span>.</p>
+    <p class="bi oppen">Offerten gäller till och med <span class="hel" data-t="giltig"></span>.</p>
+    <p class="bi last">Du har avböjt offerten. Ring, så ordnar vi en ny.</p>
   </div>
 
+  <div class="vanster">
   <div class="scen" id="scen">
     <div class="scen__bild">
       <img class="scen__foto" src="bilder/garage-2400.webp" srcset="bilder/garage-1200.webp 1200w, bilder/garage-2400.webp 2400w" sizes="(min-width: 768px) 1400px, 560px" alt="" width="2400" height="1600" fetchpriority="high">
       <div class="torn" id="torn" role="img"></div>
     </div>
+    <!-- Miljöbild, inte ett utfört jobb. -->
+    <img class="scen__vag" data-vy-bara="tack" src="../bilder/miljo/elektriker-2640.webp" srcset="../bilder/miljo/elektriker-1200.webp 1200w, ../bilder/miljo/elektriker-2640.webp 2640w" sizes="(min-width: 1100px) 1400px, 1200px" alt="Elektriker med verktygsväska på väg upp mot ett hus i skogen" width="2640" height="1753" loading="lazy">
     <div class="scen__text" data-vy-bara="offert">
       <div class="staplar" data-s="staplar" aria-hidden="true"></div>
       <p data-s="scentext"></p>
     </div>
+  </div>
   </div>
 
   <!-- OFFERTEN -->
@@ -58,29 +72,31 @@
         <legend>Hur många moduler vill du lägga till?</legend>
         <div class="antal" id="antal"></div>
         <p class="bi" data-s="nytta"></p>
-        <p class="varning" data-s="ryms" role="status"></p>
+        <p class="varning" data-s="varning" role="status"></p>
       </fieldset>
-
-      <div class="pris">
-        <p class="pris__tal"><span class="dold">Ditt pris: </span><span data-o="attBetala" data-o-form="tal"></span><small>kr</small></p>
-        <p class="bi" data-s="fore"></p>
-        <p class="bi">Arbete och material ingår i priset.</p>
-        <p class="bi" data-s="tak"></p>
-      </div>
-
-      <div class="gor">
-        <button type="button" class="ampy-knapp" data-acceptera>Acceptera offert</button>
-        <p class="bi">Du betalar när arbetet är klart.</p>
-        <button type="button" class="lank" data-ruta="fraga">Fråga eller ändra något</button>
-      </div>
-
-      <div class="har" data-s="har"></div>
     </div>
 
-    <div class="rasmus">
+    <div class="kop" data-vy-bara="offert">
+      <p class="pris__tal"><span class="dold">Ditt pris: </span><span data-o="attBetala" data-o-form="tal"></span><small>kr</small></p>
+      <p class="bi" data-s="fore"></p>
+      <p class="bi" data-s="ingarpris"></p>
+      <p class="bi" data-s="tak"></p>
+      <button type="button" class="ampy-knapp oppen" data-acceptera>Acceptera offert</button>
+      <p class="bi">Du betalar när arbetet är klart.<span class="smal oppen"> Offerten gäller till och med <span class="hel" data-t="giltig"></span>.</span></p>
+      <p class="bi skickad" data-s="skickad"></p>
+      <div class="lankar">
+        <button type="button" class="lank" data-ruta="fraga">Fråga eller ändra något</button>
+        <button type="button" class="lank oppen" data-dela>Skicka till någon hemma</button>
+      </div>
+      <p class="bi" data-delasvar role="status"></p>
+    </div>
+
+    <div class="har" data-s="har"></div>
+
+    <div class="rasmus" data-rasmus="Ring om du undrar något.">
       <img src="../../assets/img/rasmus.webp" alt="" width="192" height="192">
       <div>
-        <p class="rasmus__namn" data-t="bokare"></p>
+        <h2 class="liten" data-t="bokare"></h2>
         <p class="bi">Ring om du undrar något.</p>
         <a class="nummer" href="tel:+46102657979">010-265&nbsp;79&nbsp;79</a>
       </div>
@@ -89,7 +105,7 @@
     <div class="fragor">
       <section>
         <h2><span>Kan priset ändras?</span> Bara om du har godkänt det.</h2>
-        <p>När du har accepterat ser vi till att modulerna passar ditt batteri, din växelriktare och platsen.</p>
+        <p>Vi kontrollerar innan vi beställer. Då ser vi om modulerna passar ditt batteri, din växelriktare och platsen.</p>
         <div data-s="obs"></div>
         <h3>Kostnader som kan tillkomma</h3>
         <ul class="punkter" data-s="tillkomma"></ul>
@@ -97,7 +113,7 @@
       </section>
       <section>
         <h2><span>När kommer ni?</span> Tidigast <span class="hel" data-t="tidigast"></span>.</h2>
-        <p>Dagen bestämmer vi tillsammans.</p>
+        <p>Svarar du senare kan det bli en senare vecka. Dagen bestämmer vi tillsammans.</p>
       </section>
       <section>
         <h2><span>När betalar jag?</span> När arbetet är klart.</h2>
@@ -106,51 +122,48 @@
     </div>
 
     <section class="ingar">
-      <h2>Det här ingår</h2>
+      <h2 class="liten">Det här ingår</h2>
       <ul data-s="ingar"></ul>
     </section>
 
-    <div data-greenely="kort"></div>
+    <div class="oppen" id="kortet" data-greenely="kort"></div>
 
     <section class="summa" id="summering">
       <h2>Din summering</h2>
       <dl class="kvitto" data-s="kvitto"></dl>
-      <button type="button" class="ampy-knapp" data-acceptera>Acceptera offert</button>
-      <p class="bi">När du accepterar beställer du enligt offerten och våra <a class="ilank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkor</a>.</p>
+      <p class="bi" data-s="ingarinte"></p>
+      <button type="button" class="ampy-knapp oppen" data-acceptera>Acceptera offert</button>
+      <p class="bi oppen" id="bestallning">När du accepterar beställer du enligt offerten och våra <a class="ilank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkor</a>.</p>
       <button type="button" class="ampy-knapp ampy-knapp--ram" data-ruta="fraga">Fråga eller ändra något</button>
-      <div class="summa__sist">
-        <button type="button" class="lank" id="dela">Skicka till någon hemma</button>
+      <p class="bi skickad" data-s="skickad"></p>
+      <div class="tank oppen">
+        <h3>Vill du tänka på saken?</h3>
+        <p class="bi">Ditt val sparas här på sidan.</p>
+        <button type="button" class="lank" data-dela>Skicka till någon hemma</button>
+        <p class="bi" id="delaSvar" data-delasvar role="status"></p>
         <button type="button" class="lank" data-ruta="avboj">Avböj offerten</button>
       </div>
-      <p class="bi" id="delaSvar" role="status"></p>
     </section>
   </div>
 
-  <!-- EFTER JA -->
+  <!-- EFTER JA. Är elavtalet valt kommer kortet direkt efter beloppen, för där är ett steg kvar. -->
   <div class="spalt" data-vy-bara="tack">
     <div class="svaret">
       <h1 tabindex="-1">Din offert är nu accepterad!</h1>
       <p class="bi">Accepterad <span data-t="idag"></span></p>
-      <dl class="kvitto" data-s="kvitto"></dl>
-    </div>
-    <section>
-      <h2>Vad händer nu?</h2>
-      <p>Vi kontrollerar att modulerna passar innan vi beställer dem. Dagen bestämmer vi tillsammans, tidigast <span class="hel" data-t="tidigast"></span>.</p>
-    </section>
-    <div class="rasmus">
-      <img src="../../assets/img/rasmus.webp" alt="" width="192" height="192">
-      <div>
-        <p class="rasmus__namn" data-t="bokare"></p>
-        <p class="bi">Ring om du undrar något.</p>
-        <a class="nummer" href="tel:+46102657979">010-265&nbsp;79&nbsp;79</a>
-      </div>
+      <dl class="kvitto" data-s="kvittoklart"></dl>
     </div>
     <div id="tackVald" data-greenely="tack" tabindex="-1"></div>
+    <section>
+      <h2 class="liten">Vad händer nu?</h2>
+      <p>Vi kontrollerar att modulerna passar innan vi beställer dem. Dagen bestämmer vi tillsammans, tidigast <span class="hel" data-t="tidigast"></span>.</p>
+    </section>
+    <div class="rasmus" data-rasmus="Ring om du undrar något."></div>
     <div id="tackEjVald" data-greenely="kort"></div>
     <section class="tipsa">
-      <h2>Rekommendera och få rabatt</h2>
+      <h2 class="liten">Rekommendera och få rabatt</h2>
       <p>Ge bort <span class="hel" data-t="grann"></span> rabatt och få <span class="hel" data-t="grann"></span> rabatt själv för varje person som beställer.</p>
-      <button type="button" class="ampy-knapp ampy-knapp--ram" id="tipsa">Kopiera din länk</button>
+      <button type="button" class="ampy-knapp ampy-knapp--ram" id="tipsa" hidden>Kopiera din länk</button>
       <p class="bi" id="tipsaSvar" role="status"></p>
     </section>
     <p><button type="button" class="lank" data-ruta="angra">Ångra köpet</button></p>
@@ -160,29 +173,33 @@
   <div class="spalt" data-vy-bara="avbojd">
     <div class="svaret">
       <h1 tabindex="-1">Tack, du har nu avböjt offerten</h1>
-      <p>Ändrade du dig? Offerten gäller till och med <span class="hel" data-t="giltig"></span>.</p>
-      <button type="button" class="ampy-knapp ampy-knapp--ram" id="tillOfferten">Tillbaka till offerten</button>
+      <p>Ändrade du dig? Ring, så ordnar vi en ny offert.</p>
+      <button type="button" class="ampy-knapp ampy-knapp--ram" id="visaOfferten">Visa offerten</button>
     </div>
-    <div class="rasmus">
-      <img src="../../assets/img/rasmus.webp" alt="" width="192" height="192">
-      <div>
-        <p class="rasmus__namn" data-t="bokare"></p>
-        <p class="bi">Ring om du vill ha en ny offert.</p>
-        <a class="nummer" href="tel:+46102657979">010-265&nbsp;79&nbsp;79</a>
-      </div>
+    <div class="rasmus" data-rasmus=""></div>
+  </div>
+
+  <!-- KÖPET ÅNGRAT. Kvittensen: vad, vem, när. -->
+  <div class="spalt" data-vy-bara="angrad">
+    <div class="svaret">
+      <h1 tabindex="-1">Vi har tagit emot att du ångrar köpet</h1>
+      <p>Mottaget <span data-s="mottaget"></span>.</p>
+      <dl class="kvitto" data-s="angrat"></dl>
     </div>
+    <div class="rasmus" data-rasmus="Ring om du undrar något."></div>
+  </div>
+
+  <!-- BATTERIET ÄR FULLT. Inget pris, ingen Acceptera. -->
+  <div class="spalt" data-vy-bara="fullt">
+    <div class="svaret">
+      <h1 tabindex="-1">Batteriet är fullt</h1>
+      <p data-s="fullt"></p>
+    </div>
+    <div class="rasmus" data-rasmus=""></div>
   </div>
 </div>
 
-<!-- I FULL BREDD. Fotot är en miljöbild, inte ett utfört jobb. -->
-<section class="foto" data-vy-bara="offert">
-  <picture>
-    <source media="(max-width: 767px)" srcset="bilder/elektriker-grusvag-mobil.webp" width="750" height="870">
-    <img src="bilder/elektriker-grusvag-1800.webp" alt="Elektriker med verktygsväska på väg upp mot ett svart trähus i skogen" width="1800" height="930" loading="lazy">
-  </picture>
-  <h2>Vi kontrollerar innan vi beställer</h2>
-</section>
-
+<!-- I FULL BREDD -->
 <!-- Samma två spalter en gång till: kundens ord till vänster, fakta till höger. -->
 <div class="sist" data-vy-bara="offert">
 <figure class="omdome">
@@ -209,24 +226,29 @@
   <details>
     <summary>Villkor</summary>
     <div class="rader__inre">
-      <p>Här står vad som gäller för betalning, avbokning, ångerrätt, reklamation och avdrag.</p>
+      <p>I köpvillkoren står vad som gäller för betalning, avbokning, ångerrätt, reklamation och avdrag.</p>
       <p><a class="ilank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">Läs våra köpvillkor</a></p>
     </div>
   </details>
   <ul class="marken" aria-label="Registreringar och försäkring">
     <li><img src="../../assets/img/cert-installatorsforetagen.svg" alt="Installatörsföretagen" style="--h: 28px"></li>
     <li><img src="../../assets/img/cert-elsakerhetsverket.webp" alt="Elsäkerhetsverket" style="--h: 40px"></li>
-    <li><img src="../../assets/img/cert-id06.webp" alt="ID06" style="--h: 24px"></li>
+    <li><img src="bilder/cert-id06-utan-ram.webp" alt="ID06" style="--h: 24px"></li>
     <li><img src="../../assets/img/cert-trygg-hansa.webp" alt="Trygg-Hansa" style="--h: 20px"></li>
   </ul>
 </section>
 </div>
 
+<picture class="slutfoto" data-vy-bara="offert">
+  <source media="(max-width: 767px)" srcset="../bilder/miljo/kvall-1280.webp" width="1280" height="725">
+  <img src="../bilder/miljo/kvall-3200.webp" alt="Ett hus i skymningen med tänt i fönstren" width="3200" height="1813" loading="lazy">
+</picture>
+
 </main>
 
 <footer class="fot ampy-djupskog">
   <img src="../varumarke/logotyp/ampy-logotyp-sno.svg" alt="Ampy" width="112" height="30">
-  <p>Ampy Nordic AB, org.nr 559254-9819</p>
+  <p>Ampy Nordic AB, org.nr 559254-9819<span class="hel">Offert <span data-t="offertnr"></span></span></p>
   <a href="tel:+46102657979">010-265&nbsp;79&nbsp;79</a>
 </footer>
 
@@ -247,7 +269,7 @@
     <p><b data-s="vara"></b><span data-s="varaKwh"></span></p>
   </div>
   <dl class="kvitto" data-s="kvittoruta"></dl>
-  <p class="bi">Behövs något mer än modulerna får du priset först. Du beställer enligt offerten och våra <a class="ilank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkor</a>, och betalar när arbetet är klart.</p>
+  <p class="bi">Behövs något mer än modulerna får du priset först. När du accepterar beställer du enligt offerten och våra <a class="ilank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkor</a>, och blir skyldig att betala när arbetet är klart.</p>
   <p class="bi" id="bekraftaSvar" role="status"></p>
   <div class="ruta__gor">
     <button type="button" class="ampy-knapp" id="ja">Ja, acceptera offerten</button>
@@ -265,6 +287,12 @@
       <button type="button" class="ampy-knapp ampy-knapp--ram" data-stang>Tillbaka</button>
     </div>
   </form>
+  <div id="fragaKlar" hidden>
+    <h2 tabindex="-1">Tack, <span data-t="fornamn"></span> har fått din fråga.</h2>
+    <div class="ruta__gor">
+      <button type="button" class="ampy-knapp ampy-knapp--ram" data-stang>Tillbaka till offerten</button>
+    </div>
+  </div>
 </dialog>
 
 <dialog class="ruta" id="avboj" aria-labelledby="avbojRubrik">
@@ -278,8 +306,10 @@
       <label><input type="radio" name="skal" value="osaker"> Jag är osäker på om det passar mitt batteri</label>
       <label><input type="radio" name="skal" value="behov"> Jag behöver inte fler moduler</label>
     </div>
+    <p id="vantaText" role="status"></p>
     <p class="bi" id="avbojSvar" role="status"></p>
     <div class="ruta__gor">
+      <button type="button" class="ampy-knapp" id="behall" hidden>Behåll offerten</button>
       <button type="submit" class="ampy-knapp ampy-knapp--ram">Avböj offerten</button>
       <button type="button" class="lank" data-stang>Tillbaka</button>
     </div>
@@ -289,7 +319,8 @@
 <dialog class="ruta" id="angra" aria-labelledby="angraRubrik">
   <form>
     <h2 id="angraRubrik" tabindex="-1" autofocus>Vill du ångra köpet?</h2>
-    <p>Vad som gäller när du ångrar dig står i våra <a class="ilank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkor</a>.</p>
+    <dl class="kvitto" data-s="angrat"></dl>
+    <p class="bi">Vad som gäller när du ångrar dig står i våra <a class="ilank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkor</a>.</p>
     <p class="bi" id="angraSvar" role="status"></p>
     <div class="ruta__gor">
       <button type="submit" class="ampy-knapp ampy-knapp--ram">Ja, ångra köpet</button>

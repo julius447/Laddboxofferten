@@ -22,6 +22,7 @@ window.OFFERT={
  "villkor": "https://ampy.se/kopvillkor",
  "modeller": [
   {
+   "utbygg": true,
    "minst": 3,
    "mest": 15,
    "id": "dyness-stack100-pro",
@@ -95,6 +96,11 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -119,6 +125,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 3,
    "mest": 15,
    "id": "dyness-stack100",
@@ -193,6 +200,12 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "bas",
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -217,6 +230,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 2,
    "mest": 6,
    "id": "dyness-tower-pro",
@@ -285,6 +299,11 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -308,6 +327,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 2,
    "mest": 8,
    "id": "eway-7600-pro",
@@ -382,6 +402,12 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -406,6 +432,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 2,
    "mest": 8,
    "id": "eway-7600",
@@ -481,6 +508,12 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -505,6 +538,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 2,
    "mest": 8,
    "id": "eway-9200",
@@ -579,6 +613,12 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -603,6 +643,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 1,
    "mest": 3,
    "id": "huawei-luna-e0",
@@ -661,6 +702,11 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -682,6 +728,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 1,
    "mest": 3,
    "id": "huawei-luna-e1",
@@ -740,6 +787,11 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -761,6 +813,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 2,
    "mest": 7,
    "id": "pylontech-force",
@@ -829,6 +882,11 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -852,6 +910,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": false,
    "minst": 1,
    "mest": 5,
    "id": "saj-hs2",
@@ -915,6 +974,11 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -937,6 +1001,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": true,
    "minst": 1,
    "mest": 4,
    "id": "saj-hs3",
@@ -1005,6 +1070,11 @@ window.OFFERT={
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
     ],
+    "nar": [
+     "torn",
+     "",
+     ""
+    ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },
    "ingar": {
@@ -1028,6 +1098,7 @@ window.OFFERT={
    }
   },
   {
+   "utbygg": false,
    "minst": 1,
    "mest": 6,
    "id": "saj-hs5-ek70",
@@ -1100,6 +1171,11 @@ window.OFFERT={
      "Väggfäste eller ny bas, om batteriet flyttas",
      "Brandavskiljning eller flytt av batteriet, om placeringen kräver det",
      "Ny inställning av växelriktaren för den större batteristorleken"
+    ],
+    "nar": [
+     "",
+     "",
+     ""
     ],
     "not": "Behövs något av det här får du priset innan något beställs."
    },

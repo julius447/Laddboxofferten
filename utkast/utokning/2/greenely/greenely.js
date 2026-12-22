@@ -17,10 +17,10 @@
     '<span class="gx__kryss"><i></i><svg viewBox="0 0 16 16"><path vector-effect="non-scaling-stroke" d="M1 1l14 14M15 1 1 15"/></svg></span>' +
     '<img class="gx-green" src="' + L + 'greenely-sno.webp" alt="" width="189" height="34"></div>';
   var mer = '<details><summary>Så fungerar elavtalet</summary><dl>' + [
-    ["Bytet", "När du har accepterat offerten får du en egen länk och signerar med BankID. Den som står på nätavtalet behöver signera. Greenely sköter resten."],
-    ["Elpriset", "Följer elbörsen kvart för kvart, plus Greenelys påslag. Månadsavgiften är 0 kr och avtalet har ingen bindningstid."],
-    ["Om avtalet inte blir av", "Går det inte igenom, eller ångrar du det, gäller priset utan rabatt."],
-    ["Vem det gäller", "Dig som inte redan är kund hos Greenely."]
+    ["Bytet", "När du har accepterat offerten får du en egen länk och signerar med BankID. Avtalet är mellan dig och Greenely, som sköter bytet. Den som står på nätavtalet måste signera."],
+    ["Elpriset", "Följer elbörsen kvart för kvart och går upp och ned, plus Greenelys påslag. Månadsavgiften är 0 kr och du har ingen bindningstid."],
+    ["Har du fast pris i dag?", "Se när avtalet löper ut innan du signerar. Det kan kosta att bryta i förtid."],
+    ["Om avtalet inte blir av", "Du har 14 dagars ångerrätt hos Greenely. Ångrar du dig, eller går avtalet inte igenom, gäller priset utan rabatt."]
   ].map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + "</dl></details>";
 
   function kort() {
@@ -31,10 +31,10 @@
   }
   function tack() {
     return '<div class="gx__yta">' + par + '<div class="gx__erbj">' +
-      '<h2 class="gx__rubrik"><span class="gx__mening">Teckna elavtalet, så drar vi av rabatten</span></h2>' +
-      '<p class="gx__text">Det här är din egen länk till elbolaget Greenely. Signera med BankID, så blir ditt pris <b data-o="medElavtal"></b>.</p>' +
+      '<h2 class="gx__rubrik"><span class="gx__mening">Nu återstår elavtalet</span></h2>' +
+      '<p class="gx__text">Din beställning är klar. Signera med BankID hos elbolaget Greenely, så blir ditt pris <b data-o="medElavtal"></b>.</p>' +
       '<a class="gx__knapp">Teckna elavtalet ' + pil + "</a>" +
-      '<p class="gx__fin">Den som står på nätavtalet behöver signera. Utan signerat avtal: <b data-o="utanElavtal"></b>.</p></div></div>';
+      '<p class="gx__fin">Den som står på nätavtalet måste signera. Utan signerat avtal: <b data-o="utanElavtal"></b>.</p></div></div>';
   }
 
   /* Siffra for siffra: texten ar hela tiden den nya, och blir vanlig text igen efterat. */
@@ -58,9 +58,10 @@
     var tal = e.querySelector(".gx__tal"), rubrik = e.querySelector(".gx__rubrik"), n = ja ? r.total - r.rabatt : r.rabatt;
     tal.innerHTML = O.tal(n) + " <small>kr</small>"; tal.toggleAttribute("data-langt", n > 99999);
     e.querySelector(".gx__mening").textContent = (ja ? "ditt" : "lägre") + " pris när du byter elavtal";
-    e.querySelector(".gx__fin").innerHTML = ja
-      ? "Du får din egen länk när du har accepterat, och signerar med BankID. Utan signerat avtal: <b>" + O.kr(r.total) + "</b>."
-      : "<b>Du tecknar inget elavtal här.</b> Rabatten gäller när du har signerat med elbolaget Greenely, annars gäller ordinarie pris.";
+    // Bada texterna ligger i samma ruta, sa hojden ar densamma i bada lagena oavsett bredd och belopp.
+    e.querySelector(".gx__fin").innerHTML =
+      '<span data-nar="0"' + (ja ? ' aria-hidden="true"' : "") + "><b>Du tecknar inget elavtal här.</b> Rabatten gäller nya kunder hos elbolaget Greenely, när avtalet är signerat. Annars: <b>" + O.kr(r.total) + "</b>.</span>" +
+      '<span data-nar="1"' + (ja ? "" : ' aria-hidden="true"') + ">Du får din egen länk när du har accepterat, och signerar med BankID. Utan signerat avtal: <b>" + O.kr(r.total) + "</b>.</span>";
     k.setAttribute("aria-pressed", ja ? "true" : "false");
     k.setAttribute("aria-label", ja ? "Rabatten är vald. Ta bort" : "Ja, jag vill byta elavtal");
     k.innerHTML = ja ? bock + "Rabatten är vald <u>Ta bort</u>" : "Ja, jag vill byta elavtal";

@@ -55,6 +55,8 @@ h1, h2:where(:not(.gx *)) {
 }
 h1 { font-size: 2.125rem; line-height: 1.12; }
 h2:where(:not(.gx *)) { font-size: 1.75rem; line-height: 1.15; }
+/* Serif bara där sidan frågar, svarar och summerar. Övriga rubriker viskar. */
+h2.liten { font: 500 1.1875rem/1.4 var(--sans); letter-spacing: -.005em; }
 h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.53; }
 [tabindex="-1"]:focus { outline: 0; }
 :focus-visible { outline: 2px solid var(--skog); outline-offset: 3px; }
@@ -96,11 +98,14 @@ h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.53; }
 /* En vy i taget, och ingenting förrän priset är uträknat. */
 html:not([data-vy="offert"]) [data-vy-bara="offert"],
 html:not([data-vy="tack"]) [data-vy-bara="tack"],
-html:not([data-vy="avbojd"]) [data-vy-bara="avbojd"] { display: none !important; }
+html:not([data-vy="avbojd"]) [data-vy-bara="avbojd"],
+html:not([data-vy="angrad"]) [data-vy-bara="angrad"],
+html:not([data-vy="fullt"]) [data-vy-bara="fullt"] { display: none !important; }
+/* Avböjd offert går att läsa men inte att svara på. */
+html[data-last] .oppen, html:not([data-last]) .last { display: none !important; }
 html:not([data-klar]) main, html:not([data-klar]) .fot, html:not([data-klar]) .list { visibility: hidden; }
-html[data-fel] main, html[data-fel] .fot, html[data-fel] .list { display: none; }
-.felruta { display: none; gap: 16px; padding: 24px; }
-html[data-fel] .felruta { display: grid; }
+/* När felrutan syns avgörs i index.html. Här bor bara formen. */
+.felruta { gap: 16px; padding: 24px; }
 .felruta img { margin-bottom: 40px; }
 .felruta__rubrik { font: 400 2.125rem/1.12 var(--serif); color: var(--skog); }
 
@@ -122,6 +127,7 @@ html[data-fel] .felruta { display: grid; }
   height: clamp(208px, 29svh, 248px);
   background: #b7b4ae;
 }
+.scen__vag { position: absolute; z-index: 6; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; background: var(--ampy-farg-djupskog); }
 .scen__bild {
   --b: calc(max(100cqw / (1 - var(--vanster)), 150cqh) * var(--zoom));
   --h: calc(var(--b) / 1.5);
@@ -146,8 +152,8 @@ html[data-fel] .felruta { display: grid; }
 .torn__bild.ar-nasta { z-index: 1; opacity: .3; }
 .torn__fall { z-index: 3; opacity: 1; }
 html[data-vy="offert"] .torn { cursor: pointer; }
-html:not([data-vy="offert"]) .plus, html:not([data-vy="offert"]) .ar-nasta, html[data-vy="avbojd"] .torn { display: none; }
-html[data-vy="avbojd"] .scen { display: none; }
+html:not([data-vy="offert"]) .plus, html:not([data-vy="offert"]) .ar-nasta, html[data-last] .plus, html[data-last] .ar-nasta { display: none; }
+html[data-vy="avbojd"] .torn, html[data-vy="angrad"] .torn, html[data-vy="avbojd"] .vanster, html[data-vy="angrad"] .vanster { display: none; }
 
 .plus {
   position: absolute;
@@ -181,7 +187,7 @@ html[data-vy="avbojd"] .scen { display: none; }
 .plus b { font-weight: 500; }
 .plus > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.scen__text { position: absolute; z-index: 5; left: var(--kant); right: var(--kant); bottom: 8px; font-size: .875rem; line-height: 1.43; }
+.scen__text { position: absolute; z-index: 5; left: var(--kant); right: var(--kant); bottom: 8px; font-size: min(.9375rem, 4.6vw); line-height: 1.47; }
 .scen__text .staplar, .scen__text .bred { display: none; }
 
 /* Staplarna: moduler kunden har, moduler som kommer till, tomma platser. */
@@ -205,10 +211,11 @@ html[data-vy="avbojd"] .scen { display: none; }
 .halsning { padding: 4px var(--kant) 14px; }
 .halsning h1 { font-size: 1.875rem; }
 .halsning .bi { display: none; }
+.halsning .last { display: block; margin-top: 6px; }
 .spalt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--del); padding: 20px var(--kant) 64px; }
 .spalt .ampy-knapp { width: 100%; }
 
-/* Valet följer spaltens bredd i kundens textstorlek: rader när det är trångt, 3 + 2 rutor på mobil, ett fält på dator. */
+/* 3 + 2 rutor. Fyra blir 2 + 2, tre och två står på en rad. Är texten stor och spalten smal blir det en ruta per rad. */
 .beslut { container: beslut / inline-size; }
 .valet legend { float: left; width: 100%; margin-bottom: 12px; font: 400 1.5rem/1.17 var(--serif); letter-spacing: -.01em; color: var(--skog); }
 .antal { clear: both; display: grid; gap: 8px; }
@@ -226,7 +233,7 @@ html[data-vy="avbojd"] .scen { display: none; }
   align-content: center;
   justify-items: center;
   height: 100%;
-  min-height: 58px;
+  min-height: 56px;
   padding: 8px 4px;
   border-radius: 8px;
   background: var(--vit);
@@ -239,32 +246,40 @@ html[data-vy="avbojd"] .scen { display: none; }
 }
 .modul b { font-size: 1.0625rem; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; color: var(--skog); }
 .modul small { font-size: .875rem; font-weight: 400; letter-spacing: 0; }
-.modul:hover .modul__ruta { box-shadow: inset 0 0 0 1px var(--sten); }
+.modul input:disabled { cursor: default; }
+.modul input:disabled + .modul__ruta { background: none; color: var(--sten); }
+.modul input:disabled + .modul__ruta b { font-weight: 400; color: var(--sten); }
+.modul:hover input:enabled + .modul__ruta { box-shadow: inset 0 0 0 1px var(--sten); }
 .modul input:checked + .modul__ruta { box-shadow: inset 0 0 0 2px var(--ek); color: var(--kol); }
 .modul input:focus-visible + .modul__ruta { outline: 2px solid var(--skog); outline-offset: 3px; }
 .valet .bi { margin-top: 10px; }
 .varning { margin-top: 8px; }
-.varning:empty, .har:empty, .beslut .bi:empty, .bi[role="status"]:empty { display: none; }
+.varning:empty, .har:empty, .bi:empty, [role="status"]:empty, p:empty { display: none !important; }
 
-.pris { margin-top: 18px; }
-.pris__tal { margin-bottom: 6px; font-size: 3.75rem; line-height: 1; letter-spacing: -.035em; color: var(--skog); white-space: nowrap; }
+/* Köpdelen: pris, knapp, två länkar. Ett element, tre platser. */
+.kop { margin-top: calc(20px - var(--del)); }
+.pris__tal { margin-bottom: 6px; font-size: min(3.75rem, 19vw); line-height: 1; letter-spacing: -.035em; color: var(--skog); white-space: nowrap; }
 .pris__tal small { margin-left: 8px; font-size: .36em; letter-spacing: 0; }
-.gor { margin-top: 16px; }
-.gor .bi { margin-top: 10px; }
-.har { margin-top: 24px; }
+.kop .ampy-knapp { margin-block: 16px 10px; }
+.lankar { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; }
+.kop .skickad { margin-top: 10px; color: var(--kol); }
+[data-delasvar] { overflow-wrap: anywhere; }
+.har { margin-top: calc(24px - var(--del)); }
 .har p { margin-top: 12px; }
 
-.rasmus { display: flex; align-items: center; gap: 20px; }
+/* Radbryts först när kundens egen textstorlek är så stor att det inte får plats. */
+.rasmus { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.rasmus > div { flex: 1 1 10rem; min-width: 0; }
 .rasmus img { flex: none; width: 88px; height: 88px; border-radius: 16px; }
-.rasmus__namn { font: 400 1.75rem/1.15 var(--serif); letter-spacing: -.01em; color: var(--skog); }
 .rasmus .nummer { min-height: 44px; margin-bottom: -10px; }
 
 /* Dämpad fråga, starkt svar. Bara här. */
-.fragor { display: grid; gap: 32px; }
+.fragor { display: grid; gap: 28px; }
 .fragor h2 { margin-bottom: 12px; }
 .fragor h2 span:first-child { display: block; margin-bottom: 2px; font: 400 1.0625rem/1.53 var(--sans); letter-spacing: 0; color: var(--sten); }
 .fragor p + p, .fragor div p, .fragor ul + p { margin-top: 12px; }
 .fragor h3 { margin-top: 20px; }
+.fragor h3 + p { margin-top: 4px; }
 .punkter { display: grid; gap: 6px; margin-top: 6px; }
 .punkter li { position: relative; padding-left: 20px; }
 .punkter li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1.5px; background: var(--ek); }
@@ -273,16 +288,17 @@ html[data-vy="avbojd"] .scen { display: none; }
 .ingar li { position: relative; padding-left: 32px; }
 .ingar li::before { content: ""; position: absolute; left: 4px; top: .28em; width: 7px; height: 13px; border: solid var(--ek); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 
-.summa { display: grid; gap: 16px; padding: 28px 24px 16px; border-radius: var(--horn); background: var(--vit); box-shadow: var(--skugga); scroll-margin-top: 24px; }
+.summa { display: grid; gap: 14px; padding: 28px 24px 16px; border-radius: var(--horn); background: var(--vit); box-shadow: var(--skugga); scroll-margin-top: 24px; }
 .kvitto { display: grid; gap: 10px; font-size: .9375rem; line-height: 1.47; }
-.kvitto div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.kvitto dt { min-width: 0; text-wrap: balance; }
-.kvitto dd { flex: none; white-space: nowrap; }
+.kvitto div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; }
+.kvitto dt { flex: 1 1 7rem; min-width: 0; text-wrap: balance; }
+.kvitto dd { flex: none; margin-left: auto; white-space: nowrap; }
 .kvitto .kvitto__tot { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--linje); font-size: 1.0625rem; }
+.kvitto__tot dt { font-size: .9375rem; }
 .kvitto__tot dd { font-size: 1.875rem; line-height: 1.1; letter-spacing: -.03em; color: var(--skog); }
 .kvitto__utan { color: var(--sten); }
 .summa .kvitto { margin-bottom: 8px; }
-.summa__sist { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
+.tank { display: grid; justify-items: start; margin-top: 4px; padding-top: 20px; border-top: 1px solid var(--linje); }
 
 .svaret { display: grid; gap: 16px; }
 .svaret .kvitto { margin-top: 8px; }
@@ -292,18 +308,15 @@ html[data-vy="avbojd"] .scen { display: none; }
 .tipsa h2 + p { margin-top: 0 !important; }
 
 /* ---------- 4. FULL BREDD ---------- */
-.foto { position: relative; overflow: hidden; background: var(--ampy-farg-djupskog); }
-.foto img { width: 100%; height: 430px; object-fit: cover; }
-.foto::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(23, 32, 26, .72)); }
-.foto h2 { position: absolute; z-index: 1; left: var(--kant); right: var(--kant); bottom: 28px; max-width: 9em; font-size: 2.25rem; line-height: 1.08; color: var(--sno); }
-.omdome { padding: 64px var(--kant); }
+.slutfoto img { width: 100%; height: 430px; object-fit: cover; object-position: 80% 60%; background: var(--ampy-farg-djupskog); }
+/* I spalten på mobil är omdömet en paus mellan svaren och elavtalet. */
 .omdome blockquote { max-width: 24em; font: 400 1.75rem/1.2 var(--serif); letter-spacing: -.01em; color: var(--skog); text-wrap: pretty; }
 .omdome figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-top: 16px; font-size: .9375rem; }
 .omdome .ilank { display: inline-flex; align-items: center; min-height: 44px; color: var(--sten); }
 
-.rader { padding: 0 var(--kant) 48px; }
+.rader { padding: 0 var(--kant) 56px; }
 .rader details { border-top: 1px solid var(--linje); }
-.rader summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; color: var(--skog); cursor: pointer; list-style: none; }
+.rader summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; color: var(--skog); cursor: pointer; list-style: none; }
 .rader summary::-webkit-details-marker { display: none; }
 .rader summary::after {
   content: "";
@@ -325,17 +338,17 @@ html[data-vy="avbojd"] .scen { display: none; }
 .tjanster li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 20px; }
 .tjanster img, .tjanster i { width: 64px; height: 64px; object-fit: contain; mix-blend-mode: multiply; }
 .tjanster b { font-weight: 500; }
-.tjanster__gor { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; white-space: nowrap; }
+.tjanster__gor { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; white-space: nowrap; }
 .tjanster .ampy-knapp { min-height: 44px; padding: 0 20px; font-size: .9375rem; }
 .stega { display: inline-flex; align-items: center; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--skog); }
 .stega button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font: 400 1.25rem/1 var(--sans); color: var(--skog); cursor: pointer; }
 .stega output { min-width: 24px; text-align: center; }
-.marken { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding-top: 40px; border-top: 1px solid var(--linje); }
+.marken { display: grid; grid-template-columns: repeat(2, max-content); align-items: center; gap: 24px 56px; padding-top: 36px; border-top: 1px solid var(--linje); }
 .marken img { width: auto; height: var(--h); mix-blend-mode: multiply; filter: grayscale(1); opacity: .7; }
 
 .fot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding: 28px var(--kant); font-size: .9375rem; }
 .fot img { width: 90px; height: auto; }
-.fot p { order: 1; width: 100%; color: var(--ampy-farg-lavgra); }
+.fot p { order: 1; display: flex; flex-wrap: wrap; gap: 0 24px; width: 100%; color: var(--ampy-farg-lavgra); }
 .fot a { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; font-weight: 500; color: inherit; text-decoration: none; }
 
 /* ---------- 5. LISTEN OCH RUTORNA ---------- */
@@ -361,6 +374,14 @@ html[data-vy="avbojd"] .scen { display: none; }
 .list p { flex: 1 1 6rem; min-width: 0; font-size: .875rem; line-height: 1.3; color: var(--sten); }
 .list b { display: block; font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--skog); white-space: nowrap; }
 .list .ampy-knapp { min-height: 48px; padding: 0 22px; }
+.list { container: list / inline-size; }
+/* Antalet står redan i raden. Skärmläsaren får hela meningen. */
+@container list (max-width: 27rem) {
+  .for-antal { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@container list (max-width: 20rem) {
+  .far-plats { display: none; }
+}
 
 .ruta {
   width: min(480px, 100% - 24px);
@@ -376,7 +397,7 @@ html[data-vy="avbojd"] .scen { display: none; }
 }
 .ruta::backdrop { background: rgba(23, 32, 26, .48); }
 .ruta > * + *, .ruta form > * + * { margin-top: 16px; }
-.ruta__gor { display: grid; gap: 8px; }
+.ruta__gor { display: grid; gap: 12px; }
 .ruta .ruta__gor { margin-top: 20px; }
 .ruta__gor .ampy-knapp { width: 100%; }
 .ruta__vara { display: flex; align-items: center; gap: 16px; }
@@ -389,8 +410,19 @@ html[data-vy="avbojd"] .scen { display: none; }
 .skal label { display: flex; align-items: center; gap: 14px; min-height: 44px; cursor: pointer; }
 .skal input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ek); }
 
+@media (max-width: 767px) and (max-height: 699px) {
+  /* Låg skärm: hela priset ska synas ovanför listen. */
+  .topp { height: 48px; }
+  .halsning { padding: 0 var(--kant) 10px; }
+  .halsning h1 { font-size: 1.75rem; }
+  .scen { height: 180px; }
+  .spalt[data-vy-bara="offert"] { padding-top: 14px; }
+  .modul__ruta { min-height: 50px; padding-block: 4px; }
+  .valet .bi { margin-top: 8px; }
+  .kop { margin-top: calc(14px - var(--del)); }
+}
 @media (max-width: 767px), (max-height: 599px) {
-  .spalt, .halsning, .topp, .omdome, .rader { width: 100%; max-width: 608px; margin-inline: auto; }
+  .spalt, .halsning, .topp, .rader { width: 100%; max-width: 608px; margin-inline: auto; }
 }
 @media (max-width: 389px) {
   .list { padding-left: 16px; }
@@ -404,7 +436,7 @@ html[data-vy="avbojd"] .scen { display: none; }
 
 /* ---------- 6. TVÅ SPALTER: scenen står kvar, beslutet rullar ---------- */
 @media (min-width: 768px) and (min-height: 600px) {
-  :root { --kant: 24px; --del: 56px; --ram: 24px; --mellan: 28px; --spalt: calc((100vw - 2 * var(--ram) - var(--mellan)) * .52); }
+  :root { --kant: 24px; --del: 48px; --ram: 24px; --mellan: 28px; --spalt: calc((100vw - 2 * var(--ram) - var(--mellan)) * .52); }
   h1, .halsning h1 { font-size: min(2.5rem, 4.6vw); line-height: 1.08; }
   .tva {
     display: grid;
@@ -415,59 +447,56 @@ html[data-vy="avbojd"] .scen { display: none; }
     padding: 0 var(--kant) 0 var(--ram);
   }
   .topp, .halsning, .spalt { grid-column: 2; padding-inline: 0; }
-  .topp { height: 72px; }
+  .topp { height: 76px; }
   .topp img { width: 104px; }
   .topp__nr { display: block; font-size: .9375rem; color: var(--sten); }
   .topp__tel { display: none; }
   .halsning { padding-block: 20px 0; }
   .halsning .bi { display: block; margin-top: 10px; }
-  .spalt { align-content: start; padding-block: 36px 56px; }
+  .spalt { align-content: start; padding-block: 36px 12px; }
   .spalt:not([data-vy-bara="offert"]) { grid-row: 2 / 4; align-content: center; padding-block: 24px 64px; }
-  .scen {
-    --golv: .8;
-    --hojd: .66;
-    --bredd: 1.45;
+  .vanster {
     position: sticky;
     top: var(--ram);
     grid-row: 1 / 4;
     grid-column: 1;
     align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
     height: calc(100svh - 2 * var(--ram));
     margin-block: var(--ram);
-    border-radius: var(--horn);
   }
-  html[data-vy="avbojd"] .scen { display: block; }
-  .scen__text { bottom: 24px; font-size: 1.0625rem; line-height: 1.41; }
+  .scen { --golv: .8; --hojd: .66; --bredd: 1.45; flex: 1; min-height: 0; border-radius: var(--horn); }
+  html[data-vy] .vanster { display: flex; }
+  .smal { display: none; }
+  .scen__text { bottom: 24px; }
   .scen__text .bred { display: inline; }
   .scen__text .staplar { display: flex; margin-bottom: 12px; }
   .scen__text .staplar .ar-gammal { background: var(--sno); }
   .har { display: none; }
 
   .valet legend { margin-bottom: 16px; font-size: 1.75rem; line-height: 1.15; }
-  .antal { grid-template-columns: minmax(0, 1fr); }
-  .antal .modul { grid-column: auto !important; }
-  .modul__ruta { grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; min-height: 52px; padding: 12px 20px; font-size: .9375rem; }
+  .modul__ruta { min-height: 64px; font-size: .9375rem; }
   .modul b { font-size: 1.1875rem; }
+  .kvitto__tot dt { font-size: 1.0625rem; }
   .kvitto__tot dd { font-size: 2.125rem; }
   .valet .bi { margin-top: 14px; }
-  .pris { margin-top: 32px; }
-  .pris__tal { font-size: 4rem; margin-bottom: 10px; }
-  .gor { margin-top: 24px; }
-  .gor .bi { margin-top: 12px; }
+  .kop { margin-top: calc(28px - var(--del)); }
+  .pris__tal { margin-bottom: 10px; font-size: 4rem; }
+  .kop .ampy-knapp { margin-block: 20px 12px; }
 
-  .foto { margin: 0 var(--ram); border-radius: var(--horn); }
-  .foto img { height: 400px; }
-  .foto h2 { left: 40px; bottom: 36px; font-size: 3rem; }
+  .slutfoto img { height: 520px; object-position: 70% 60%; }
   .sist {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--spalt);
     align-items: start;
     column-gap: var(--mellan);
-    padding: 72px var(--kant) 72px var(--ram);
+    padding: 96px var(--kant) 96px var(--ram);
   }
-  .omdome, .rader { padding: 0; }
+  .rader { padding: 0; }
   .omdome blockquote { font-size: 2rem; }
-  .marken { gap: 16px 20px; padding-top: 32px; }
+  .marken { display: flex; gap: 16px 20px; padding-top: 32px; }
   .marken img { height: calc(var(--h) * .85); }
   .fot { padding-block: 28px; }
   .fot p { order: 0; width: auto; }
@@ -486,15 +515,16 @@ html[data-vy="avbojd"] .scen { display: none; }
   .ruta { padding: 36px; }
 }
 
-/* ---------- 7. DATOR ---------- */
-@media (min-width: 768px) and (min-height: 600px) {
-  /* Ett enda fält med lika stora delar, när alla delar får plats bredvid varandra. */
-  @container beslut (min-width: 27rem) {
-    .antal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-radius: 12px; background: var(--vit); box-shadow: inset 0 0 0 1px var(--linje); }
-    .modul__ruta { grid-template-columns: auto; justify-content: center; align-items: center; min-height: 76px; padding: 12px 4px; border-radius: 12px; background: none; box-shadow: none; font-size: .9375rem; }
-    .modul:hover .modul__ruta { box-shadow: inset 0 0 0 1px var(--sten); }
-  }
+/* Stående iPad: priset och Acceptera står kvar under bilden, bredvid valet som ändrar dem. Samma villkor finns i skript.js. */
+@media (min-width: 768px) and (max-width: 1099px) and (min-height: 900px) and (orientation: portrait) {
+  .kop { margin: 0; }
+  .kop .ampy-knapp { width: 100%; }
+  .scen { --golv: .82; }
+  .scen__vag { object-position: 34% 50%; }
+  .list { display: none; }
 }
+
+/* ---------- 7. DATOR ---------- */
 @media (min-width: 1100px) and (min-height: 600px) {
   :root { --kant: 36px; --ram: 12px; --mellan: 64px; --spalt: 480px; }
   h1, .halsning h1 { font-size: 2.75rem; line-height: 1.09; }
@@ -503,11 +533,11 @@ html[data-vy="avbojd"] .scen { display: none; }
   .spalt { padding-top: 32px; }
   .scen { --vanster: .083; --mal: .54; --golv: .815; --hojd: .7; --bredd: .98; --zoom: 1.12; }
   .scen__text { right: 28px; bottom: 28px; left: 28px; }
-  .pris { margin-top: 28px; }
   .pris__tal { font-size: 4.5rem; }
-  .foto img { height: 400px; }
-  .foto h2 { left: 52px; bottom: 44px; font-size: 3.5rem; }
-  .sist { padding-block: 64px; }
+  .slutfoto img { height: 400px; }
+  .sist { padding-block: 72px; }
+  /* Rutorna läggs över spalten, så att bilden står kvar även när kunden svarar. */
+  .ruta { width: var(--spalt); margin: auto var(--kant) auto auto; }
   .omdome { padding-inline: 52px; }
   .omdome blockquote { font-size: 2.75rem; line-height: 1.14; }
   .fot { padding-inline: 64px var(--kant); }
@@ -528,4 +558,12 @@ html[data-vy="avbojd"] .scen { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* PÅ PAPPER: bara det som går att läsa. Inga knappar, ingen fast rad, inget slutfoto. */
+@media print {
+  .list, .slutfoto, .plus, .ampy-knapp, .gx button, .gx summary, .kop .lank, .tank, dialog { display: none !important; }
+  .valet, .pris, .rasmus, .fragor section, .ingar, .summa, .omdome, .gx, .rader > * { break-inside: avoid; }
+  .summa { box-shadow: none; border: 1px solid var(--ampy-farg-linje-ljus); }
+  h2, h3 { break-after: avoid; }
 }

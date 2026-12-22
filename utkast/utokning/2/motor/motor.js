@@ -9,7 +9,10 @@
    Offert.rakna(n?)   { n, kwh, brutto, avdrag, netto, perkwh, takBiter, rader:[{id,namn,antal,pris,avdrag}],
                         total, totalBrutto }   rader = tillvalen, efter avdrag
                       avdragNamn (utan "50 %" nar taket ar natt), tvaPersoner, over20 "ja|kanske|nej",
-                      har, blir, ryms (null nar saljaren inte fyllt i hur manga moduler kunden har)
+                      har, blir, ryms, harKwh, blirKwh (null nar saljaren inte fyllt i hur manga moduler kunden har, eller antalet inte passar)
+                      lage "okant|ryms|torn|gar-inte|fullt": torn = ett torn till behovs och ingar INTE i priset, sa priset far inte accepteras
+                      kanTillkomma [text] utan det vi vet inte galler
+   Offert.max         flest moduler kunden kan valja (0 = batteriet ar fullt och gar inte att bygga ut)
                       perkwh galler ORDINARIE pris: skriv "utan elavtalet" intill nar det ar valt
    Offert.moduler(n)  valjer antal        Offert.tillval(id, antal)  0 = bort
    Offert.elavtal(true/false)  Greenely: 1 000 kr lagre pris. total = ORDINARIE pris (det offerten sparar),
@@ -29,12 +32,25 @@
           D.modeller.filter(function (x) { return x.id === "eway-9200"; })[0];
   var nyckel = "offert2-" + D.offertnr + "-" + m.id, spar = {};
   try { spar = JSON.parse(localStorage.getItem(nyckel)) || {}; } catch (_) {}
-  var klamp = function (n) { return Math.max(1, Math.min(m.max, Math.round(n) || m.forval)); };
+  /* Hur manga moduler kunden har i dag. Fylls i av saljaren (?har=4, ?har=0 = okant). Passar antalet inte modellen ar det
+     okant: runda aldrig, da pastar sidan nagot om kundens hem som ingen har sagt. Okant = null, och da visas inget om det. */
+  var har = q.has("har") ? +q.get("har") : (D.exempel.har || 0); har = har % 1 === 0 && har >= m.minst && har <= m.mest ? har : null;
+  /* Batterier som inte gar att bygga ut forbi taket (m.utbygg false): fler an sa gar inte att valja. 0 = batteriet ar fullt. */
+  var tak = har && !m.utbygg ? Math.min(m.max, m.mest - har) : m.max;
+  var klamp = function (n, t) { return Math.max(1, Math.min(t || m.max, Math.round(n) || m.forval)); };
+  /* ?t=spotlight:4,laddbox-bas:1  Bara tjanster som finns, hela antal, en per grupp. */
+  function tjanster(s) {
+    var ut = {}, grupp = {};
+    s.split(",").forEach(function (x) {
+      var d = x.split(":"), t = D.tillval.filter(function (y) { return y.id === d[0]; })[0], a = Math.min(99, Math.floor(+d[1]) || 0);
+      if (!t || a < 1 || (t.grupp && grupp[t.grupp])) return;
+      if (t.grupp) grupp[t.grupp] = 1; ut[t.id] = a;
+    });
+    return ut;
+  }
   /* Lankens antal (?n=) ar saljarens forslag. Har kunden andrat sedan dess galler kundens val, tills en lank med ett ANNAT forslag oppnas. */
-  var lank = (q.get("n") || "") + "|" + (q.get("elavtal") || ""), egen = spar.lank === lank;
-  var S = { lank: lank, n: klamp(egen && spar.n || +q.get("n") || spar.n || m.forval), t: spar.t || {}, e: egen ? !!spar.e : q.has("elavtal") ? q.get("elavtal") === "1" : !!spar.e };
-  /* Hur manga moduler kunden har i dag. Fylls i av saljaren (?har=4, ?har=0 = okant). Okant = null, och da visas inget om det. */
-  var har = q.has("har") ? +q.get("har") : (D.exempel.har || 0); har = har > 0 ? Math.max(m.minst, Math.min(m.mest - 1, Math.round(har))) : null;
+  var lank = (q.get("n") || "") + "|" + (q.get("elavtal") || "") + "|" + (q.get("t") || ""), egen = spar.lank === lank;
+  var S = { lank: lank, n: klamp(egen && spar.n || +q.get("n") || spar.n || m.forval, tak), t: !egen && q.has("t") ? tjanster(q.get("t")) : spar.t || {}, e: egen ? !!spar.e : q.has("elavtal") ? q.get("elavtal") === "1" : !!spar.e };
   var lyss = [];
   var bas = document.currentScript.getAttribute("data-assets") || "../../";
   function tal(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
@@ -56,6 +72,10 @@
     if (utan > 0) rader.push({ id: "_tak", namn: "Del som inte ryms i avdraget", antal: 1, pris: utan, avdrag: "tak" });
     var halva = (brutto - nt) * 2 >= brutto - 1, stor = ((har || m.minst) + n) * m.modul_kwh > 20;
     return { har: har, blir: har ? har + n : null, ryms: har ? har + n <= m.mest : null,
+      lage: !har ? "okant" : !tak ? "fullt" : har + n <= m.mest ? "ryms" : m.utbygg ? "torn" : "gar-inte",
+      harKwh: har ? har * m.modul_kwh : null, blirKwh: har ? (har + n) * m.modul_kwh : null,
+      kanTillkomma: m.kan_tillkomma.rader.filter(function (_, i) { var x = m.kan_tillkomma.nar[i];
+        return !(x === "torn" && har && har + n <= m.mest) && !(x === "bas" && har && har + n <= 11); }),
       over20: stor ? "ja" : har ? "nej" : "kanske",       // ja = sant for varje kund med den har modellen, aldrig ett "om"
       avdragNamn: halva ? "50 % avdrag för grön teknik" : "Avdrag för grön teknik",
       tvaPersoner: gt - gtNetto > 50000, n: n, kwh: k, brutto: brutto, avdrag: brutto - nt, netto: nt, perkwh: Math.floor(nt / k + 0.5),
@@ -76,15 +96,16 @@
     var r = rakna(); fyll(r); lyss.forEach(function (f) { f(r, orsak); });
   }
   window.Offert = { data: D, m: m, kr: kr, tal: tal, kwh: kwh, rakna: rakna,
-    moduler: function (n) { n = klamp(n); if (n !== S.n) { S.n = n; ut("moduler"); } },
+    max: tak, moduler: function (n) { n = klamp(n, tak); if (n !== S.n) { S.n = n; ut("moduler"); } },
     tillval: function (id, a) {
       var t = D.tillval.filter(function (x) { return x.id === id; })[0]; if (!t) return;
       if (t.grupp) D.tillval.forEach(function (x) { if (x.grupp === t.grupp) delete S.t[x.id]; });
       if (a) S.t[id] = a; else delete S.t[id]; ut("tillval"); },
     elavtal: function (ja) { ja = !!ja; if (ja !== S.e) { S.e = ja; ut("elavtal"); } },
     antal: function (id) { return S.t[id] || 0; },
-    /* Lanken att skicka hem: samma antal och elavtal som kunden ser. Tillvalen foljer inte med. */
-    lank: function () { var u = new URL(location.href); u.searchParams.delete("vy"); u.searchParams.set("n", S.n); if (S.e) u.searchParams.set("elavtal", "1"); else u.searchParams.delete("elavtal"); u.hash = ""; return u.href; },
+    /* Lanken att skicka hem: samma antal och elavtal som kunden ser. Tillvalen foljer med. */
+    lank: function () { var u = new URL(location.href); u.searchParams.delete("vy"); u.searchParams.set("n", S.n); if (S.e) u.searchParams.set("elavtal", "1"); else u.searchParams.delete("elavtal");
+      var t = Object.keys(S.t).map(function (k) { return k + ":" + S.t[k]; }).join(","); if (t) u.searchParams.set("t", t); else u.searchParams.delete("t"); u.hash = ""; return u.href; },
     /* Svaret minns fliken (prototyp). I skarp drift avgor servern: en accepterad offert visar alltid tacket. */
     svar: function (v) { try { if (v === undefined) return sessionStorage.getItem(nyckel + "-svar"); if (v) sessionStorage.setItem(nyckel + "-svar", v); else sessionStorage.removeItem(nyckel + "-svar"); } catch (_) {} return v || null; },
     pa: function (f) { lyss.push(f); var r = rakna(); fyll(r); f(r, "start"); },

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="sv" data-vy="offert">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mitt förslag till dig, Ampy</title>
+<meta name="description" content="Ett förslag på fler batterimoduler, med pris efter avdrag för grön teknik.">
+<link rel="stylesheet" href="../varumarke/typsnitt/typsnitt.css"><link rel="stylesheet" href="../varumarke/ampy.css">
+<link rel="stylesheet" href="../greenely/greenely.css"><link rel="stylesheet" href="stil.css">
+</head>
+<body class="ampy-sno">
+
+<header class="huvud mitt">
+  <img src="../varumarke/logotyp/ampy-logotyp-skog.svg" alt="Ampy" width="105" height="28">
+  <p><span>Offert <span data-t="offertnr"></span></span> <span class="giltig">Gäller till och med <span data-t="giltig" class="hel"></span></span></p>
+</header>
+
+<main>
+<noscript><p class="mitt">Priset räknas ut i din webbläsare, och det gick inte att starta. Ladda om sidan eller ring 010-265 79 79, så går vi igenom offerten.</p></noscript>
+
+<!-- ============ BREVET ============ -->
+<div data-visa="offert">
+<article class="brev mitt">
+  <div class="mening">
+    <h1 id="mening" tabindex="-1">
+      <span class="led">Hej <span data-t="kund"></span>, här är mitt förslag: </span>
+      <span class="led"><button type="button" class="val" id="valknapp" aria-expanded="false" aria-controls="valblad" aria-describedby="valtips"><span data-t="antalord"></span><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg></button> till i <span data-t="platsen"></span><span data-t="tillvalsled"></span> </span>
+      <span class="led">för <span class="belopp"><span data-o="attBetala"></span>.</span></span>
+    </h1>
+    <p id="valtips" class="dold">Tryck för att ändra antalet moduler.</p>
+    <fieldset class="valblad" id="valblad" hidden>
+      <legend>Hur många moduler vill du lägga till?</legend>
+      <div class="valen" id="valen"></div>
+    </fieldset>
+    <p class="dold" role="status" id="upplast"></p>
+  </div>
+
+  <div class="kropp">
+    <p class="ingress">Du får <span data-o="kwh" class="hel"></span> mer lagring, till <span data-o="perkwh" class="hel"></span> per kWh. Arbete och material ingår i priset. Du betalar när arbetet är klart.</p>
+    <dl class="kalkyl" data-kalkyl></dl>
+    <p class="notis" data-notis hidden></p>
+  </div>
+
+  <address class="rasmus">
+    <img data-bokare alt="" width="128" height="128">
+    <div>
+      <p class="namn" data-t="bokare"></p>
+      <p>Ring mig om du undrar något.</p>
+      <a class="tel" data-tel></a>
+    </div>
+  </address>
+
+  <div class="svar">
+    <section class="ps" aria-labelledby="ps"><h2 id="ps"><abbr title="Post scriptum">PS</abbr></h2><div data-greenely="kort"></div></section>
+    <div class="knappar">
+      <button type="button" class="ampy-knapp" data-oppna="bekrafta">Acceptera offert</button>
+      <button type="button" class="ampy-knapp ampy-knapp--ram" data-oppna="fraga">Fråga eller ändra något</button>
+      <button type="button" class="tyst" data-oppna="avboj">Avböj</button>
+    </div>
+  </div>
+</article>
+
+<section class="platsen mitt" aria-labelledby="innan">
+  <figure>
+    <div class="ruta"><div class="scen"><img class="garage" src="../bilder/garage-2400.jpg" srcset="../bilder/garage-1200.jpg 1200w, ../bilder/garage-2400.jpg 2400w" sizes="(min-width:992px) 1000px, 700px" alt="" width="2400" height="1600"><span class="torn"></span></div></div>
+    <figcaption><span data-t="bildtext"></span> Garaget är ett exempel.</figcaption>
+  </figure>
+  <div class="svaren">
+    <h2 id="innan">Innan du svarar</h2>
+    <h3>Vad ingår?</h3>
+    <p data-t="ingar"></p>
+    <h3>Kan priset ändras?</h3>
+    <p>Ja, om jobbet visar sig kräva mer eller mindre än det som står här. Vi kontrollerar innan vi beställer, och du får det nya priset först. <span data-t="brand"></span> <a href="#tillkomma" id="lankTillkomma">Se vad som kan tillkomma</a></p>
+    <h3>När kommer ni?</h3>
+    <p>Tidigast <span data-t="tidigast" class="hel"></span>. Vi bokar dagen med dig.</p>
+    <h3>När betalar jag?</h3>
+    <p>När arbetet är klart. Då får du en faktura med 14 dagars betalningstid, och avdraget är redan draget.</p>
+    <button type="button" class="ampy-knapp" data-oppna="bekrafta">Acceptera offert</button>
+  </div>
+</section>
+
+<section class="omdome ampy-skog" aria-label="Omdöme från en batterikund">
+  <div class="mitt">
+    <blockquote><p data-t="citat"></p></blockquote>
+    <div class="kalla">
+      <p><span data-t="citatnamn"></span>, batterikund</p>
+      <button type="button" class="lank" data-oppna="omdomen">Läs hela</button>
+      <a class="lank" href="https://www.google.com/maps/place/Ampy/@59.3576299,17.9842061,17z/data=!3m1!4b1!4m6!3m5!1s0x2bec1ce5c4ed9ce9:0xfce1752e84a1bfee!8m2!3d59.3576272!4d17.986781!16s%2Fg%2F11ypjy9rrm" target="_blank" rel="noopener">Läs omdömena på Google<span class="dold">, öppnas i ny flik</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="mer mitt" aria-label="Mer om offerten">
+  <div class="vik">
+    <details><summary><span>Bra att veta om <span data-o="modell"></span></span></summary><div data-t="braattveta"></div></details>
+    <details id="tillkomma"><summary>Kostnader som kan tillkomma</summary><div data-t="tillkomma"></div></details>
+    <details id="tillval"><summary>Lägg till en tjänst</summary><div><p>Priserna är med moms och efter avdrag. Ditt pris nu: <b data-o="attBetala" class="hel"></b></p><ul class="tillval" id="tillvalslista"></ul></div></details>
+    <p class="villkor"><a data-villkor target="_blank" rel="noopener">Läs våra köpvillkor</a></p>
+  </div>
+  <ul class="marken" aria-label="Registrerade, försäkrade och kontrollerbara">
+    <li><img data-asset="assets/img/cert-elsakerhetsverket.webp" alt="Elsäkerhetsverket"></li>
+    <li><img data-asset="assets/img/cert-installatorsforetagen.svg" alt="Installatörsföretagen"></li>
+    <li><img data-asset="assets/img/cert-id06.webp" alt="ID06"></li>
+    <li><img data-asset="assets/img/cert-trygg-hansa.webp" alt="Trygg-Hansa"></li>
+  </ul>
+</section>
+</div>
+
+<!-- ============ EFTER JA ============ -->
+<div data-visa="tack" hidden>
+<article class="efter mitt">
+  <div class="efter__text">
+    <h1 tabindex="-1">Din offert är nu accepterad!</h1>
+    <p class="stor">Tack <span data-t="kund"></span>. Du har beställt <span data-t="antalord"></span> till i <span data-t="platsen"></span><span data-t="tillvalsled"></span>.</p>
+    <dl class="kalkyl" data-kalkyl></dl>
+    <p class="notis" data-notis hidden></p>
+    <h2>Det här händer nu</h2>
+    <p>Vi kontrollerar att modulerna passar ditt batteri, din växelriktare och platsen. Sedan beställer vi dem och bokar en dag med dig, tidigast <span data-t="tidigast" class="hel"></span>. Du betalar när arbetet är klart.</p>
+  </div>
+  <address class="rasmus">
+    <img data-bokare alt="" width="128" height="128">
+    <div><p class="namn" data-t="bokare"></p><p>Ring mig om du undrar något.</p><a class="tel" data-tel></a></div>
+  </address>
+  <div class="efter__bild"><div class="ruta"><div class="scen"><img class="garage" src="../bilder/garage-1200.jpg" alt="" width="1200" height="800" loading="lazy"><span class="torn"></span></div></div></div>
+  <div class="efter__greenely" id="tackGreenely" hidden><div data-greenely="tack"></div></div>
+  <section class="granne ampy-ek" aria-labelledby="granne">
+    <h2 id="granne">Rekommendera och få rabatt</h2>
+    <div>
+      <p>Ge bort <span data-t="granne"></span> rabatt och få <span data-t="granne"></span> rabatt själv för varje person som beställer.</p>
+      <button type="button" class="ampy-knapp" id="kopiera">Kopiera din länk</button>
+      <p class="kopierad" role="status" id="kopierad"></p>
+    </div>
+  </section>
+</article>
+</div>
+
+<!-- ============ EFTER NEJ ============ -->
+<div data-visa="avbojd" hidden>
+<article class="efter efter--nej mitt">
+  <div class="efter__text">
+    <h1 tabindex="-1">Tack, du har nu avböjt offerten</h1>
+    <p class="stor">Ändrade du dig, eller vill du ha en ny offert? Ring, så ordnar vi det.</p>
+    <p><button type="button" class="ampy-knapp ampy-knapp--ram" data-till="offert">Tillbaka till offerten</button></p>
+  </div>
+  <address class="rasmus">
+    <img data-bokare alt="" width="128" height="128">
+    <div><p class="namn" data-t="bokare"></p><p>Du når mig här.</p><a class="tel" data-tel></a></div>
+  </address>
+</article>
+</div>
+</main>
+
+<footer class="fot ampy-djupskog"><div class="mitt">
+  <img src="../varumarke/logotyp/ampy-logotyp-sno.svg" alt="Ampy" width="90" height="24">
+  <p>Ampy Nordic AB, org.nr 559254-9819</p>
+  <a data-tel></a><a data-villkor target="_blank" rel="noopener">Köpvillkor</a>
+</div></footer>
+
+<!-- ============ BLADEN ============ -->
+<dialog id="bekrafta" aria-labelledby="bekrafta-r">
+  <h2 id="bekrafta-r" tabindex="-1">Stämmer det här?</h2>
+  <p class="stor"><span data-t="antalordStor"></span> till i <span data-t="platsen"></span><span data-t="tillvalsled"></span></p>
+  <p class="stort" data-o="attBetala"></p>
+  <p data-t="bekraftaMer"></p>
+  <p>Du betalar när arbetet är klart, inom 14 dagar från fakturan.</p>
+  <div class="knappar"><button type="button" class="ampy-knapp" id="ja">Ja, acceptera offerten</button><button type="button" class="ampy-knapp ampy-knapp--ram" data-stang>Tillbaka</button></div>
+  <p class="fin">Du beställer enligt offerten och våra <a data-villkor target="_blank" rel="noopener">köpvillkor</a>.</p>
+</dialog>
+
+<dialog id="fraga" aria-labelledby="fraga-r">
+  <form method="dialog" novalidate>
+    <h2 id="fraga-r">Vad vill du veta eller ändra?</h2>
+    <label for="fragetext" class="dold">Din fråga</label>
+    <textarea id="fragetext" rows="5" placeholder="Till exempel: Jag har fyra moduler i dag. Får två till plats?"></textarea>
+    <p class="fel" role="alert" id="fragefel"></p>
+    <div class="knappar"><button type="submit" class="ampy-knapp"><span>Skicka till <span data-t="fornamn"></span></span></button><button type="button" class="ampy-knapp ampy-knapp--ram" data-stang>Tillbaka</button></div>
+  </form>
+  <div class="klart" hidden><h2 tabindex="-1">Tack, <span data-t="fornamn"></span> har fått din fråga</h2><p>Offerten ligger kvar här under tiden.</p><div class="knappar"><button type="button" class="ampy-knapp" data-stang>Tillbaka till offerten</button></div></div>
+</dialog>
+
+<dialog id="avboj" aria-labelledby="avboj-r">
+  <form method="dialog">
+    <fieldset><legend id="avboj-r">Vill du berätta varför? Frivilligt.</legend>
+      <label class="skal"><input type="radio" name="skal"><i></i>Priset passade inte</label>
+      <label class="skal"><input type="radio" name="skal"><i></i>Jag vill vänta</label>
+      <label class="skal"><input type="radio" name="skal"><i></i>Jag valde en annan firma</label>
+      <label class="skal"><input type="radio" name="skal"><i></i>Jag är osäker på om det passar mitt batteri</label>
+      <label class="skal"><input type="radio" name="skal"><i></i>Jag behöver inte fler moduler</label>
+    </fieldset>
+    <div class="knappar"><button type="submit" class="ampy-knapp ampy-knapp--ram">Avböj offerten</button><button type="button" class="tyst" data-stang>Tillbaka</button></div>
+  </form>
+</dialog>
+
+<dialog id="omdomen" aria-labelledby="omdomen-r">
+  <h2 id="omdomen-r" tabindex="-1">Omdömen från batterijobb</h2>
+  <p class="fin">Ordagrant från Google.</p>
+  <div id="allaomdomen"></div>
+  <div class="knappar"><button type="button" class="ampy-knapp ampy-knapp--ram" data-stang>Tillbaka</button></div>
+</dialog>
+
+<script src="../motor/data.js"></script><script src="../motor/motor.js" data-assets="../../"></script>
+<script src="../greenely/greenely.js"></script><script src="skript.js"></script>
+</body>
+</html>
