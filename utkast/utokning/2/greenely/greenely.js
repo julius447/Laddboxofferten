@@ -1,33 +1,104 @@
-/* AMPY x GREENELY. Kraver motor/motor.js. <div data-greenely="kort|rad|val|tack"></div>
+/* AMPY x GREENELY, Kortet. Global del i alla offertmallar. Kraver motor/motor.js (window.Offert).
+   <div data-greenely="kort"></div>                           i offerten, efter priset och fore summeringen
+   <div data-greenely="tack" data-lank="https://..."></div>   efter ja, bara nar elavtalet ar valt
    Rabatten ar aldrig forvald. Villkoret star alltid i samma behallare som beloppet.
-   LANKEN: kundens egen, skapas av CRM:et vid ja (slumpad referens, se greenely-integration/01-integration-spec.md §3).
-   Tills den finns pekar knappen pa data-lank, annars ingenstans. */
+   LANKEN: kundens egen, skapas av CRM:et vid ja (greenely-integration/01-integration-spec.md §3).
+   Tills den finns pekar knappen ingenstans.
+   RESTEN AV SIDAN: varje synligt data-o="attBetala" utanfor en upplasningsyta byter siffra for siffra, samtidigt som kortet.
+   data-las="0|1" laser ett kort i ett lage. Bara for provsidan. */
 (function () {
   "use strict";
-  var O = window.Offert, L = (document.currentScript.getAttribute("data-varumarke") || "../varumarke/") + "logotyp/";
-  var bock = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4 4.7 9 10 3.4"/></svg>', pil = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>';
-  function par(ton) { return '<div class="gx__par" role="img" aria-label="Ampy och Greenely i samarbete"><img class="gx-ampy" src="' + L + 'ampy-logotyp-' + ton + '.svg" alt="" width="105" height="28"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg><img class="gx-green" src="' + L + 'greenely-' + ton + '.webp" alt="" width="189" height="34"></div>'; }
-  var R = O.kr(O.data.elavtal.rabatt), T = O.tal(O.data.elavtal.rabatt);
-  var villkor = "Rabatten gäller när du har signerat elavtalet. Annars betalar du ordinarie pris.";
-  var mer = '<details><summary>Så fungerar elavtalet</summary><ul><li><b>Priset</b> följer elbörsen kvart för kvart, plus Greenelys påslag.</li><li><b>Månadsavgiften</b> är 0 kr och avtalet har ingen bindningstid.</li><li><b>Du signerar själv</b> med BankID, efter att du har accepterat offerten. Greenely sköter bytet.</li><li><b>Går avtalet inte igenom</b>, eller ångrar du det, gäller priset utan rabatt.</li><li><b>Gäller dig</b> som inte redan är kund hos Greenely.</li></ul></details>';
-  var mall = {
-    kort: function () { return ['gx--skog gx-kort', '<div class="gx__yta">' + par("sno") + '<div class="gx__erbj"><p class="gx__tal">' + T + ' <small>kr</small></p><h2 class="gx__rubrik">lägre pris när du byter elavtal</h2></div><div class="gx__gor"><button type="button" class="gx__knapp" data-gx-knapp aria-pressed="false"></button><p class="gx__fin gx__dampad" data-gx-villkor></p></div>' + mer + '</div>']; },
-    rad: function () { return ['gx--ljus gx-rad', '<div class="gx__yta">' + par("skog") + '<label class="gx__val"><span><span class="gx__namn">Byt elavtal, få ' + R + ' rabatt</span><span class="gx__fin" style="display:block">' + villkor + '</span></span><input type="checkbox" role="switch" data-gx-ruta><span class="gx__reglage" aria-hidden="true"></span></label>' + mer + '</div>']; },
-    val: function (i) { var r = function (v, n, d) { return '<label><input type="radio" name="gx' + i + '" value="' + v + '"><span class="gx__ruta"><span class="gx-n">' + n + '</span><span class="gx-p" data-o="' + d + '"></span><span class="gx-b">' + bock + '</span></span></label>'; };
-      return ['gx--ljus gx-val', '<div class="gx__yta">' + par("skog") + '<h2 class="gx__rubrik">Byt elavtal och få lägre pris</h2><div class="gx__par2" role="radiogroup" aria-label="Med eller utan elavtal">' + r(1, "Med elavtal från Greenely", "medElavtal") + r(0, "Jag behåller mitt elavtal", "utanElavtal") + '</div><p class="gx__fin gx__dampad">' + villkor + '</p>' + mer + '</div>']; },
-    tack: function () { return ['gx--skog gx-tack', '<div class="gx__yta">' + par("sno") + '<div><h2 class="gx__rubrik">Teckna elavtalet, så drar vi av rabatten</h2><p class="gx__text gx__dampad" style="margin-top:12px">Det här är din egen länk. Fyll i dina uppgifter och signera med BankID, så blir ditt pris <b style="font-weight:500;color:var(--gx-text)" data-o="medElavtal"></b>.</p></div><a class="gx__knapp" data-gx-lank>Teckna elavtalet ' + pil + '</a><p class="gx__fin gx__dampad">Den som står på ert nätavtal behöver signera. ' + villkor + '</p></div>']; }
-  };
-  var alla = [].slice.call(document.querySelectorAll("[data-greenely]"));
-  alla.forEach(function (e, i) { var m = mall[e.getAttribute("data-greenely")](i); e.className = (e.className + " gx " + m[0]).trim(); e.innerHTML = m[1];
-    var k = e.querySelector("[data-gx-knapp]"), r = e.querySelector("[data-gx-ruta]"), l = e.querySelector("[data-gx-lank]");
-    if (k) k.addEventListener("click", function () { O.elavtal(k.getAttribute("aria-pressed") !== "true"); });
-    if (r) r.addEventListener("change", function () { O.elavtal(r.checked); });
-    if (l && e.getAttribute("data-lank")) { l.href = e.getAttribute("data-lank"); }
-    [].forEach.call(e.querySelectorAll('input[type=radio]'), function (x) { x.addEventListener("change", function () { O.elavtal(x.value === "1"); }); }); });
-  O.pa(function (r) { alla.forEach(function (e) { e.setAttribute("data-vald", r.elavtal ? "1" : "0");
-    var k = e.querySelector("[data-gx-knapp]"), c = e.querySelector("[data-gx-ruta]"), v = e.querySelector("[data-gx-villkor]");
-    if (v) v.textContent = r.elavtal ? "Du får din egen länk när du har accepterat offerten. Rabatten gäller när du har signerat elavtalet." : villkor;
-    if (k) { k.setAttribute("aria-pressed", r.elavtal); k.innerHTML = r.elavtal ? bock + "Rabatten är vald" : "Ja, jag vill byta elavtal"; }
-    if (c) c.checked = r.elavtal;
-    [].forEach.call(e.querySelectorAll('input[type=radio]'), function (x) { x.checked = (x.value === "1") === r.elavtal; }); }); });
+  var O = window.Offert; if (!O) return;
+  var L = (document.currentScript.getAttribute("data-varumarke") || "../varumarke/") + "logotyp/";
+  var bock = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.6 7.3 13.2 14.6 5.4"/></svg>';
+  var pil = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>';
+  var par = '<div class="gx__par" role="img" aria-label="Ampy och Greenely i samarbete">' +
+    '<img class="gx-ampy" src="' + L + 'ampy-logotyp-sno.svg" alt="" width="105" height="28">' +
+    '<span class="gx__kryss"><i></i><svg viewBox="0 0 16 16"><path vector-effect="non-scaling-stroke" d="M1 1l14 14M15 1 1 15"/></svg></span>' +
+    '<img class="gx-green" src="' + L + 'greenely-sno.webp" alt="" width="189" height="34"></div>';
+  var mer = '<details><summary>Så fungerar elavtalet</summary><dl>' + [
+    ["Bytet", "När du har accepterat offerten får du en egen länk och signerar med BankID. Den som står på nätavtalet behöver signera. Greenely sköter resten."],
+    ["Elpriset", "Följer elbörsen kvart för kvart, plus Greenelys påslag. Månadsavgiften är 0 kr och avtalet har ingen bindningstid."],
+    ["Om avtalet inte blir av", "Går det inte igenom, eller ångrar du det, gäller priset utan rabatt."],
+    ["Vem det gäller", "Dig som inte redan är kund hos Greenely."]
+  ].map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + "</dl></details>";
+
+  function kort() {
+    return '<div class="gx__yta">' + par + '<div class="gx__erbj">' +
+      '<h2 class="gx__rubrik"><span class="gx__tal"></span> <span class="gx__mening"></span></h2>' +
+      '<button type="button" class="gx__knapp" aria-pressed="false"></button>' +
+      '<p class="gx__fin"></p></div>' + mer + "</div>";
+  }
+  function tack() {
+    return '<div class="gx__yta">' + par + '<div class="gx__erbj">' +
+      '<h2 class="gx__rubrik"><span class="gx__mening">Teckna elavtalet, så drar vi av rabatten</span></h2>' +
+      '<p class="gx__text">Det här är din egen länk till elbolaget Greenely. Signera med BankID, så blir ditt pris <b data-o="medElavtal"></b>.</p>' +
+      '<a class="gx__knapp">Teckna elavtalet ' + pil + "</a>" +
+      '<p class="gx__fin">Den som står på nätavtalet behöver signera. Utan signerat avtal: <b data-o="utanElavtal"></b>.</p></div></div>';
+  }
+
+  /* Siffra for siffra: texten ar hela tiden den nya, och blir vanlig text igen efterat. */
+  function rulla(e, fore) {
+    var ny = e.textContent; if (fore === ny || (e.checkVisibility && !e.checkVisibility())) return;
+    var ned = +fore.replace(/\D/g, "") > +ny.replace(/\D/g, ""), skift = fore.length - ny.length, del = document.createDocumentFragment();
+    for (var i = 0; i < ny.length; i++) {
+      var g = fore[i + skift] || "";
+      if (g === ny[i]) { del.appendChild(document.createTextNode(ny[i])); continue; }
+      var h = document.createElement("span"), s = document.createElement("span");
+      h.className = "gx-hjul" + (ned ? "" : " gx-hjul--upp"); s.setAttribute("data-fore", g); s.textContent = ny[i]; h.appendChild(s); del.appendChild(h);
+    }
+    e.textContent = ""; e.appendChild(del);
+    setTimeout(function () { if (e.querySelector(".gx-hjul") && e.textContent === ny) e.textContent = ny; }, 280);
+  }
+
+  function visa(e, r, orsak) {
+    var las = e.getAttribute("data-las"), ja = las === null ? r.elavtal : las === "1";
+    e.setAttribute("data-vald", ja ? "1" : "0");
+    var k = e.querySelector("button.gx__knapp"); if (!k) return;
+    var tal = e.querySelector(".gx__tal"), rubrik = e.querySelector(".gx__rubrik"), n = ja ? r.total - r.rabatt : r.rabatt;
+    tal.innerHTML = O.tal(n) + " <small>kr</small>"; tal.toggleAttribute("data-langt", n > 99999);
+    e.querySelector(".gx__mening").textContent = (ja ? "ditt" : "lägre") + " pris när du byter elavtal";
+    e.querySelector(".gx__fin").innerHTML = ja
+      ? "Du får din egen länk när du har accepterat. Utan signerat avtal: <b>" + O.kr(r.total) + "</b>."
+      : "Gäller när du har signerat med elbolaget Greenely. Annars betalar du ordinarie pris.";
+    k.setAttribute("aria-pressed", ja ? "true" : "false");
+    k.setAttribute("aria-label", ja ? "Rabatten är vald. Ta bort" : "Ja, jag vill byta elavtal");
+    k.innerHTML = ja ? bock + "Rabatten är vald <u>Ta bort</u>" : "Ja, jag vill byta elavtal";
+    rubrik.classList.remove("gx__byt"); if (orsak === "elavtal") { void rubrik.offsetWidth; rubrik.classList.add("gx__byt"); }
+  }
+
+  var alla = [].slice.call(document.querySelectorAll("[data-greenely]")), senast = 0, fore = null, rost, klocka;
+  if (!alla.length) return;
+  alla.forEach(function (e) {
+    var typ = e.getAttribute("data-greenely") === "tack" ? "tack" : "kort";
+    e.classList.add("gx", "gx-" + typ); e.innerHTML = typ === "tack" ? tack() : kort();
+    var k = e.querySelector(".gx__knapp");
+    if (typ === "tack") { if (e.getAttribute("data-lank")) k.href = e.getAttribute("data-lank"); return; }
+    k.addEventListener("keydown", function (h) { if (h.repeat) h.preventDefault(); });   // Enter som halls nere trycker en gang
+    k.addEventListener("click", function () {
+      var nu = Date.now(); if (nu - senast < 350) return; senast = nu;                    // dubbelklick ar ett ja, inte ja och nej
+      O.elavtal(k.getAttribute("aria-pressed") !== "true");
+    });
+  });
+
+  /* Priset lases upp en gang. Gor sidan det redan sjalv tiger kortet. */
+  var LIVE = '[aria-live]:not([aria-live="off"]),[role="status"],[role="alert"]';
+  rost = document.createElement("p"); rost.className = "gx-osynlig"; rost.setAttribute("role", "status"); document.body.appendChild(rost);
+  function las(r) {
+    rost.textContent = ""; clearTimeout(klocka);
+    klocka = setTimeout(function () {
+      if ([].some.call(document.querySelectorAll(LIVE), function (e) { return e.textContent.indexOf(O.tal(r.attBetala)) > -1; })) return;
+      rost.textContent = (r.elavtal ? "Rabatten är vald. Ditt pris är nu " : "Rabatten är borttagen. Ditt pris är ") + O.kr(r.attBetala) + ".";
+    }, 60);
+  }
+  O.pa(function (r, orsak) {
+    alla.forEach(function (e) { visa(e, r, orsak); });
+    if (orsak === "elavtal") {
+      [].forEach.call(document.querySelectorAll('[data-o="attBetala"]'), function (e) {
+        if (!e.closest(LIVE)) rulla(e, e.getAttribute("data-o-form") === "tal" ? O.tal(fore) : O.kr(fore));
+      });
+      las(r);
+    }
+    fore = r.attBetala;
+  });
 })();

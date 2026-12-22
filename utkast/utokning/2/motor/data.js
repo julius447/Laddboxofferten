@@ -13,7 +13,8 @@ window.OFFERT={
  },
  "exempel": {
   "giltig_till": "21 januari 2027",
-  "tidigast": "vecka 3"
+  "tidigast": "vecka 3",
+  "har": 4
  },
  "personer": 2,
  "telefon": "010-265 79 79",
@@ -21,6 +22,8 @@ window.OFFERT={
  "villkor": "https://ampy.se/kopvillkor",
  "modeller": [
   {
+   "minst": 3,
+   "mest": 15,
    "id": "dyness-stack100-pro",
    "namn": "Dyness Stack100 Pro",
    "modul_kwh": 5.12,
@@ -116,6 +119,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 3,
+   "mest": 15,
    "id": "dyness-stack100",
    "namn": "Dyness Stack100",
    "modul_kwh": 5.12,
@@ -212,6 +217,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 2,
+   "mest": 6,
    "id": "dyness-tower-pro",
    "namn": "Dyness Tower Pro",
    "modul_kwh": 3.84,
@@ -301,6 +308,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 2,
+   "mest": 8,
    "id": "eway-7600-pro",
    "namn": "Eway 7600 Pro",
    "modul_kwh": 7.68,
@@ -397,6 +406,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 2,
+   "mest": 8,
    "id": "eway-7600",
    "namn": "Eway 7600",
    "modul_kwh": 7.68,
@@ -494,6 +505,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 2,
+   "mest": 8,
    "id": "eway-9200",
    "namn": "Eway 9200",
    "modul_kwh": 9.22,
@@ -590,6 +603,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 1,
+   "mest": 3,
    "id": "huawei-luna-e0",
    "namn": "Huawei LUNA2000 S0",
    "modul_kwh": 5.0,
@@ -667,6 +682,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 1,
+   "mest": 3,
    "id": "huawei-luna-e1",
    "namn": "Huawei LUNA2000 S1",
    "modul_kwh": 5.0,
@@ -744,6 +761,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 2,
+   "mest": 7,
    "id": "pylontech-force",
    "namn": "Pylontech Force H3",
    "modul_kwh": 5.12,
@@ -833,6 +852,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 1,
+   "mest": 5,
    "id": "saj-hs2",
    "namn": "SAJ HS2",
    "modul_kwh": 5.0,
@@ -916,6 +937,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 1,
+   "mest": 4,
    "id": "saj-hs3",
    "namn": "SAJ HS3",
    "modul_kwh": 5.0,
@@ -1005,6 +1028,8 @@ window.OFFERT={
    }
   },
   {
+   "minst": 1,
+   "mest": 6,
    "id": "saj-hs5-ek70",
    "namn": "SAJ HS5 EK70",
    "modul_kwh": 9.0,
