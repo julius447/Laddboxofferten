@@ -59,8 +59,8 @@
     tal.innerHTML = O.tal(n) + " <small>kr</small>"; tal.toggleAttribute("data-langt", n > 99999);
     e.querySelector(".gx__mening").textContent = (ja ? "ditt" : "lägre") + " pris när du byter elavtal";
     e.querySelector(".gx__fin").innerHTML = ja
-      ? "Du får din egen länk när du har accepterat. Utan signerat avtal: <b>" + O.kr(r.total) + "</b>."
-      : "Gäller när du har signerat med elbolaget Greenely. Annars betalar du ordinarie pris.";
+      ? "Du får din egen länk när du har accepterat, och signerar med BankID. Utan signerat avtal: <b>" + O.kr(r.total) + "</b>."
+      : "<b>Du tecknar inget elavtal här.</b> Rabatten gäller när du har signerat med elbolaget Greenely, annars gäller ordinarie pris.";
     k.setAttribute("aria-pressed", ja ? "true" : "false");
     k.setAttribute("aria-label", ja ? "Rabatten är vald. Ta bort" : "Ja, jag vill byta elavtal");
     k.innerHTML = ja ? bock + "Rabatten är vald <u>Ta bort</u>" : "Ja, jag vill byta elavtal";
