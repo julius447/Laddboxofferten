@@ -152,14 +152,15 @@ s { text-decoration-thickness: 1px; }
 .stegare > div { line-height: 1.25; }
 .stegare b { display: block; font-size: var(--t-namn); font-weight: 500; letter-spacing: -.015em; color: var(--skog); }
 .stegare span { font-size: var(--t-liten); color: var(--sten); }
-.stegare button { position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--skog); transition: background-color 160ms var(--kurva); }
-.stegare button::before, .stegare button[data-fler]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; margin: -1px 0 0 -9px; background: var(--sno); }
+.stegare button { position: relative; width: 56px; height: 56px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--skog); transition: box-shadow 160ms var(--kurva); }
+.stegare button::before, .stegare button[data-fler]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; margin: -1px 0 0 -9px; background: var(--skog); }
 .stegare button[data-fler]::after { transform: rotate(90deg); }
-@media (hover: hover) { .stegare button:hover { background: var(--djupskog); } }
-.stegare button:disabled { background: none; box-shadow: inset 0 0 0 1px var(--linje); }
+@media (hover: hover) { .stegare button:hover { box-shadow: inset 0 0 0 2.5px var(--skog); } }
+.stegare button:disabled { box-shadow: inset 0 0 0 1px var(--linje); }
 .stegare button:disabled::before, .stegare button:disabled::after { background: var(--lavgra); }
 .kop .liten { margin-top: 8px; }
-.kop .knapp { margin-top: var(--l16); }
+.kop .knapp { margin-top: var(--l24); }
+.kop .knapp + .knapp { margin-top: var(--l16); }
 .kort { padding: 24px; border-radius: var(--radie-stor); background: var(--vit); box-shadow: var(--skugga); }
 .kvitto { display: grid; gap: 12px; }
 .kvitto__rad { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
@@ -218,7 +219,7 @@ html[data-fel] :is(main, .fot, .list, .topp) { display: none; }
   .scen__betyg { left: 48px; bottom: 40px; }
   .topp { inset: 24px auto auto 24px; right: calc(456px + var(--spalt) + var(--hoger)); height: 88px; padding-inline: 48px; }
   .topp img { width: 108px; }
-  .vag { width: auto; margin: 0; padding: clamp(24px, 9svh, 96px) 0 var(--l96); }
+  .vag { width: auto; margin: 0; padding: clamp(24px, 9svh, 96px) 0 0; }
   .steg__nr { margin-top: 5px; }
   .steg__topp { margin-bottom: var(--l32); }
   .steg__topp + .liten { margin: -20px 0 var(--l32); }
@@ -261,13 +262,13 @@ html:not([data-vy="offert"]) .fot { padding-bottom: var(--l48); }
 html:not([data-vy="offert"]) .fot__tel { display: none; }
 html:not([data-vy="offert"]) .fot p { margin-top: 24px; }
 .svar__kvitto { overflow: hidden; border-radius: var(--radie-stor); background: var(--vit); color: var(--kol); }
-.svar .svar__bild { position: relative; container-type: size; overflow: hidden; background: #c9c3b8; width: 100%; height: clamp(var(--minst, 112px), var(--vill, 0px), var(--mest, 176px)); border-radius: 0; }
+.svar .svar__bild { position: relative; container-type: size; overflow: hidden; background: #c9c3b8; width: 100%; height: clamp(var(--minst, 112px), var(--vill, 0px), var(--mest, 240px)); border-radius: 0; }
 .svar__bild .scen { position: absolute; inset: 0; height: 100%; min-height: 0; border-radius: 0; }
 .svar__bild .scen::after { content: none; }
 .svar__bild :is(.scen__text, .scen__betyg) { display: none; }
 .svar__bild .torn { --tak: 12px; }
 .svar__bild .scen { --tak: 16px; --fx: 1; --mx: 1; }
-.svar__bild .scen__tavla:has(.lager) { --zoom: var(--nara, 1) !important; --mx: .5 !important; --my: .5 !important; scale: none !important; transition: none !important;
+.svar__bild .scen__tavla:has(.lager) { --zoom: var(--nara, 1) !important; --s: calc(max(100cqw, 100cqh) * var(--zoom)) !important; top: clamp(100cqh - var(--s), 50cqh - var(--s) * var(--fy), 0px) !important; --mx: .5 !important; --my: .5 !important; scale: none !important; transition: none !important;
   left: clamp(100cqw - var(--s), 50cqw - var(--s) * var(--fx), 0px) !important; }
 .svar__inre { padding: 16px; }
 .svar__status { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
@@ -339,7 +340,7 @@ html:not([data-vy="offert"]) .fot p { margin-top: 24px; }
 dialog [data-svarsrad]:empty { display: none; }
 .summering { display: grid; }
 .summering__papper { margin-inline: calc(-1 * var(--kant)); padding: var(--l32) var(--kant); background: var(--vit); border-block: 1px solid var(--linje); }
-.summering__lankar { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--l24); margin-top: var(--l12); }
+.summering__lankar { display: flex; flex-wrap: wrap; column-gap: var(--l24); margin-top: var(--l12); }
 .summering__topp { display: flex; align-items: center; justify-content: space-between; gap: var(--l16); }
 .summering__kvitto { gap: 0; margin-top: var(--l24); }
 .summering__kvitto .kvitto__rad { padding-block: 8px; border-top: 1px solid var(--linje); }
@@ -350,8 +351,10 @@ dialog [data-svarsrad]:empty { display: none; }
 .summering__kvitto .kvitto__tot { margin: 8px 0 0; padding: var(--l24) 0 0; border-top-color: var(--skog); }
 .summering__kvitto .kvitto__tot dd { font-size: var(--t-pris); line-height: .9; font-variant-numeric: lining-nums proportional-nums; letter-spacing: -.035em; }
 .summering__kvitto .jobbrader { margin-top: 0; padding-bottom: 12px; }
+.summering__antal { display: block; margin-top: 2px; }
 .summering__under { margin-top: 8px; color: var(--sten); }
 .summering__papper .knappar { margin-top: var(--l24); }
+.summering__dela { margin: 12px 0 -13px; }
 .summering__bild { position: relative; flex: none; container-type: size; width: 64px; height: 64px; overflow: hidden; border-radius: var(--radie); background: #c9c3b8; }
 .summering__bild .pa-vagg { filter: drop-shadow(0 1px 1px rgba(20, 26, 22, .4)); }
 .summering__bild .scen__tavla { --mx: .5; --my: .5; --s: max(100cqw, 100cqh, min(72cqh / var(--ph), 72cqw / var(--pb), 300cqw)); }
@@ -371,6 +374,7 @@ dialog [data-svarsrad]:empty { display: none; }
 }
 @media (min-width: 768px) {
   .summering__papper { margin-inline: 0; padding: var(--l32); border: 1px solid var(--linje); border-radius: var(--radie); }
+  .summering__lankar { padding-left: 33px; }
   .summering__ruta { padding: 40px; }
 }
 @media (min-width: 1100px) { .summering__papper .summering__bild { display: none; } }
@@ -387,9 +391,9 @@ dialog [data-svarsrad]:empty { display: none; }
 .tillagget__rad > .hel:last-child { font-variant-numeric: lining-nums tabular-nums; }
 .tillagget__pris { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 12px; margin-top: var(--l24); }
 .tillagget__pris .liten { line-height: 1.25; padding-bottom: 6px; white-space: nowrap; }
-.tillagget__pris + .liten { margin-top: 8px; }
+.tillagget__pris ~ .liten { margin-top: 8px; }
 .tillagget .knappar { margin-top: var(--l16); }
-.tillagget .knappar .lank { justify-self: center; }
+.tillagget .knappar .lank { justify-self: start; }
 .tillagget__vem { display: flex; align-items: center; gap: 12px; }
 .tillagget__vem img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .tillagget__vem p { font-size: var(--t-liten); line-height: 1.3; }
