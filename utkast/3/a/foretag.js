@@ -98,7 +98,7 @@
     r.medElavtal = r.total - r.rabatt; r.utanElavtal = r.total;
     r.avdragSumma = r.avdrag.reduce(function (a, x) { return a + x.belopp; }, 0);
     r.gronTeknik = r.avdrag.reduce(function (a, x) { return a + (x.id === "gt" ? x.belopp : 0); }, 0);
-    if (r.intresse && r.intresse.length) { var vem = D.saljare && D.saljare.fornamn; r.hor = (vem ? vem + " hör av sig" : "Vi hör av oss") + " om solcellsbatteri."; }
+    if (r.intresse && r.intresse.length) { var vem = D.saljare && D.saljare.fornamn; r.hor = (vem || "Vi") + " räknar på ett solcellsbatteri till dig."; }
     if (r.not) r.not = r.not.replace(/^Räknat på /, "Avdrag för ");
     r.enPerson = null;
     if (r.not && r.gronTeknik > 50000) {
@@ -152,7 +152,7 @@
     $$("[data-fler],[data-farre]").forEach(function (e) {
       var upp = e.hasAttribute("data-fler"), k = (e.getAttribute("data-fler") || e.getAttribute("data-farre")).split("."), s = steg[k[0]];
       if (s.typ === "ett") { var i = s.val.map(function (x) { return String(x.id); }).indexOf(String(val[k[0]])), m = i + (upp ? 1 : -1); e.disabled = m < 0 || m >= s.val.length || !!r.las[k[0] + "." + s.val[m].id]; }
-      else { var n = val[k[0]][k[1]] || 0; if (typeof n === "string") n = 1; e.disabled = upp ? n >= (finns(s, k[1]).max || 1) : n <= 0; }
+      else { var n = val[k[0]][k[1]] || 0; if (typeof n === "string") n = 1; e.disabled = upp ? n >= Math.min(finns(s, k[1]).max || 1, (r.mest || {})[k.join(".")] || Infinity) : n <= 0; }
     });
     $$("[data-prisfor]").forEach(function (e) { var k = e.getAttribute("data-prisfor"), p = r.priser && r.priser[k]; if (p != null) satt(e, e.getAttribute("data-form") === "tal" ? tal(p) : (e.getAttribute("data-form") === "plus" ? (p < 0 ? "\u2212" : "+") + kr(Math.abs(p)) : kr(p))); });
     $$("[data-ut]").forEach(function (e) {
@@ -314,41 +314,66 @@
 })();
 (function () {
   "use strict";
+  var O = window.Offert, rad = O && O.$("[data-kop-med]"); if (!rad) return;
+  var jobb = O.D.jobb ? [O.D.jobb.namn].concat(O.D.jobb.rader || []).join(" ") : "";
+  function gemen(s) { return /^(Plejd|Adax)/.test(s) ? s : s[0].toLowerCase() + s.slice(1); }
+  function namn(t, n) {
+    var v = (t.varianter || []).filter(function (x) { return x.id === n; })[0]; if (v) return gemen(v.kvitto || t.namn + ", " + v.namn);
+    if (t.id === "spotlight") return n + (n > 1 ? " spotlights" : " spotlight") + (/spotlight/i.test(jobb) ? " till" : "");
+    return gemen((t.rad || t.namn).replace(/, \d+ W$/, "")) + (n > 1 ? ", " + n + " st" : "");
+  }
+  O.pa(function () {
+    var val = O.val.tjanster || {}, lagt = O.D.tjanster.filter(function (t) { return val[t.id] && !t.intresse; });
+    var ord = lagt.length > 1 ? "Med " + lagt.length + " tillägg" : lagt[0] ? "Med " + namn(lagt[0], val[lagt[0].id]) : "";
+    if (rad.textContent !== ord) rad.textContent = ord; rad.hidden = !ord;
+  });
+})();
+(function () {
+  "use strict";
   var O = window.Offert; if (!O) return;
-  var ordning = O.D.steg.map(function (s) { return s.id; }).concat("tjanster");
+  var ordning = O.D.steg.map(function (s) { return s.id; }); if (ordning[0] === "tid") ordning.unshift("tjanster"); else ordning.push("tjanster");
   function plats(x) { return x.id === "tak" ? 99 : ordning.indexOf(x.id.split(".")[0]); }
   function valt(k) { var s = O.steg[k]; return s && s.val.filter(function (y) { return String(y.id) === String(O.val[k]); })[0]; }
   function tid(v) { return v.text ? v.namn + ", " + v.text : v.namn; }
   function plats2(v) { return "Montering " + v.namn.toLowerCase(); }
+  function tidFran() { var e = O.$$("[data-tid-fran]").filter(function (x) { return !x.hidden; })[0]; return e && e.getAttribute("data-tid-fran"); }
+  function jobbet(id) { var t = (O.D.tjanster || []).filter(function (x) { return "tjanster." + x.id === id; })[0], v = t && (t.varianter || []).filter(function (x) { return x.id === O.val.tjanster[t.id]; })[0]; return v && v.kvitto; }
   function utanTak(alla) {
     var tak = alla.filter(function (x) { return x.id === "tak"; })[0]; if (!tak) return alla;
     var rest = tak.pris, ut = alla.filter(function (x) { return x !== tak; }).map(function (x) { return { id: x.id, namn: x.namn, antal: x.antal, pris: x.pris, avdrag: x.avdrag }; });
     for (var i = ut.length - 1; i > 0 && rest; i--) if (ut[i].avdrag === "gt") { var mer = Math.min(rest, ut[i].pris); ut[i].pris += mer; rest -= mer; }
     ut[0].pris += rest; return ut;
   }
+  function medByte(alla) {
+    var s = O.steg.tillagg, bytt = s && s.val.filter(function (v) { return v.blir && O.antal("tillagg", v.id); })[0], minus = bytt && alla.filter(function (x) { return x.id === "tillagg." + bytt.id; })[0]; if (!minus) return alla;
+    return alla.filter(function (x) { return x !== minus; }).map(function (x) { return x.id !== "paket" ? x : { id: x.id, namn: bytt.blir.namn + ", " + valt("paket").namn, antal: 1, pris: x.pris + minus.pris, avdrag: x.avdrag }; });
+  }
   function rader() {
-    var ut = utanTak(O.r.rader).map(function (x) {
+    var ut = medByte(utanTak(O.r.rader)).map(function (x) {
       var namn = x.namn.replace(/ \(\+[\d,]+ kWh\)$/, ""), v = valt(x.id);
       if (x.id === "tid") namn = tid(v);
+      namn = jobbet(x.id) || namn;
       if (x.id === "placering") namn = plats2(v);
       if (x.id === "storlek" && O.D.familj === "batteri") namn = O.D.produkt.namn + ", " + v.namn;
       var delar = x.id === "storlek" && O.D.familj === "batteri" ? namn.match(/^(.*), (\d+ modul(?:er)?)$/) : null;
-      return { id: x.id, namn: delar ? delar[1] : namn + (x.antal > 1 ? ", " + x.antal + " st" : ""), under: delar && delar[2], pris: x.pris };
+      return { id: x.id, namn: delar ? delar[1] : namn + (x.antal > 1 ? ", " + x.antal + " st" : ""), under: x.id === "tid" ? tidFran() : delar && delar[2], pris: x.pris };
     });
     var fri = { placering: plats2, tid: tid };
-    Object.keys(fri).forEach(function (k) { var v = valt(k); if (v && !v.pris) ut.push({ id: k, namn: fri[k](v) }); });
+    Object.keys(fri).forEach(function (k) { var v = valt(k); if (v && !v.pris) ut.push({ id: k, namn: fri[k](v), under: k === "tid" && tidFran() }); });
     if (O.D.familj === "batteri" && O.$('input[name="plats"]') && !O.antal("tillagg", "voltguard")) ut.push({ id: "tillagg", namn: "Montering inomhus" });
     ut.sort(function (a, b) { return plats(a) - plats(b); });
     if (O.r.elavtal) ut.push({ id: "elavtal", namn: "Rabatt med elavtal", pris: -O.r.rabatt });
     return ut;
   }
   function kr(n) { return (n < 0 ? "\u2212" : "") + O.tal(Math.abs(n)) + '<span class="summering__kr">\u00a0kr</span>'; }
+  function tidrad(x) { return x.id === "tid" ? " summering__tid" : ""; }
   function rad(klass, namn, belopp, under) { return '<div class="kvitto__rad' + klass + '"><dt>' + O.esc(namn) + (under ? '<span class="liten summering__antal">' + O.esc(under) + "</span>" : "") + "</dt><dd>" + belopp + "</dd></div>"; }
   O.pa(function () {
-    var h = rader().map(function (x) { return x.pris == null ? rad(" summering__ingar", x.namn, "Ingår") : rad("", x.namn, kr(x.pris), x.under); }).join("") + rad(" kvitto__tot", "Ditt pris", kr(O.r.attBetala));
+    var h = rader().map(function (x) { return x.pris == null ? rad(" summering__ingar" + tidrad(x), x.namn, "Ingår", x.under) : rad(tidrad(x), x.namn, kr(x.pris), x.under); }).join("") + rad(" kvitto__tot", "Ditt pris", kr(O.r.attBetala));
     O.$$(".summering__kvitto").forEach(function (dl) { dl.innerHTML = h; });
   });
   var omslag = O.$("main .scen"), ramar = O.$$(".summering__bild"), matt = {}; if (!omslag || !ramar.length) return;
+  if (O.$(".lager, .torn img", omslag)) ramar.forEach(function (ram) { ram.hidden = false; });
   function kanter(b) {
     if (matt[b.src]) return matt[b.src];
     var n = 60, l = n, t = n, r = 0, u = 0, d = document.createElement("canvas"), c = d.getContext("2d"); d.width = d.height = n;
@@ -383,30 +408,31 @@
 (function () {
   "use strict";
   var rot = document.querySelector(".omdomen"), rad = rot && rot.querySelector(".omdomen__rad"); if (!rad) return;
-  var pilar = [].slice.call(rot.querySelectorAll(".omdomen__pilar button")), status = rot.querySelector("[role=status]"), forst = [].slice.call(rad.children), bladdrat = false;
-  function nu() { return Math.round(rad.scrollLeft / (rad.clientWidth || 1)); }
-  function kant() { var i = nu(); if (i) bladdrat = true; pilar.forEach(function (p) { p.setAttribute("aria-disabled", String(p.dataset.omdomen < 0 ? i < 1 : i >= rad.children.length - 1)); }); }
-  function vik(f, oppen) { f.toggleAttribute("data-oppen", oppen); f.querySelector("span").hidden = !oppen; f.querySelector("p").toggleAttribute("data-vikt", !oppen); f.querySelector(".lank").hidden = oppen; }
-  function stada() { var f = rad.querySelector("[data-oppen]"); if (f && f !== rad.children[nu()]) { vik(f, false); if (pilar[0].getBoundingClientRect().top < 0) rot.scrollIntoView({ block: "start" }); } }
-  function ga(steg) {
-    var i = nu() + steg, f = rad.children[i]; if (!f) return;
-    bladdrat = true; rad.scrollTo({ left: i * rad.clientWidth, behavior: "instant" });
-    rad.removeAttribute("data-byt"); void rad.offsetWidth; rad.setAttribute("data-byt", "");
-    status.textContent = f.querySelector("p").innerText + " " + f.querySelector("b").textContent;
-    kant(); stada();
+  var pilar = [].slice.call(rot.querySelectorAll(".omdomen__pilar button")), status = rot.querySelector("[role=status]"), forst = [].slice.call(rad.children), bladdrat = false, lugn = matchMedia("(prefers-reduced-motion: reduce)");
+  function kort() { return [].slice.call(rad.children); }
+  function kant() { return rad.getBoundingClientRect().left + (parseFloat(getComputedStyle(rad).scrollPaddingLeft) || 0); }
+  function x(k) { return k.getBoundingClientRect().left; }
+  function synliga() {
+    var hoger = Math.min(rad.getBoundingClientRect().right, document.documentElement.clientWidth), k = kort(), v = kant(), s = k.filter(function (e) { var r = e.getBoundingClientRect(); return r.left > v - 4 && r.right < hoger + 4; });
+    return s.length ? s : [k.reduce(function (a, b) { return Math.abs(x(b) - v) < Math.abs(x(a) - v) ? b : a; })];
   }
-  rot.addEventListener("click", function (e) {
-    var k = e.target.closest("[data-omdomen]"); if (!k) return;
-    if (k.dataset.omdomen !== "hela") return ga(+k.dataset.omdomen);
-    bladdrat = true; var f = k.closest("figure"); vik(f, true); f.querySelector("blockquote").focus({ preventScroll: true });
-  });
-  rad.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); ga(e.key === "ArrowRight" ? 1 : -1); } });
-  var vila; rad.addEventListener("scroll", function () { kant(); clearTimeout(vila); vila = setTimeout(stada, 160); }, { passive: true });
+  function stall() { var max = rad.scrollWidth - rad.clientWidth - 2; if (rad.scrollLeft > 2) bladdrat = true; pilar.forEach(function (p) { p.setAttribute("aria-disabled", String(p.dataset.omdomen < 0 ? rad.scrollLeft <= 2 : rad.scrollLeft >= max)); }); }
+  function ga(steg) {
+    var k = kort(), s = synliga(), v = kant(), mal;
+    if (steg > 0) mal = k[Math.min(k.indexOf(s[s.length - 1]) + 1, k.length - 1)];
+    else { var i = k.indexOf(s[0]), bredd = rad.clientWidth - 2 * (v - rad.getBoundingClientRect().left), j = Math.max(0, i - 1); while (j > 0 && k[i - 1].getBoundingClientRect().right - x(k[j - 1]) <= bredd + 1) j--; mal = k[j]; }
+    bladdrat = true; rad.scrollBy({ left: x(mal) - v, behavior: lugn.matches ? "auto" : "smooth" });
+    if (status) status.textContent = mal.querySelector("figcaption").textContent + ": " + mal.querySelector("blockquote").firstChild.textContent;
+  }
+  pilar.forEach(function (p) { p.addEventListener("click", function () { if (p.getAttribute("aria-disabled") !== "true") ga(+p.dataset.omdomen); }); });
+  rad.addEventListener("keydown", function (e) { if (e.target === rad && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); ga(e.key === "ArrowRight" ? 1 : -1); } });
+  var ram; rad.addEventListener("scroll", function () { cancelAnimationFrame(ram); ram = requestAnimationFrame(stall); }, { passive: true });
+  addEventListener("resize", stall); stall();
   if (window.Offert && rad.querySelector("[data-liknar]")) window.Offert.pa(function () {
     if (bladdrat) return;
     var lik = forst.filter(function (f) { var v = (f.dataset.liknar || "").split("="); return v[1] && document.documentElement.getAttribute("data-v-" + v[0]) === v[1]; });
     var ny = lik.concat(forst.filter(function (f) { return lik.indexOf(f) < 0; }));
-    if (ny[0] !== rad.children[0]) { rad.append.apply(rad, ny); rad.scrollLeft = 0; }
+    if (ny[0] !== rad.children[0]) { rad.append.apply(rad, ny); rad.scrollLeft = 0; stall(); }
   });
 })();
 (function () {
