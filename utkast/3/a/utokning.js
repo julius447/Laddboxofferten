@@ -3,19 +3,12 @@
   "use strict";
   R.utokning = function (D, val) {
     val = val || {};
-    var steg = D.steg.filter(function (s) { return s.id === "moduler"; })[0], modul = D.modul, torn = D.torn, ord = D.ord, valda = val.tjanster || {}, k;
+    var steg = D.steg.filter(function (s) { return s.id === "moduler"; })[0], modul = D.modul, torn = D.torn, ord = D.ord, valda = val.tjanster || {};
     function avdraget(brutto) { return Math.min(Math.floor(brutto / 2), D.pott); }
     function netto(brutto) { return brutto - avdraget(brutto); }
     function kwh(antal) { return Math.round(antal * modul.kwh * 100) / 100; }
     function text(tal) { return String(tal).replace(".", ","); }
-    var alla = +(val.harModuler === undefined ? D.harModuler : val.harModuler), tak = torn.system || (torn.utbygg ? 0 : torn.mest);
-    alla = alla % 1 === 0 && alla >= torn.minst ? tak ? Math.min(alla, tak) : alla : null;
-    var slut = !!tak && alla === tak, over = !!alla && !slut && alla > torn.mest, har = alla && Math.min(alla, torn.mest);
-    var mest = slut ? 0 : alla && tak ? Math.min(steg.max, tak - alla) : steg.max;
-    var n = Math.max(1, Math.min(steg.max, Math.round(+val.moduler) || steg.forval));
-    var ryms = alla ? alla + n <= torn.mest : null;
-    var forbi = !!torn.forstarktOver && alla + n > torn.forstarktOver, vanta = ryms && forbi ? alla > torn.forstarktOver ? "delat" : "delas" : ryms && torn.enfas && alla + n > torn.enfas ? "fas" : null;
-    var lage = !alla ? torn.minst + n > torn.mest ? "torn" : "okant" : !mest ? "fullt" : n > mest ? "gar-inte" : vanta ? "fraga" : ryms ? "ryms" : "torn";
+    var n = Math.max(1, Math.min(steg.max, Math.round(+val.moduler) || steg.forval)), ryms = torn.minst + n <= torn.mest;
     var modulBrutto = n * modul.brutto, gron = modulBrutto, rot = 0, harRot = false;
     var rader = [{ id: "moduler", namn: D.produkt.namn + ", +" + n + (n === 1 ? " modul" : " moduler") + " (+" + text(kwh(n)) + " kWh)",
       antal: 1, pris: netto(modulBrutto), avdrag: "gt" }];
@@ -37,36 +30,21 @@
     var total = netto(gron) + rot, summa = rader.reduce(function (s, x) { return s + x.pris; }, 0);
     var takBiter = avdraget(gron) < Math.floor(gron / 2);
     if (total > summa) rader.push({ id: "tak", namn: ord.utanAvdrag, antal: 1, pris: total - summa, avdrag: null });
-    var las = {};
-    for (k = mest + 1; k <= steg.max; k++) las["moduler." + k] = ord.inteRum;
-    var staplar = [];
-    for (k = 1; har && k <= Math.max(torn.mest, har + n); k++) staplar.push(k <= har ? "gammal" : k > har + n ? "ledig" : k > torn.mest ? "over" : "ny");
-    var harKwh = alla ? torn.olika ? +D.harKwh || null : kwh(alla) : null, minst = (harKwh || (alla || torn.minst) * (torn.olika || modul.kwh)) + n * modul.kwh;
-    var over20 = minst > D.brandgransKwh ? "ja" : harKwh ? "nej" : "kanske";
-    var kan = { torn: !ryms || !!torn.vagg && alla + n > torn.vagg, bas: !alla || forbi, over20: over20 !== "nej" };
-    function gallande(lista, nar) { return lista.filter(function (_, i) { return !nar[i] || kan[nar[i]]; }); }
     return {
       total: total, gronNetto: netto(gron),
       brutto: harRot ? null : gron,
       bruttoNamn: ord.brutto,
       avdrag: [{ id: "gt", namn: takBiter ? ord.avdragTak : ord.avdrag, belopp: avdraget(gron) }],
       rader: rader,
-      las: las,
       takBiter: takBiter,
       not: avdraget(gron) > 50000 ? ord.personer : null,
       prisnot: harRot ? ord.prisnotRot : ord.prisnot,
       foreGronTeknik: gron + rot,
       harRot: harRot,
       tvaPersoner: avdraget(gron) > 50000,
-      moduler: n, maxModuler: mest, kwh: kwh(n), perkwh: Math.floor(netto(modulBrutto) / (n * modul.kwh) + 0.5),
-      harModuler: har, over: over, vanta: vanta, blirModuler: alla && alla + n, harKwh: harKwh, blirKwh: harKwh && Math.round((harKwh + n * modul.kwh) * 100) / 100,
-      lage: lage,
-      kanAccepteras: lage === "okant" || lage === "ryms",
-      staplar: staplar,
-      over20: over20,
-      ingar: [n + (n > 1 ? " batterimoduler, " : " batterimodul, ") + text(modul.kwh) + " kWh" + (n > 1 ? " var" : "")].concat(D.ingar.slice(1)),
-      tillkomma: gallande(D.tillkomma, D.tillkommaNar),
-      veta: gallande(D.braAttVeta.punkter, D.braAttVeta.nar)
+      moduler: n, kwh: kwh(n), perkwh: Math.floor(netto(modulBrutto) / (n * modul.kwh) + 0.5),
+      lage: ryms ? "ryms" : "torn", kanAccepteras: ryms,
+      ingar: [n + (n > 1 ? " batterimoduler, " : " batterimodul, ") + text(modul.kwh) + " kWh" + (n > 1 ? " var" : "")].concat(D.ingar.slice(1))
     };
   };
 })(globalThis.Rakna = globalThis.Rakna || {});
@@ -180,6 +158,7 @@
   R.rader = function (D, S, val, r, tidUnder) {
     function valt(k) { return S[k] && S[k].typ === "ett" ? finns(S[k], val[k]) : null; }
     function antal(s, id) { return (val[s] || {})[id] || 0; }
+    function tillval(k) { var d = k.split("."); return d[1] && S[d[0]] && finns(S[d[0]], d[1]) || {}; }
     var tid = function (v) { return v.text ? v.namn + ", " + v.text : v.namn; }, plats2 = function (v) { return "Montering " + v.namn.toLowerCase(); };
     var ordning = D.steg.map(function (s) { return s.id; }); if (ordning[0] === "tid") ordning.unshift("tjanster"); else ordning.push("tjanster");
     function plats(x) { return x.id === "tak" ? 99 : ordning.indexOf(x.id.split(".")[0]); }
@@ -191,11 +170,7 @@
       ut[0].pris += rest; return ut;
     }
     function mangd(x) { return String(Math.round(x.antal * 100) / 100).replace(".", ",") + " " + (x.enhet === "tim" ? "timmar" : x.enhet || "st"); }
-    function medByte(alla) {
-      var bytt = S.tillagg && finn(S.tillagg.val, function (v) { return v.blir && antal("tillagg", v.id); }), minus = bytt && finn(alla, function (x) { return x.id === "tillagg." + bytt.id; }); if (!minus) return alla;
-      return alla.filter(function (x) { return x !== minus; }).map(function (x) { return x.id !== "paket" ? x : { id: x.id, namn: bytt.blir.namn + ", " + valt("paket").namn, antal: 1, pris: x.pris + minus.pris, avdrag: x.avdrag }; });
-    }
-    var ut = medByte(utanTak(r.rader)).map(function (x) {
+    var ut = utanTak(r.rader).map(function (x) {
       var namn = x.namn.replace(/ \(\+[\d,]+ kWh\)$/, ""), v = valt(x.id), batteri = x.id === "storlek" && D.familj === "batteri";
       if (x.id === "tid") namn = tid(v);
       namn = jobbet(x.id) || namn;
@@ -203,9 +178,9 @@
       if (batteri) namn = D.produkt.namn + (v.namn ? ", " + v.namn : "");
       if (x.id === "moduler") namn = D.produkt.namn + ", " + v.namn;
       var delar = batteri ? namn.match(/^(.*), (\d+ modul(?:er)?)$/) : null;
-      return { id: x.id, namn: delar ? delar[1] : namn + (x.antal && x.antal !== 1 ? ", " + mangd(x) : ""), under: x.id === "tid" ? tidUnder : x.id === "moduler" ? v.text : delar && delar[2], pris: x.pris || null };
+      return { id: x.id, namn: delar ? delar[1] : namn + (x.antal && x.antal !== 1 ? ", " + mangd(x) : ""), under: x.id === "tid" ? tidUnder : x.id === "moduler" ? v.text : delar ? delar[2] : tillval(x.id).under || null, pris: x.pris || null };
     });
-    [["placering", plats2], ["tid", tid]].forEach(function (f) { var v = valt(f[0]); if (v && !v.pris) ut.push({ id: f[0], namn: f[1](v), under: f[0] === "tid" ? tidUnder : null, pris: null }); });
+    [["placering", plats2], ["tid", tid]].forEach(function (f) { var v = valt(f[0]); if (v && !v.pris && !v.tyst) ut.push({ id: f[0], namn: f[1](v), under: f[0] === "tid" ? tidUnder : null, pris: null }); });
     if (D.familj === "batteri" && S.tillagg && finns(S.tillagg, "voltguard") && !antal("tillagg", "voltguard")) ut.push({ id: "tillagg", namn: "Montering inomhus", pris: null });
     ut.sort(function (a, b) { return plats(a) - plats(b); });
     if (r.elavtal) ut.push({ id: "elavtal", namn: "Rabatt med signerat elavtal", pris: -r.rabatt });
@@ -227,20 +202,18 @@
     return { kort: procent, hel: brutto ? procent + ", " + kr(Math.floor(brutto * d.varde / 100)) + fore : procent + (fore && "," + fore) };
   };
   function fast(C) { return C.familj === "laddbox" || C.familj === "elcentral"; }
-  function byte(C, S) { return S.tillagg && finn(S.tillagg.val, function (x) { return x.blir && x.blir.mall && x.blir.mall !== C.mall; }) || null; }
-  function paketpris(p, b) { return p.pris + (b ? b.prisPerPaket[p.id] : 0); }
   R.korg = function (C, S, v, r) {
-    var b = byte(C, S), rent = v, mitt = v;
+    var rent = v, mitt = v;
     (r.dolda || []).forEach(function (k) { var p = k.split("."); if ((v[p[0]] || {})[p[1]]) { if (mitt === v) mitt = kopia(v); delete mitt[p[0]][p[1]]; } });
-    v = rent = mitt; if (b && (v.tillagg || {})[b.id]) { rent = kopia(v); delete rent.tillagg[b.id]; } else b = null;
+    v = rent = mitt;
     if (r.kanAccepteras === false && rent.elavtal) { rent = kopia(rent); rent.elavtal = false; }
-    var fore = r.foreGronTeknik || r.brutto || null, ut = { mall: b ? b.blir.mall : C.mall, version: 3, val: R.skriv(S, rent), elavtal: !!rent.elavtal, total: r.total, brutto: fore, visat: { total: r.total, brutto: fore, attBetala: r.attBetala != null ? r.attBetala : r.total } };
+    var fore = r.foreGronTeknik || r.brutto || null, ut = { mall: C.mall, version: 3, val: R.skriv(S, rent), elavtal: !!rent.elavtal, total: r.total, brutto: fore, visat: { total: r.total, brutto: fore, attBetala: r.attBetala != null ? r.attBetala : r.total } };
     function ett(s) { return S[s] && finns(S[s], v[s]); }
     var tid = ett("tid"), rader = [], ingar = [], intresse = [], kors = null, laddbox = null, elcentral = null, tjanster = [], antal = {}, egna = fast(C);
     Object.keys(S).forEach(function (s) {
       if (S[s].typ === "ett") return;
       S[s].val.forEach(function (o) {
-        var n = (v[s] || {})[o.id], k = s + "." + o.id; if (!n || o === b) return;
+        var n = (v[s] || {})[o.id], k = s + "." + o.id; if (!n) return;
         var egen = (o.varianter || []).length ? finn(o.varianter, function (x) { return x.id === n; }) || o.varianter[0] : null;
         if (s === "tjanster" && egen && (o.id === "laddbox" || o.id === "elcentral")) { kors = { varde: egen.pris, etikett: egen.etikett || egen.id }; if (o.id === "laddbox") laddbox = egen.pris; else elcentral = egen.pris; return; }
         if (o.intresse || (egen && egen.pris == null && !o.pris)) { if (!egna && o.crm) rader.push(o.crm); else intresse.push(egen ? o.id + "-" + egen.id : o.crm || o.id); return; }
@@ -252,8 +225,8 @@
       });
     });
     if (egna) {
-      var p = ett("paket") || ett("storlek"), bas = S.paket ? paketpris(S.paket.val[0], b) : 0, plats = ett("placering");
-      ut.paket = { varde: paketpris(p, b) - bas, etikett: p.id }; ut.plats = plats ? { varde: plats.pris || 0, etikett: plats.namn } : null; ut.tid = tid ? { varde: tid.pris || 0, etikett: tid.namn } : null;
+      var p = ett("paket") || ett("storlek"), bas = S.paket ? S.paket.val[0].pris : 0, plats = ett("placering");
+      ut.paket = { varde: p.pris - bas, etikett: p.id }; ut.plats = plats ? { varde: plats.pris || 0, etikett: plats.namn } : null; ut.tid = tid ? { varde: tid.pris || 0, etikett: tid.namn } : null;
       ut.rader = rader; ut.ingar = ingar; ut.korsforsaljning = kors; ut.intresse = intresse.map(function (g) { return { grupp: g }; });
     } else {
       var storlek = ett("storlek"); if (storlek && storlek.kwh && String(storlek.id) !== String(S.storlek.forval)) ut.lagringKwh = storlek.kwh;
@@ -262,14 +235,18 @@
     return ut;
   };
   R.franKorg = function (C, S, k) {
-    if (!k) return {}; var b = byte(C, S), v = {}; if (b && k.mall !== b.blir.mall) b = null;
-    if (typeof k.val === "string") { v = R.las(S, k.val); if (b) (v.tillagg = v.tillagg || {})[b.id] = 1; return v; }
-    if (b) v.tillagg = {}, v.tillagg[b.id] = 1; if (k.elavtal) v.elavtal = true;
+    if (!k) return {}; var v = {};
+    if (typeof k.val === "string") return R.las(S, k.val);
+    if (k.elavtal) v.elavtal = true;
     function tal(x) { return x && typeof x === "object" ? x.varde : x; }
+    function heter(x, o) { return !!x && !!x.etikett && String(o.etikett || o.id).toLowerCase() === String(x.etikett).toLowerCase(); }
     function ett(s, f) { var x = S[s] && finn(S[s].val, f); if (x) v[s] = String(x.id); }
     function flera(s, o, n) { (v[s] = v[s] || {})[o.id] = n; }
     function variant(o, f) { return o.varianter && finn(o.varianter, f); }
-    if (k.paket != null) { ett("paket", function (x) { return paketpris(x, b) - paketpris(S.paket.val[0], b) === tal(k.paket); }); ett("storlek", function (x) { return x.pris === tal(k.paket); }); }
+    if (k.paket != null) {
+      ett("paket", function (x) { return x.pris - S.paket.val[0].pris === tal(k.paket); }); ett("storlek", function (x) { return x.pris === tal(k.paket); });
+      ["paket", "storlek"].forEach(function (s) { ett(s, function (x) { return heter(k.paket, x); }); });
+    }
     if (k.plats != null) ett("placering", function (x) { return (x.pris || 0) === tal(k.plats); });
     if (k.tid != null) ett("tid", function (x) { return typeof k.tid === "string" ? (x.crm || x.id) === k.tid : (x.pris || 0) === tal(k.tid); });
     if (k.lagringKwh != null) ett("storlek", function (x) { return Math.abs(x.kwh - k.lagringKwh) < .005; });
@@ -277,8 +254,8 @@
     Object.keys(S).forEach(function (s) {
       if (S[s].typ === "ett") return;
       S[s].val.forEach(function (o) {
-        var kop = s === "tjanster" && (o.id === "laddbox" || o.id === "elcentral") ? tal(k[o.id] != null ? k[o.id] : C.familj !== o.id ? k.korsforsaljning : null) : null, x;
-        if (kop != null && (x = variant(o, function (y) { return y.pris === kop; }))) return flera(s, o, x.id);
+        var sald = s === "tjanster" && (o.id === "laddbox" || o.id === "elcentral") ? k[o.id] != null ? k[o.id] : C.familj !== o.id ? k.korsforsaljning : null : null, kop = tal(sald), x;
+        if (kop != null && (x = variant(o, function (y) { return heter(sald, y); }) || variant(o, function (y) { return y.pris === kop; }))) return flera(s, o, x.id);
         x = finn(rader, function (y) { return y.grupp === (o.crm || o.id); });
         if (x) { var y = x.variant && variant(o, function (z) { return z.namn === x.variant; }); return flera(s, o, y ? y.id : x.antal || 1); }
         if (hor.indexOf(o.crm || o.id) >= 0) return flera(s, o, 1);
@@ -310,6 +287,7 @@
     visning: "Det här är en förhandsvisning, så inget skickades. Din egen offert öppnar du från vårt sms eller mejl.",
     bild: "Bilden gick inte att läsa. Prova en annan bild.",
     bildNat: "Bilden kunde inte skickas.",
+    utanPris: "Det du har valt har inget färdigt pris än, så det går inte att acceptera. Ring {tel} så räknar vi på det.",
     bildSlut: "Offerten gäller inte längre, så bilden kunde inte skickas. Ring {tel}."
   };
   if (C.familj === "tillagg") { Object.keys(ORD).forEach(function (k) { ORD[k] = ORD[k].replace(/\bofferten\b/g, "tilläggsofferten").replace(/^Offerten/, "Tilläggsofferten"); }); ORD.utgangen = "Tilläggsofferten har gått ut. Ring {tel} så skickar vi en ny."; }
@@ -337,6 +315,7 @@
   function svar(id, O, falt) {
     var typ = TYP[id]; falt = falt || {};
     if (!C.endpoint || (typ === "angra" ? !KAN.angra : C.lage !== "open")) return Promise.reject({ text: STANGT[C.lage] || ORD.nat });
+    if (typ === "accept" && O.r.kanAccepteras === false) return Promise.reject({ text: ORD.utanPris });
     var k = Val.korg(C, O.steg, O.val, O.r), t = O.steg.tid && finn(O.steg.tid.val, function (x) { return String(x.id) === String(O.val.tid); }), fast = { 0: "standard", 1500: "prioritet", 2500: "express", 3000: "express" }[t ? t.pris || 0 : -1];
     k.mallversion = C.mallversion || null; if (C.villkor) k.villkor = C.villkor;
     var kropp = { typ: typ, svarId: svarId(typ + "|" + k.val + "|" + k.elavtal + "|" + (falt.fraga || falt.skal || "")), val: { mall: k, referens: C.referens } };
@@ -482,10 +461,11 @@
     if (orsak && !svarat) try { if (lank && settLank.indexOf(lank) < 0) settLank.push(lank); localStorage.setItem(nyckel, JSON.stringify({ lankar: settLank, val: val, undan: undan, innan: innan, iPaketet: iPaketet, eget: eget })); } catch (_) {}
     lyss.forEach(function (f) { f(r, orsak); });
     if (orsak && rost) sagPris();
-    passa();
+    passa(); listen();
   }
+  function saknarPris() { return r.kanAccepteras === false || rot.hasAttribute("data-utkast"); }
   function sagPris() {
-    clearTimeout(klocka); klocka = setTimeout(function () { rost.textContent = r.kanAccepteras === false || rot.hasAttribute("data-utkast") ? (D.saljare && D.saljare.fornamn || "Vi") + " behöver räkna på priset." : "Ditt pris är " + kr(r.attBetala) + (D.exmoms ? " exklusive moms." : "."); }, 500);
+    clearTimeout(klocka); klocka = setTimeout(function () { rost.textContent = saknarPris() ? (D.saljare && D.saljare.fornamn || "Vi") + " behöver räkna på priset." : "Ditt pris är " + kr(r.attBetala) + (D.exmoms ? " exklusive moms." : "."); }, 500);
   }
   function sattVal(s, id) {
     if (!steg[s] || !finns(steg[s], id) || r.las[s + "." + id] || String(val[s]) === String(id)) return;
@@ -585,10 +565,10 @@
     document.addEventListener("click", function (e) {
       var fler = e.target.closest(".fler > summary"); if (fler) { setTimeout(function () { var rad = $("li", fler.parentNode); if (rad) { rad.tabIndex = -1; rad.style.outline = "0"; rad.focus({ preventScroll: true }); } }, 0); return; }
       var t = e.target.closest("[data-acceptera],[data-ruta],[data-dela],[data-svar]"); if (!t) return;
-      if (t.hasAttribute("data-acceptera")) return oppna("acceptera");
+      if (t.hasAttribute("data-acceptera")) return oppna(saknarPris() ? "fraga" : "acceptera");
       if (t.hasAttribute("data-ruta")) return oppna(t.getAttribute("data-ruta"));
       if (t.hasAttribute("data-dela")) return dela(t);
-      if (t.getAttribute("data-svar") === "ja") svara("acceptera", null, landa("acceptera", "tack"));
+      if (t.getAttribute("data-svar") === "ja" && !saknarPris()) svara("acceptera", null, landa("acceptera", "tack"));
     });
     $$("dialog form").forEach(function (f) {
       f.addEventListener("submit", function (e) {
@@ -612,7 +592,7 @@
     var papper = function () { if (!oppnade.length) { oppnade = $$("main details:not([open])"); oppnade.forEach(function (d) { d.open = true; }); } }, skarm = function () { oppnade.forEach(function (d) { d.open = false; }); oppnade = []; };
     addEventListener("beforeprint", papper); addEventListener("afterprint", skarm);
     var ark = window.matchMedia && matchMedia("print"); if (ark && ark.addEventListener) ark.addEventListener("change", function (e) { (e.matches ? papper : skarm)(); });
-    vakta(synliga, .5, $$("main [data-acceptera]")); vakta(slut, 0, $$("[data-listslut]"));
+    vakta(synliga, .5, $$("main [data-acceptera], main [data-bepris]")); vakta(slut, 0, $$("[data-listslut]"));
     tidiga.forEach(function (e) { if (steg[e.name] && steg[e.name].typ === "ett") return sattVal(e.name, e.value); e.checked = true; e.dispatchEvent(new Event("change", { bubbles: true })); });
     ut(); var o = X ? X.vy : PROV ? q.get("vy") : ""; visaTid(X && X.at || Date.now()); vy(["tack", "avbojd", "bokat", "angrad"].indexOf(o) < 0 || !$('[data-vy-bara~="' + o + '"]') ? "offert" : o);
     rot.setAttribute("data-klar", "");
@@ -650,7 +630,7 @@
   var synliga = new Set(), slut = new Set(), BRED = matchMedia("(min-width: 1100px)"), TVAR = matchMedia("(orientation: landscape) and (max-width: 1099px)");
   function listen() {
     var l = $(".list"), forsta = $("main [data-acceptera]"); if (!l) return;
-    var bort = rot.dataset.vy !== "offert" || rot.hasAttribute("data-svarat") || synliga.size + slut.size > 0 || !forsta || (forsta.getBoundingClientRect().top > 0 && !(TVAR.matches && forsta.getBoundingClientRect().bottom > innerHeight)) || (BRED.matches && $$("[data-listslut]").some(function (e) { return e.getBoundingClientRect().bottom < 0; }));
+    var bort = rot.dataset.vy !== "offert" || rot.hasAttribute("data-svarat") || synliga.size + slut.size > 0 || !forsta || (forsta.getBoundingClientRect().top > 0 && !((TVAR.matches || D.familj === "tillagg" && !BRED.matches) && forsta.getBoundingClientRect().bottom > innerHeight)) || (BRED.matches && $$("[data-listslut]").some(function (e) { return e.getBoundingClientRect().bottom < 0; }));
     l.toggleAttribute("data-borta", bort); l.inert = bort;
   }
   TVAR.addEventListener && TVAR.addEventListener("change", listen);
@@ -692,8 +672,7 @@
 (function () {
   if (!window.Offert) return;
   var O = window.Offert, rot = O.$(".fallor"); if (!rot) return;
-  var ingar = O.$('[data-fallor="ingar"] ul', rot), kostnader = O.$$("[data-text]:not([data-om])"), summa = O.$(".fallor__summa", rot), tjanst = O.$("[data-fallor-tjanst]", rot);
-  function ren(s) { return s.replace(/\u00a0/g, " "); }
+  var ingar = O.$('[data-fallor="ingar"] ul', rot), summa = O.$(".fallor__summa", rot), tjanst = O.$("[data-fallor-tjanst]", rot);
   O.listor = function () {
     return (O.D.tjanster || []).map(function (t) {
       var v = (t.varianter || []).filter(function (x) { return x.id === O.val.tjanster[t.id]; })[0];
@@ -703,7 +682,6 @@
   O.pa(function (r) {
     if (ingar && r.ingar) { var h = r.ingar.map(function (t) { return "<li>" + O.esc(t) + "</li>"; }).join(""); if (ingar.innerHTML !== h) ingar.innerHTML = h; }
     if (tjanst) { var h2 = O.listor(); if (tjanst.innerHTML !== h2) tjanst.innerHTML = h2; }
-    if (r.tillkomma) { var finns = r.tillkomma.map(ren); kostnader.forEach(function (li) { li.hidden = finns.indexOf(ren(li.getAttribute("data-text"))) < 0; }); }
     O.$$("[data-fallor-tak]", rot).forEach(function (e) {
       var t = O.D.tjanster.filter(function (x) { return x.id === e.getAttribute("data-fallor-tak"); })[0], mer = t.varianter.map(function (v) { return ((r.priser || {})["tjanster." + t.id + "." + v.id] || v.pris) / v.pris; });
       e.hidden = !mer.some(function (m) { return m > 1.001; }); e.textContent = mer.every(function (m) { return m > 1.999; }) ? "Avdraget är slut" : "Avdraget räcker inte till allt";
@@ -857,61 +835,40 @@
 })();
 (function () {
   var $ = Offert.$, $$ = Offert.$$, D = Offert.D, rot = document.documentElement, scen = $(".utok"), stapel = $(".torn"), alla = $$("img", stapel), T = JSON.parse(stapel.getAttribute("data-torn"));
-  var steg = Offert.steg.moduler, lugn = matchMedia("(prefers-reduced-motion: reduce)");
-  var har = D.prov && +new URLSearchParams(location.search).get("har"); if (har) D.harModuler = har;
+  var steg = Offert.steg.moduler, lugn = matchMedia("(prefers-reduced-motion: reduce)"), nu = null, vill = null, rorelse = null;
   rot.toggleAttribute("data-utkast", T.utkast);
-  function hamta(b) { if (b && !b.getAttribute("src")) b.src = b.getAttribute("data-src"); return b; }
-  function kopia(b, marke) { var ny = b.cloneNode(); ny.removeAttribute("src"); ny.removeAttribute("data-syns"); ny.setAttribute("data-src", b.getAttribute("data-src") + marke); return ny; }
+  function hamta(b) { if (!b.getAttribute("src")) b.src = b.getAttribute("data-src"); return b; }
   var X = ["--x0", "--x1", "--x2"].map(function (n) { return scen.style.getPropertyValue(n) / 10 + "%"; });
   function snitt(b, k) {
-    if (!k) return "none";
     var y = T.fog[k - 1].map(function (a) { return 100 - (100 + a) * b.getAttribute("width") / b.getAttribute("height") / 10 + "%"; });
     return "polygon(0 0, 0 " + y[0] + ", " + X[0] + " " + y[0] + ", " + X[1] + " " + y[1] + ", " + X[2] + " " + y[2] + ", 100% " + y[2] + ", 100% 0)";
   }
-  function torn(bilder, gamla) {
-    var nu = null, vill = null, rorelse = null;
-    function still(n) { bilder.forEach(function (b, i) { b.toggleAttribute("data-syns", i + 1 === n); b.style.clipPath = snitt(b, gamla); }); }
-    function byt(n) {
-      var fran = nu; nu = n; if (rorelse) { rorelse.onfinish = null; rorelse.cancel(); rorelse = null; }
-      if (fran === null || lugn.matches) return still(n);
-      var upp = n > fran, minst = Math.min(n, fran), b = bilder[Math.max(n, fran) - 1], uppe = { opacity: 0, translate: "0 -6%" }, plats = { opacity: 1, translate: "0 0" };
-      still(minst); b.setAttribute("data-syns", ""); b.style.clipPath = snitt(b, Math.max(minst, gamla));
-      rorelse = b.animate(upp ? [uppe, { opacity: 1, offset: .4 }, plats] : [plats, uppe], { duration: upp ? 240 : 160, easing: "cubic-bezier(.2, 0, 0, 1)", fill: "forwards" });
-      rorelse.onfinish = function () { rorelse.cancel(); rorelse = null; still(n); };
-    }
-    return function (n) {
-      if (n === vill) return; vill = n;
-      var b = hamta(bilder[n - 1]); function klar() { if (vill === n && nu !== n) byt(n); }
-      if (nu === null || !b || b.complete && b.naturalWidth) klar(); else b.decode().then(klar, klar);
-    };
+  function still(n) { alla.forEach(function (b, i) { b.toggleAttribute("data-syns", i + 1 === n); b.style.clipPath = ""; }); }
+  function byt(n) {
+    var fran = nu; nu = n; if (rorelse) { rorelse.onfinish = null; rorelse.cancel(); rorelse = null; }
+    if (fran === null || lugn.matches) return still(n);
+    var upp = n > fran, minst = Math.min(n, fran), b = alla[Math.max(n, fran) - 1], uppe = { opacity: 0, translate: "0 -6%" }, plats = { opacity: 1, translate: "0 0" };
+    still(minst); b.setAttribute("data-syns", ""); b.style.clipPath = snitt(b, minst);
+    rorelse = b.animate(upp ? [uppe, { opacity: 1, offset: .4 }, plats] : [plats, uppe], { duration: upp ? 240 : 160, easing: "cubic-bezier(.2, 0, 0, 1)", fill: "forwards" });
+    rorelse.onfinish = function () { rorelse.cancel(); rorelse = null; still(n); };
   }
-  var forr, egna, bredvid, stall, till;
-  function rita(r) {
-    var hogst = Math.min(T.mest, (r.harModuler || 0) + steg.max); egna = r.over || hogst > alla.length ? 0 : r.harModuler || 0; if (!egna) hogst = steg.max;
-    bredvid = !egna ? 0 : r.lage === "fullt" ? (D.torn.system || T.mest) - T.mest : !D.torn.utbygg || egna + steg.max <= T.mest ? 0 : D.torn.lika ? steg.max : egna + steg.max - T.mest;
-    $$(".torn__egna, .torn--till", scen).forEach(function (e) { e.remove(); }); till = null;
-    scen.toggleAttribute("data-par", !!bredvid); scen.style.setProperty("--hojd", T.hojd[hogst - 1]); scen.style.setProperty("--till", bredvid ? T.hojd[bredvid - 1] : 0);
-    stall = torn(alla, egna);
-    if (bredvid) { var ny = document.createElement("div"); ny.className = "torn torn--till"; alla.forEach(function (b) { ny.appendChild(kopia(b, "#till")); }); stapel.before(ny); till = torn($$("img", ny), 0); }
-    if (egna) { var gamla = kopia(alla[egna - 1], "#egna"); gamla.className = "torn__egna"; gamla.setAttribute("data-syns", ""); gamla.style.clipPath = ""; stapel.prepend(hamta(gamla)); }
+  function visa(n) {
+    if (n === vill) return; vill = n;
+    var b = hamta(alla[n - 1]); function klar() { if (vill === n && nu !== n) byt(n); }
+    if (nu === null || b.complete && b.naturalWidth) klar(); else b.decode().then(klar, klar);
   }
   Offert.pa(function (r, orsak) {
-    rot.toggleAttribute("data-over", r.over);
-    if (r.lage === "gar-inte") return Offert.satt("moduler", String(r.maxModuler));
-    if (forr !== r.harModuler) { forr = r.harModuler; rita(r); }
-    var fullt = r.lage === "fullt", n = fullt ? 0 : r.moduler, ryms = till && D.torn.lika && r.lage === "torn" ? 0 : !r.over && egna && (till || D.torn.lika) ? Math.min(n, T.mest - r.harModuler) : n, utan = !r.kanAccepteras || T.utkast;
-    stall(ryms && egna + ryms); if (till) till(fullt ? bredvid : n - ryms);
-    rot.style.setProperty("--fog", ryms ? snitt(alla[egna + ryms - 1], egna) : "none");
-    rot.setAttribute("data-lage", r.lage); bepris(utan); kvittot(r, utan);
+    var utan = !r.kanAccepteras || T.utkast;
+    visa(r.moduler); bepris(utan); kvittot(r, utan);
     if (T.utkast) $$('[data-ut="attBetala"]').forEach(function (e) { e.textContent = ""; });
     if (orsak === "moduler" && !utan && !lugn.matches) $(".kop .pris").animate([{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }], { duration: 160, easing: "cubic-bezier(.2, 0, 0, 1)" });
   });
   function kvittot(r, utan) {
-    if (!utan) return; var ny = D.torn.ord.ny, vem = D.saljare && D.saljare.fornamn || "Vi";
+    if (!utan) return; var ny = D.torn.ny, vem = D.saljare && D.saljare.fornamn || "Vi";
     $$(".summering__kvitto").forEach(function (dl) {
       var rad = dl.firstElementChild, summa = $(".kvitto__tot", dl); if (!rad || !summa) return;
       if (T.utkast) $("dd", rad).textContent = ""; else $(".summering__antal", rad).textContent += ", efter avdrag" + (r.enPerson ? " för två personer" : "");
-      summa.className = "kvitto__rad"; $("dt", summa).textContent = r.vanta === "delas" ? "Extra bas, lock och kablar" : r.lage === "torn" && !r.over ? ny[0].toUpperCase() + ny.slice(1) : "Ditt pris"; $("dd", summa).textContent = rot.hasAttribute("data-stangd") ? "Inget färdigt pris" : vem + " räknar på det";
+      summa.className = "kvitto__rad"; $("dt", summa).textContent = r.lage === "torn" ? ny[0].toUpperCase() + ny.slice(1) : "Ditt pris"; $("dd", summa).textContent = rot.hasAttribute("data-stangd") ? "Inget färdigt pris" : vem + " räknar på det";
     });
   }
   function bepris(ja) {
@@ -926,7 +883,7 @@
   document.addEventListener("click", function (e) {
     if (rubrik && e.target.closest('[data-ruta="fraga"]')) rubrik.textContent = e.target.closest("[data-bepris]") ? "Be om pris" : fraga;
     var t = $("#ruta-fraga textarea"), r = Offert.r; if (!t || !e.target.closest("[data-bepris]") || t.value && t.value !== forslag) return;
-    t.value = forslag = "Jag vill bygga ut med " + steg.val[r.moduler - 1].namn.slice(1) + ". Vad kostar det" + (r.vanta === "delas" ? " med extra bas, lock och kablar" : r.lage === "torn" && !r.over ? " med " + D.torn.ord.ny : "") + "?";
+    t.value = forslag = "Jag vill bygga ut med " + steg.val[r.moduler - 1].namn.slice(1) + ". Vad kostar det" + (r.lage === "torn" ? " med " + D.torn.ny : "") + "?";
   });
-  addEventListener("load", function () { alla.slice(egna, egna + steg.max).forEach(hamta); $$(".torn--till img", scen).slice(0, bredvid).forEach(hamta); });
+  addEventListener("load", function () { alla.forEach(hamta); });
 })();

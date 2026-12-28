@@ -23,7 +23,7 @@
       total += pris;
       brutto = brutto == null || fore == null ? null : brutto + fore;
       if (a.avdrag === "gt") { gt += pris; gtFore = gtFore == null || fore == null ? null : gtFore + fore; }
-      return { id: a.id, namn: a.namn, antal: antal, enhet: a.enhet || "st", katalog: a.katalog || a.id, styck: a.pris, pris: pris, brutto: fore, avdrag: a.avdrag };
+      return { id: a.id, egen: egen, namn: a.namn, antal: antal, enhet: a.enhet || "st", katalog: a.katalog || a.id, styck: a.pris, pris: pris, brutto: fore, avdrag: a.avdrag };
     });
     var sorter = ["gt", "rot", "utan"].filter(function (p) { return potter[p]; });
     rader.forEach(function (r) { r.marke = sorter.length > 1 ? D.ord.marke[r.avdrag || "utan"] : null; });
@@ -152,6 +152,7 @@
   R.rader = function (D, S, val, r, tidUnder) {
     function valt(k) { return S[k] && S[k].typ === "ett" ? finns(S[k], val[k]) : null; }
     function antal(s, id) { return (val[s] || {})[id] || 0; }
+    function tillval(k) { var d = k.split("."); return d[1] && S[d[0]] && finns(S[d[0]], d[1]) || {}; }
     var tid = function (v) { return v.text ? v.namn + ", " + v.text : v.namn; }, plats2 = function (v) { return "Montering " + v.namn.toLowerCase(); };
     var ordning = D.steg.map(function (s) { return s.id; }); if (ordning[0] === "tid") ordning.unshift("tjanster"); else ordning.push("tjanster");
     function plats(x) { return x.id === "tak" ? 99 : ordning.indexOf(x.id.split(".")[0]); }
@@ -163,11 +164,7 @@
       ut[0].pris += rest; return ut;
     }
     function mangd(x) { return String(Math.round(x.antal * 100) / 100).replace(".", ",") + " " + (x.enhet === "tim" ? "timmar" : x.enhet || "st"); }
-    function medByte(alla) {
-      var bytt = S.tillagg && finn(S.tillagg.val, function (v) { return v.blir && antal("tillagg", v.id); }), minus = bytt && finn(alla, function (x) { return x.id === "tillagg." + bytt.id; }); if (!minus) return alla;
-      return alla.filter(function (x) { return x !== minus; }).map(function (x) { return x.id !== "paket" ? x : { id: x.id, namn: bytt.blir.namn + ", " + valt("paket").namn, antal: 1, pris: x.pris + minus.pris, avdrag: x.avdrag }; });
-    }
-    var ut = medByte(utanTak(r.rader)).map(function (x) {
+    var ut = utanTak(r.rader).map(function (x) {
       var namn = x.namn.replace(/ \(\+[\d,]+ kWh\)$/, ""), v = valt(x.id), batteri = x.id === "storlek" && D.familj === "batteri";
       if (x.id === "tid") namn = tid(v);
       namn = jobbet(x.id) || namn;
@@ -175,9 +172,9 @@
       if (batteri) namn = D.produkt.namn + (v.namn ? ", " + v.namn : "");
       if (x.id === "moduler") namn = D.produkt.namn + ", " + v.namn;
       var delar = batteri ? namn.match(/^(.*), (\d+ modul(?:er)?)$/) : null;
-      return { id: x.id, namn: delar ? delar[1] : namn + (x.antal && x.antal !== 1 ? ", " + mangd(x) : ""), under: x.id === "tid" ? tidUnder : x.id === "moduler" ? v.text : delar && delar[2], pris: x.pris || null };
+      return { id: x.id, namn: delar ? delar[1] : namn + (x.antal && x.antal !== 1 ? ", " + mangd(x) : ""), under: x.id === "tid" ? tidUnder : x.id === "moduler" ? v.text : delar ? delar[2] : tillval(x.id).under || null, pris: x.pris || null };
     });
-    [["placering", plats2], ["tid", tid]].forEach(function (f) { var v = valt(f[0]); if (v && !v.pris) ut.push({ id: f[0], namn: f[1](v), under: f[0] === "tid" ? tidUnder : null, pris: null }); });
+    [["placering", plats2], ["tid", tid]].forEach(function (f) { var v = valt(f[0]); if (v && !v.pris && !v.tyst) ut.push({ id: f[0], namn: f[1](v), under: f[0] === "tid" ? tidUnder : null, pris: null }); });
     if (D.familj === "batteri" && S.tillagg && finns(S.tillagg, "voltguard") && !antal("tillagg", "voltguard")) ut.push({ id: "tillagg", namn: "Montering inomhus", pris: null });
     ut.sort(function (a, b) { return plats(a) - plats(b); });
     if (r.elavtal) ut.push({ id: "elavtal", namn: "Rabatt med signerat elavtal", pris: -r.rabatt });
@@ -199,20 +196,18 @@
     return { kort: procent, hel: brutto ? procent + ", " + kr(Math.floor(brutto * d.varde / 100)) + fore : procent + (fore && "," + fore) };
   };
   function fast(C) { return C.familj === "laddbox" || C.familj === "elcentral"; }
-  function byte(C, S) { return S.tillagg && finn(S.tillagg.val, function (x) { return x.blir && x.blir.mall && x.blir.mall !== C.mall; }) || null; }
-  function paketpris(p, b) { return p.pris + (b ? b.prisPerPaket[p.id] : 0); }
   R.korg = function (C, S, v, r) {
-    var b = byte(C, S), rent = v, mitt = v;
+    var rent = v, mitt = v;
     (r.dolda || []).forEach(function (k) { var p = k.split("."); if ((v[p[0]] || {})[p[1]]) { if (mitt === v) mitt = kopia(v); delete mitt[p[0]][p[1]]; } });
-    v = rent = mitt; if (b && (v.tillagg || {})[b.id]) { rent = kopia(v); delete rent.tillagg[b.id]; } else b = null;
+    v = rent = mitt;
     if (r.kanAccepteras === false && rent.elavtal) { rent = kopia(rent); rent.elavtal = false; }
-    var fore = r.foreGronTeknik || r.brutto || null, ut = { mall: b ? b.blir.mall : C.mall, version: 3, val: R.skriv(S, rent), elavtal: !!rent.elavtal, total: r.total, brutto: fore, visat: { total: r.total, brutto: fore, attBetala: r.attBetala != null ? r.attBetala : r.total } };
+    var fore = r.foreGronTeknik || r.brutto || null, ut = { mall: C.mall, version: 3, val: R.skriv(S, rent), elavtal: !!rent.elavtal, total: r.total, brutto: fore, visat: { total: r.total, brutto: fore, attBetala: r.attBetala != null ? r.attBetala : r.total } };
     function ett(s) { return S[s] && finns(S[s], v[s]); }
     var tid = ett("tid"), rader = [], ingar = [], intresse = [], kors = null, laddbox = null, elcentral = null, tjanster = [], antal = {}, egna = fast(C);
     Object.keys(S).forEach(function (s) {
       if (S[s].typ === "ett") return;
       S[s].val.forEach(function (o) {
-        var n = (v[s] || {})[o.id], k = s + "." + o.id; if (!n || o === b) return;
+        var n = (v[s] || {})[o.id], k = s + "." + o.id; if (!n) return;
         var egen = (o.varianter || []).length ? finn(o.varianter, function (x) { return x.id === n; }) || o.varianter[0] : null;
         if (s === "tjanster" && egen && (o.id === "laddbox" || o.id === "elcentral")) { kors = { varde: egen.pris, etikett: egen.etikett || egen.id }; if (o.id === "laddbox") laddbox = egen.pris; else elcentral = egen.pris; return; }
         if (o.intresse || (egen && egen.pris == null && !o.pris)) { if (!egna && o.crm) rader.push(o.crm); else intresse.push(egen ? o.id + "-" + egen.id : o.crm || o.id); return; }
@@ -224,8 +219,8 @@
       });
     });
     if (egna) {
-      var p = ett("paket") || ett("storlek"), bas = S.paket ? paketpris(S.paket.val[0], b) : 0, plats = ett("placering");
-      ut.paket = { varde: paketpris(p, b) - bas, etikett: p.id }; ut.plats = plats ? { varde: plats.pris || 0, etikett: plats.namn } : null; ut.tid = tid ? { varde: tid.pris || 0, etikett: tid.namn } : null;
+      var p = ett("paket") || ett("storlek"), bas = S.paket ? S.paket.val[0].pris : 0, plats = ett("placering");
+      ut.paket = { varde: p.pris - bas, etikett: p.id }; ut.plats = plats ? { varde: plats.pris || 0, etikett: plats.namn } : null; ut.tid = tid ? { varde: tid.pris || 0, etikett: tid.namn } : null;
       ut.rader = rader; ut.ingar = ingar; ut.korsforsaljning = kors; ut.intresse = intresse.map(function (g) { return { grupp: g }; });
     } else {
       var storlek = ett("storlek"); if (storlek && storlek.kwh && String(storlek.id) !== String(S.storlek.forval)) ut.lagringKwh = storlek.kwh;
@@ -234,14 +229,18 @@
     return ut;
   };
   R.franKorg = function (C, S, k) {
-    if (!k) return {}; var b = byte(C, S), v = {}; if (b && k.mall !== b.blir.mall) b = null;
-    if (typeof k.val === "string") { v = R.las(S, k.val); if (b) (v.tillagg = v.tillagg || {})[b.id] = 1; return v; }
-    if (b) v.tillagg = {}, v.tillagg[b.id] = 1; if (k.elavtal) v.elavtal = true;
+    if (!k) return {}; var v = {};
+    if (typeof k.val === "string") return R.las(S, k.val);
+    if (k.elavtal) v.elavtal = true;
     function tal(x) { return x && typeof x === "object" ? x.varde : x; }
+    function heter(x, o) { return !!x && !!x.etikett && String(o.etikett || o.id).toLowerCase() === String(x.etikett).toLowerCase(); }
     function ett(s, f) { var x = S[s] && finn(S[s].val, f); if (x) v[s] = String(x.id); }
     function flera(s, o, n) { (v[s] = v[s] || {})[o.id] = n; }
     function variant(o, f) { return o.varianter && finn(o.varianter, f); }
-    if (k.paket != null) { ett("paket", function (x) { return paketpris(x, b) - paketpris(S.paket.val[0], b) === tal(k.paket); }); ett("storlek", function (x) { return x.pris === tal(k.paket); }); }
+    if (k.paket != null) {
+      ett("paket", function (x) { return x.pris - S.paket.val[0].pris === tal(k.paket); }); ett("storlek", function (x) { return x.pris === tal(k.paket); });
+      ["paket", "storlek"].forEach(function (s) { ett(s, function (x) { return heter(k.paket, x); }); });
+    }
     if (k.plats != null) ett("placering", function (x) { return (x.pris || 0) === tal(k.plats); });
     if (k.tid != null) ett("tid", function (x) { return typeof k.tid === "string" ? (x.crm || x.id) === k.tid : (x.pris || 0) === tal(k.tid); });
     if (k.lagringKwh != null) ett("storlek", function (x) { return Math.abs(x.kwh - k.lagringKwh) < .005; });
@@ -249,8 +248,8 @@
     Object.keys(S).forEach(function (s) {
       if (S[s].typ === "ett") return;
       S[s].val.forEach(function (o) {
-        var kop = s === "tjanster" && (o.id === "laddbox" || o.id === "elcentral") ? tal(k[o.id] != null ? k[o.id] : C.familj !== o.id ? k.korsforsaljning : null) : null, x;
-        if (kop != null && (x = variant(o, function (y) { return y.pris === kop; }))) return flera(s, o, x.id);
+        var sald = s === "tjanster" && (o.id === "laddbox" || o.id === "elcentral") ? k[o.id] != null ? k[o.id] : C.familj !== o.id ? k.korsforsaljning : null : null, kop = tal(sald), x;
+        if (kop != null && (x = variant(o, function (y) { return heter(sald, y); }) || variant(o, function (y) { return y.pris === kop; }))) return flera(s, o, x.id);
         x = finn(rader, function (y) { return y.grupp === (o.crm || o.id); });
         if (x) { var y = x.variant && variant(o, function (z) { return z.namn === x.variant; }); return flera(s, o, y ? y.id : x.antal || 1); }
         if (hor.indexOf(o.crm || o.id) >= 0) return flera(s, o, 1);
@@ -282,6 +281,7 @@
     visning: "Det här är en förhandsvisning, så inget skickades. Din egen offert öppnar du från vårt sms eller mejl.",
     bild: "Bilden gick inte att läsa. Prova en annan bild.",
     bildNat: "Bilden kunde inte skickas.",
+    utanPris: "Det du har valt har inget färdigt pris än, så det går inte att acceptera. Ring {tel} så räknar vi på det.",
     bildSlut: "Offerten gäller inte längre, så bilden kunde inte skickas. Ring {tel}."
   };
   if (C.familj === "tillagg") { Object.keys(ORD).forEach(function (k) { ORD[k] = ORD[k].replace(/\bofferten\b/g, "tilläggsofferten").replace(/^Offerten/, "Tilläggsofferten"); }); ORD.utgangen = "Tilläggsofferten har gått ut. Ring {tel} så skickar vi en ny."; }
@@ -309,6 +309,7 @@
   function svar(id, O, falt) {
     var typ = TYP[id]; falt = falt || {};
     if (!C.endpoint || (typ === "angra" ? !KAN.angra : C.lage !== "open")) return Promise.reject({ text: STANGT[C.lage] || ORD.nat });
+    if (typ === "accept" && O.r.kanAccepteras === false) return Promise.reject({ text: ORD.utanPris });
     var k = Val.korg(C, O.steg, O.val, O.r), t = O.steg.tid && finn(O.steg.tid.val, function (x) { return String(x.id) === String(O.val.tid); }), fast = { 0: "standard", 1500: "prioritet", 2500: "express", 3000: "express" }[t ? t.pris || 0 : -1];
     k.mallversion = C.mallversion || null; if (C.villkor) k.villkor = C.villkor;
     var kropp = { typ: typ, svarId: svarId(typ + "|" + k.val + "|" + k.elavtal + "|" + (falt.fraga || falt.skal || "")), val: { mall: k, referens: C.referens } };
@@ -454,10 +455,11 @@
     if (orsak && !svarat) try { if (lank && settLank.indexOf(lank) < 0) settLank.push(lank); localStorage.setItem(nyckel, JSON.stringify({ lankar: settLank, val: val, undan: undan, innan: innan, iPaketet: iPaketet, eget: eget })); } catch (_) {}
     lyss.forEach(function (f) { f(r, orsak); });
     if (orsak && rost) sagPris();
-    passa();
+    passa(); listen();
   }
+  function saknarPris() { return r.kanAccepteras === false || rot.hasAttribute("data-utkast"); }
   function sagPris() {
-    clearTimeout(klocka); klocka = setTimeout(function () { rost.textContent = r.kanAccepteras === false || rot.hasAttribute("data-utkast") ? (D.saljare && D.saljare.fornamn || "Vi") + " behöver räkna på priset." : "Ditt pris är " + kr(r.attBetala) + (D.exmoms ? " exklusive moms." : "."); }, 500);
+    clearTimeout(klocka); klocka = setTimeout(function () { rost.textContent = saknarPris() ? (D.saljare && D.saljare.fornamn || "Vi") + " behöver räkna på priset." : "Ditt pris är " + kr(r.attBetala) + (D.exmoms ? " exklusive moms." : "."); }, 500);
   }
   function sattVal(s, id) {
     if (!steg[s] || !finns(steg[s], id) || r.las[s + "." + id] || String(val[s]) === String(id)) return;
@@ -557,10 +559,10 @@
     document.addEventListener("click", function (e) {
       var fler = e.target.closest(".fler > summary"); if (fler) { setTimeout(function () { var rad = $("li", fler.parentNode); if (rad) { rad.tabIndex = -1; rad.style.outline = "0"; rad.focus({ preventScroll: true }); } }, 0); return; }
       var t = e.target.closest("[data-acceptera],[data-ruta],[data-dela],[data-svar]"); if (!t) return;
-      if (t.hasAttribute("data-acceptera")) return oppna("acceptera");
+      if (t.hasAttribute("data-acceptera")) return oppna(saknarPris() ? "fraga" : "acceptera");
       if (t.hasAttribute("data-ruta")) return oppna(t.getAttribute("data-ruta"));
       if (t.hasAttribute("data-dela")) return dela(t);
-      if (t.getAttribute("data-svar") === "ja") svara("acceptera", null, landa("acceptera", "tack"));
+      if (t.getAttribute("data-svar") === "ja" && !saknarPris()) svara("acceptera", null, landa("acceptera", "tack"));
     });
     $$("dialog form").forEach(function (f) {
       f.addEventListener("submit", function (e) {
@@ -584,7 +586,7 @@
     var papper = function () { if (!oppnade.length) { oppnade = $$("main details:not([open])"); oppnade.forEach(function (d) { d.open = true; }); } }, skarm = function () { oppnade.forEach(function (d) { d.open = false; }); oppnade = []; };
     addEventListener("beforeprint", papper); addEventListener("afterprint", skarm);
     var ark = window.matchMedia && matchMedia("print"); if (ark && ark.addEventListener) ark.addEventListener("change", function (e) { (e.matches ? papper : skarm)(); });
-    vakta(synliga, .5, $$("main [data-acceptera]")); vakta(slut, 0, $$("[data-listslut]"));
+    vakta(synliga, .5, $$("main [data-acceptera], main [data-bepris]")); vakta(slut, 0, $$("[data-listslut]"));
     tidiga.forEach(function (e) { if (steg[e.name] && steg[e.name].typ === "ett") return sattVal(e.name, e.value); e.checked = true; e.dispatchEvent(new Event("change", { bubbles: true })); });
     ut(); var o = X ? X.vy : PROV ? q.get("vy") : ""; visaTid(X && X.at || Date.now()); vy(["tack", "avbojd", "bokat", "angrad"].indexOf(o) < 0 || !$('[data-vy-bara~="' + o + '"]') ? "offert" : o);
     rot.setAttribute("data-klar", "");
@@ -622,7 +624,7 @@
   var synliga = new Set(), slut = new Set(), BRED = matchMedia("(min-width: 1100px)"), TVAR = matchMedia("(orientation: landscape) and (max-width: 1099px)");
   function listen() {
     var l = $(".list"), forsta = $("main [data-acceptera]"); if (!l) return;
-    var bort = rot.dataset.vy !== "offert" || rot.hasAttribute("data-svarat") || synliga.size + slut.size > 0 || !forsta || (forsta.getBoundingClientRect().top > 0 && !(TVAR.matches && forsta.getBoundingClientRect().bottom > innerHeight)) || (BRED.matches && $$("[data-listslut]").some(function (e) { return e.getBoundingClientRect().bottom < 0; }));
+    var bort = rot.dataset.vy !== "offert" || rot.hasAttribute("data-svarat") || synliga.size + slut.size > 0 || !forsta || (forsta.getBoundingClientRect().top > 0 && !((TVAR.matches || D.familj === "tillagg" && !BRED.matches) && forsta.getBoundingClientRect().bottom > innerHeight)) || (BRED.matches && $$("[data-listslut]").some(function (e) { return e.getBoundingClientRect().bottom < 0; }));
     l.toggleAttribute("data-borta", bort); l.inert = bort;
   }
   TVAR.addEventListener && TVAR.addEventListener("change", listen);

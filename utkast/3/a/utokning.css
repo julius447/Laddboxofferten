@@ -153,25 +153,17 @@ s { text-decoration-thickness: 1px; }
 .valkort__rader > span::before { content: ""; position: absolute; left: 9px; top: .22em; width: 6px; height: 12px; border: solid var(--ek); border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); }
 .valkort .valkort__rader > .valkort__nej { color: var(--sten); }
 .valkort__rader > .valkort__nej::before { left: 7px; top: .68em; width: 10px; height: 0; border-width: 0 0 1.5px; border-color: var(--sten); transform: none; }
-.valkort--par { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--l12); }
-.valkort--par .ruta__yta { padding-bottom: 20px; }
-.valkort--par .valkort__bild { aspect-ratio: 5 / 6; }
-.valkort--par .valkort__bild img { width: 62%; }
-.valkort--par .valkort__topp { grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; padding: var(--l16) var(--l16) 0; font-size: var(--t-brod); }
-.valkort--par .valkort__under { flex-direction: column; padding: 4px 4px 0 50px; }
-@media (max-width: 389px) { .valkort--par .valkort__topp { gap: 0 8px; padding-inline: 12px 6px; } .valkort--par .valkort__under { padding: 4px 6px 0 44px; } }
 @media (max-width: 359px) {
-  .valkort:not(.valkort--par) .valkort__topp { grid-template-columns: 24px minmax(0, 1fr); }
-  .valkort:not(.valkort--par) .valkort__topp > :nth-child(3) { grid-column: 2; }
-  .valkort--par .valkort__under { padding: 6px 12px 0; }
+  .valkort .valkort__topp { grid-template-columns: 24px minmax(0, 1fr); }
+  .valkort .valkort__topp > :nth-child(3) { grid-column: 2; }
 }
 @media (min-width: 360px) {
-  .valkort:not(.valkort--par) .valkort__topp { display: flex; flex-wrap: wrap; }
-  .valkort:not(.valkort--par) .valkort__topp > .valkort__ring { flex: none; }
-  .valkort:not(.valkort--par) .valkort__topp > b { flex: 1 1 0; }
-  .valkort:not(.valkort--par) .valkort__topp > span:last-child:not(.valkort__ring) { margin-left: auto; }
+  .valkort .valkort__topp { display: flex; flex-wrap: wrap; }
+  .valkort .valkort__topp > .valkort__ring { flex: none; }
+  .valkort .valkort__topp > b { flex: 1 1 0; }
+  .valkort .valkort__topp > span:last-child:not(.valkort__ring) { margin-left: auto; }
 }
-@media (min-width: 768px) { .valkort--par { gap: var(--l16); } .valkort--par .valkort__topp { padding-inline: 20px; gap: 0 12px; font-size: var(--t-namn); } .valkort--par .valkort__under { padding: 4px 20px 0 56px; } .valkort__bild--foto { aspect-ratio: 3 / 2; } }
+@media (min-width: 768px) { .valkort__bild--foto { aspect-ratio: 3 / 2; } }
 .vy { position: relative; display: block; aspect-ratio: 4 / 5; container-type: size; overflow: hidden; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ruta .vy > .scen__tavla, .valkort__bild > img { transition: scale 600ms var(--kurva); }
@@ -314,6 +306,12 @@ html[data-fel] :is(main, .fot, .list, .topp) { display: none; }
   a.lank[href*="kopvillkor"] { display: inline-flex !important; color: var(--kol) !important; }
   a.lank[href*="kopvillkor"]::after { content: ": " attr(href); }
   [data-ord] { text-decoration: none !important; }
+}
+@media print and (min-width: 768px) {
+  .topp { inset: 0 0 auto !important; padding-inline: var(--kant) !important; }
+  .tva { padding: 0 !important; } .scen__text { opacity: 1 !important; }
+  .vag { width: auto !important; margin-inline: 0 !important; padding-inline: var(--kant) !important; }
+  .mer { --v: var(--kant) !important; --h: var(--kant) !important; }
 }
 @media (max-width: 1099px) { .list { padding-left: max(var(--kant), env(safe-area-inset-left)); padding-right: max(var(--kant), env(safe-area-inset-right)); } }
 @media (min-width: 768px) and (max-width: 1099px) { .list { padding-inline: calc(50% - 280px); } }
@@ -535,10 +533,12 @@ html[data-elavtal] .greenely__knapp svg { opacity: 1; }
 .sedan li p { text-wrap: balance; color: var(--sten); }
 .sedan b { font-weight: 500; color: var(--skog); }
 .sedan__text > .liten { margin: var(--l24) 0 0 56px; text-wrap: balance; }
-.sedan__foto { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 37%; border-radius: var(--radie-stor); }
+.sedan picture { display: contents; }
+.sedan source { display: none; }
+.sedan__foto { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radie-stor); }
 @media (min-width: 768px) {
   .sedan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--l64); }
-  .sedan > :last-child { order: -1; }
+  .sedan > :last-child, .sedan__foto { order: -1; }
   .sedan__foto { aspect-ratio: 4 / 5; min-height: 100%; }
 }
 @media (min-width: 1100px) {
@@ -779,41 +779,29 @@ html:not([data-vy="offert"]) .fot__marken { margin-top: 0; padding-top: 0; borde
 dialog [data-svarsrad]:empty { display: none; }
 .utok { --fx: .8; --zoom: 1.55; }
 @media (max-width: 767px) { .utok { height: clamp(17rem, 41svh, 25rem); } }
-@media (max-width: 1099.98px) { .utok { --betygsrad: 7.2em; } }
-.utok > * { --rum: 100cqw - 2 * var(--kant); --golv: 6cqh; --tak: 60px; --rubrik: 72px; --bredd: 56cqw; --f: 1;
+.utok > * { --rum: 100cqw - 2 * var(--kant); --golv: 48px; --tak: 60px; --rubrik: 72px; --bredd: 56cqw;
   --hals: min(var(--t-h1) * var(--namn), 46cqw); --bild: 1000 / (var(--x2) - var(--x0));
   --hogt: (100cqh - var(--golv) - var(--tak)) / var(--hojd);
   --w: min(var(--bredd), var(--hogt), (var(--rum) - 16px - var(--hals)) * var(--bild));
   --varan: calc(var(--w) * (var(--x2) - var(--x0)) / 1000); }
-.utok[data-par] > * { --f: 2.05;
-  --lagt: (100cqh - var(--golv) - var(--rubrik) - 12px - 1.02 * var(--rader) * var(--hals) / var(--namn)) / var(--till);
-  --w: min(var(--bredd), var(--hogt), (var(--rum) - 134px) / var(--f) * var(--bild), max(var(--lagt), (var(--rum) - 16px - var(--hals)) / var(--f) * var(--bild))); }
 .utok h1 { --hogst: (100cqh - var(--rubrik) - 44px) / var(--rader) / 1.02; max-width: none; white-space: nowrap; font-size: min(var(--t-h1), var(--hogst), max(46cqw, var(--rum) - 16px - var(--varan)) / var(--namn)); }
-.utok[data-par] h1 { font-size: min(var(--t-h1), var(--hogst), 46cqw / var(--namn)); }
-.torn { position: absolute; z-index: 5; width: var(--w); bottom: var(--golv); right: calc(var(--kant) + var(--plats, 0) * var(--varan) - var(--w) * (1000 - var(--x2)) / 1000); }
-.torn--till { --plats: 1.05; }
+.torn { position: absolute; z-index: 5; width: var(--w); bottom: var(--golv); right: calc(var(--kant) - var(--w) * (1000 - var(--x2)) / 1000); }
 .torn img { position: absolute; right: 0; bottom: 0; width: 100%; height: auto; max-width: none; margin-bottom: -10%; opacity: 0; }
 .torn img[data-syns] { opacity: 1; }
-.torn .torn__egna, .summering__bild .lager[src$="#egna"] { filter: brightness(.82); }
-.summering__bild .lager:not([src*="#"]) { clip-path: var(--fog); }
 .svar__bild .utok > * { --hals: 0px; --golv: 6cqh; }
+@media (max-width: 767px) { .utok[data-smal] > * { --golv: 16px; } .utok[data-smal] > .scen__betyg { --betygsrad: calc(var(--rum) - var(--varan) - 34px); } }
+@media (min-width: 390px) and (max-width: 767px) { .utok[data-smal] > * { --bredd: min(56cqw, (100cqw - 2 * var(--kant) - 206px) * 1000 / (var(--x2) - var(--x0))); } }
 .utok__marke { display: none; }
 .kop { --pris: min(var(--t-pris), 20vw - 19px); }
 .kop .pris { font-size: var(--pris); }
 .kop .stegare { margin-top: var(--l8); }
 .kop .stegare b { font-size: min(var(--t-h2), 8.2vw); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
-.kop .stegare:not(:has(button:enabled)) button { visibility: hidden; }
 @media (max-width: 1099.98px) { .kop__fore { flex-basis: 100%; padding-bottom: 0; white-space: normal; text-wrap: balance; } .kop__fore br { display: none; } .utok__ej { min-height: calc(var(--pris) + 20px + 2.7 * var(--t-liten)) !important; } }
 @media (max-width: 345px) { .kop__fore { min-height: 2.5em; } .utok__ej { min-height: calc(var(--pris) + 20px + 3.95 * var(--t-liten)) !important; } }
-html[data-over] .utok__ett { display: none; }
-.kop .stegare ~ :is(.kop__pris, .utok__ej), .kop > .knapp, .utok__fullt .knapp { margin-top: var(--l24) !important; }
+.kop .stegare ~ :is(.kop__pris, .utok__ej), .kop > .knapp { margin-top: var(--l24) !important; }
 .utok__ej { display: grid; align-content: center; min-height: calc(max(var(--pris), 8px + 2.9 * var(--t-liten)) + 8px + 1.45 * var(--t-liten)); }
 .kop:has(> .utok__ej:not([hidden])) > :is(.kop__pris, .kop__pris ~ .liten),
 .vag:has(.utok__ej:not([hidden])) :is(.greenely, .summering .knapp--ram, .summering__under, .summering__fore, .summering__elavtal, .summering__lankar, .fallor__avdrag) { display: none; }
-html[data-lage="fullt"] .utok { --namn: var(--fullt) !important; }
-html[data-lage="fullt"] .torn__egna { filter: none; }
-html[data-lage="fullt"] :is(.stegare, .utok__ej, .kop__pris, .kop__pris ~ .liten, .kop > .knapp, .kop__vem, .vag > :not(.kop), .mer) { display: none; }
-.utok__fullt { margin-top: var(--l8); }
 .utok__passar { display: grid; gap: var(--l16); }
 .utok__passar .liten { display: block; margin-top: var(--l4); }
 @media (max-width: 359px) { .kop .namn { font-size: 18px; } }
@@ -827,17 +815,13 @@ html[data-lage="fullt"] :is(.stegare, .utok__ej, .kop__pris, .kop__pris ~ .liten
     --fritt: 100cqh - var(--golv) - var(--rubrik) - 24px - 1.02 * var(--rader) * var(--hals) / var(--namn);
     --bredvid: (var(--rum) - 32px - var(--hals)) * var(--bild);
     --w: min(var(--bredd), var(--hogt), max((var(--fritt)) / var(--hojd), var(--bredvid))); }
-  .utok[data-par] > * { --w: min(var(--bredd), var(--hogt), (var(--rum)) / var(--f) * var(--bild), max((var(--fritt)) / var(--hojd), var(--bredvid) / var(--f), min(var(--bredvid), (var(--fritt)) / var(--till)))); }
-  .utok h1, .utok[data-par] h1 { font-size: min(var(--t-h1), (var(--rum)) / var(--namn)); }
+  .utok h1 { font-size: min(var(--t-h1), (var(--rum)) / var(--namn)); }
   .torn { --kant: 48px; }
-  html[data-lage="fullt"] .tva { padding-bottom: 24px; }
-  html[data-lage="fullt"] .vag { display: grid; align-content: center; padding-block: 0; }
 }
 @media (min-width: 1100px) and (min-resolution: 1.5dppx) { .utok > * { --bredd: min(72cqw, 500px); } }
 @supports not (width: 1cqw) {
-  .utok > *, .utok[data-par] > * { --golv: 16px; --hogt: 190px / var(--hojd); --w: min(56vw, var(--hogt)); }
+  .utok > * { --golv: 16px; --hogt: 190px / var(--hojd); --w: min(56vw, var(--hogt)); }
   @media (min-width: 768px) and (max-width: 1099.98px) { .torn { --kant: calc(50vw - 280px); } }
-  .torn--till { display: none; }
   @media (max-width: 1099.98px) { .utok .scen__betyg { color: var(--sno); } }
   @media (min-width: 1100px) { .utok > .scen__tavla { left: calc(100% - 71vw) !important; } }
 }
