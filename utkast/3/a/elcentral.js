@@ -327,6 +327,7 @@
   "use strict";
   var C = window.AMPY_MALL; if (!C) return;
   var GRANS = 60000, KAN = C.kan || {}, q = new URLSearchParams(location.search);
+  var STAR = C.familj === "tillagg" ? "avbojd" : "bokat";
   function finn(lista, f) { return (lista || []).filter(f)[0]; }
   var ORD = {
     nat: "Kontakten bröts, så vi vet inte om det kom fram. Kontrollera uppkopplingen och försök igen, eller ring {tel}.",
@@ -381,6 +382,7 @@
     return post(adress, kropp).then(function (s) {
       var d = s.data;
       if (s.status === 200 && d.ok) {
+        if (d.changedMind && d.jobStands) return { at: 0, vy: STAR };
         if (d.changedMind) throw { text: ORD.andrat, laddaOm: 6000 };
         if (d.recorded === false && d.processed === false && typ !== "fraga") throw { text: ORD.besvarad, laddaOm: 2500 };
         if (typ === "angra" && !d.at) throw { text: ORD.fel };
@@ -421,7 +423,7 @@
   window.AmpyCrm = {
     C: C, svar: svar, foto: foto,
     nyckel: "offert3-" + location.pathname.replace(/\/+$/, "").split("/").pop() + (q.get("t") || "") + (xv ? "-" + xv[1] : ""),
-    vy: b ? (b.type === "accept" ? "tack" : "avbojd") : "offert", at: b && b.at ? Date.parse(b.at) : 0, besvarad: !!b,
+    vy: b ? (b.type === "accept" ? "tack" : b.jobStands ? STAR : "avbojd") : "offert", at: b && b.at ? Date.parse(b.at) : 0, besvarad: !!b,
     sparat: b && b.type === "accept" ? function (S) { return Val.franKorg(C, S, b.korg); } : null,
     efter: function (r, D) {
       r.saljrabatt = Val.rabatten(r, D, C.rabatt); if (!b || b.type !== "accept" || b.totalSek == null || b.totalSek === r.total) return;
@@ -557,7 +559,7 @@
   function underlag(mer) { return Object.assign({ offertnr: D.offertnr, id: D.id, val: kopia(val), attBetala: r.attBetala }, bilagor.length ? { bilagor: bilagor } : null, mer); }
   var TEL = (D.saljare && D.saljare.tel || "010-265 79 79").replace(/ /g, "\u00a0");
   function vy(v, fokus) {
-    rot.dataset.vy = v; if (v === "tack" || v === "avbojd" || v === "angrad") rot.setAttribute("data-svarat", "");
+    rot.dataset.vy = v; if (v !== "offert") rot.setAttribute("data-svarat", "");
     if (fokus) { scrollTo({ top: 0, behavior: "instant" }); var h = $('[data-vy-bara~="' + v + '"] h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
     listen(); lyss.forEach(function (f) { f(r, "vy"); });
   }
@@ -647,7 +649,7 @@
     var ark = window.matchMedia && matchMedia("print"); if (ark && ark.addEventListener) ark.addEventListener("change", function (e) { (e.matches ? papper : skarm)(); });
     vakta(synliga, .5, $$("main [data-acceptera]")); vakta(slut, 0, $$("[data-listslut]"));
     tidiga.forEach(function (e) { if (steg[e.name] && steg[e.name].typ === "ett") return sattVal(e.name, e.value); e.checked = true; e.dispatchEvent(new Event("change", { bubbles: true })); });
-    ut(); var o = X ? X.vy : PROV ? q.get("vy") : ""; visaTid(X && X.at || Date.now()); vy(["tack", "avbojd", "angrad"].indexOf(o) < 0 || !$('[data-vy-bara~="' + o + '"]') ? "offert" : o);
+    ut(); var o = X ? X.vy : PROV ? q.get("vy") : ""; visaTid(X && X.at || Date.now()); vy(["tack", "avbojd", "bokat", "angrad"].indexOf(o) < 0 || !$('[data-vy-bara~="' + o + '"]') ? "offert" : o);
     rot.setAttribute("data-klar", "");
     addEventListener("pageshow", function (e) { if (e.persisted && X && rot.dataset.vy === "offert") return location.reload(); ut(); });
     if (history.state && history.state.ruta) ettSteg();
@@ -672,7 +674,7 @@
       if (f.laddaOm) { knapp.setAttribute("aria-busy", "true"); var om = function () { location.reload(); }; setTimeout(om, f.laddaOm); ruta.addEventListener("close", om); }
     });
   }
-  function landa(id, nytt) { return function (s) { visaTid(s && s.at || Date.now()); $$("main dialog[open]").forEach(function (x) { x.close(); }); stang(id); vy(nytt, true); }; }
+  function landa(id, nytt) { return function (s) { visaTid(s && s.at || Date.now()); $$("main dialog[open]").forEach(function (x) { x.close(); }); stang(id); vy(s && s.vy || nytt, true); }; }
   function visaTid(ms) { var d = new Date(ms), t = d.toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Stockholm" }); $$("[data-idag]").forEach(function (e) { e.textContent = t; }); $$("[data-klockan]").forEach(function (e) { e.textContent = d.toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Stockholm" }).replace(":", "."); }); }
   function egenLank() { var u = new URL(location.href); u.searchParams.delete("vy"); u.searchParams.delete("v"); u.searchParams.set("val", skrivLank()); u.hash = ""; return u.href; }
   function dela(knapp) {

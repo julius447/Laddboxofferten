@@ -60,7 +60,7 @@ a, button, label, summary, input { touch-action: manipulation; }
 [tabindex="-1"]:focus { outline: 0; }
 .dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 body > .dold { top: 0; }
-html:not([data-vy="offert"]) [data-vy-bara="offert"], html:not([data-vy="tack"]) [data-vy-bara="tack"], html:not([data-vy="avbojd"]) [data-vy-bara="avbojd"], html:not([data-vy="angrad"]) [data-vy-bara="angrad"] { display: none !important; }
+html:not([data-vy="offert"]) [data-vy-bara="offert"], html:not([data-vy="tack"]) [data-vy-bara="tack"], html:not([data-vy="avbojd"]) [data-vy-bara="avbojd"], html:not([data-vy="angrad"]) [data-vy-bara="angrad"], html:not([data-vy="bokat"]) [data-vy-bara="bokat"] { display: none !important; }
 html[data-svarat] [data-om-oppen] { display: none !important; }
 html[data-stangd] :is([data-ruta="fraga"], [data-ruta="avboj"], [data-bepris], [data-dela]) { display: none !important; }
 .marke { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px var(--kant); background: var(--ek); color: var(--sno); font-size: var(--t-liten); font-weight: 500; line-height: 1.3; text-align: center; }
@@ -782,7 +782,7 @@ html:not([data-vy="offert"]) .topp { display: none; }
 .svar__rubrik b { font-weight: 500; color: var(--sno); }
 .svar__rad { flex: 1; }
 .svar__rad .liten { display: block; margin-top: 4px; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
-html:is([data-vy="avbojd"], [data-vy="angrad"], [data-vy="besked"]) body { display: flex; flex-direction: column; min-height: 100svh; }
+html:is([data-vy="avbojd"], [data-vy="bokat"], [data-vy="angrad"], [data-vy="besked"]) body { display: flex; flex-direction: column; min-height: 100svh; }
 .svar--lugn { flex: 1 0 auto; }
 html:not([data-vy="offert"]) .fot__ring { display: none; }
 html:not([data-vy="offert"]) .fot__marken { margin-top: 0; padding-top: 0; border-top-width: 0; }
