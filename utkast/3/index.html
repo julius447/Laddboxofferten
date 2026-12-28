@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offertmallarna, tredje versionen</title><meta name="robots" content="noindex, nofollow">
+<title>Offertmallarna, slutversionen</title><meta name="robots" content="noindex, nofollow">
 <style>
 /* Ampys typsnitt på egen server. SIL Open Font License 1.1. */
 @font-face {
@@ -48,13 +48,14 @@
   
   --l4: 4px; --l8: 8px; --l12: 12px; --l16: 16px; --l24: 24px; --l32: 32px; --l48: 48px; --l64: 64px; --l96: 96px;
   --kant: 24px; --mellan: 64px;
+  --med-stil: block;      
   --radie: 8px; --radie-stor: 20px;      
   --studio: radial-gradient(120% 95% at 28% 8%, #eff0ed 0, #e6e8e4 45%, #d6d9d3 100%);      
   --skugga: 0 1px 2px rgba(23, 32, 26, .06), 0 8px 24px rgba(23, 32, 26, .08);
   --kurva: cubic-bezier(.2, 0, 0, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--sno); -webkit-text-size-adjust: 100%; scroll-padding: 24px 0 112px; }
+html { color-scheme: only light; background: var(--sno); -webkit-text-size-adjust: 100%; scroll-padding: 24px 0 112px; }
 body { margin: 0; font: 400 var(--t-brod)/1.5 var(--sans); font-variant-numeric: lining-nums proportional-nums; color: var(--kol); -webkit-font-smoothing: antialiased; overflow-x: clip; overflow-anchor: none; }      
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend { margin: 0; padding: 0; border: 0; min-width: 0; }
 ul, ol { list-style: none; }
@@ -68,14 +69,21 @@ button:disabled { cursor: default; }
 a, button, label, summary, input { touch-action: manipulation; }      
 [tabindex="-1"]:focus { outline: 0; }
 .dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body > .dold { top: 0; }      
 html:not([data-vy="offert"]) [data-vy-bara="offert"], html:not([data-vy="tack"]) [data-vy-bara="tack"], html:not([data-vy="avbojd"]) [data-vy-bara="avbojd"], html:not([data-vy="angrad"]) [data-vy-bara="angrad"] { display: none !important; }
 html[data-svarat] [data-om-oppen] { display: none !important; }
+html[data-stangd] :is([data-ruta="fraga"], [data-ruta="avboj"], [data-bepris], [data-dela]) { display: none !important; }
+.marke { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px var(--kant); background: var(--ek); color: var(--sno); font-size: var(--t-liten); font-weight: 500; line-height: 1.3; text-align: center; }
+html[data-marke] .topp { margin-top: 40px; }
+@media (max-width: 767px) { html[data-marke] .topp { top: auto; margin-top: 0; } }      
 h1, .h1 { font: 400 var(--t-h1)/1.02 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
 h2, .h2 { font: 400 var(--t-h2)/1.08 var(--serif); letter-spacing: -.01em; color: var(--skog); text-wrap: balance; }
 h3, .namn { font: 500 var(--t-namn)/1.3 var(--sans); letter-spacing: -.01em; color: var(--skog); }
-p { text-wrap: pretty; }
+p, li, h3, .namn { text-wrap: pretty; }
 .liten { font-size: var(--t-liten); line-height: 1.45; color: var(--sten); }
 .hel { white-space: nowrap; }
+@media (max-width: 299.98px) { .hel { white-space: normal; } }      
+:is(.fallor__namn, .foretag-klart) .hel { display: inline-block; white-space: normal; }      
 .pris { display: flex; align-items: baseline; gap: 8px; font: 400 min(var(--t-pris), 18vw)/1 var(--sans); letter-spacing: -.035em; color: var(--skog); white-space: nowrap; }
 .pris small { font-size: var(--t-namn); letter-spacing: 0; }
 s { text-decoration-thickness: 1px; }
@@ -87,6 +95,11 @@ s { text-decoration-thickness: 1px; }
 @media (hover: hover) { .knapp--ram:hover { background: transparent; box-shadow: inset 0 0 0 2px var(--skog); } }
 .lank { display: inline-flex; align-items: center; min-height: 48px; color: var(--skog); font-size: var(--t-liten); text-decoration: underline; text-decoration-color: var(--ek); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-underline-offset 280ms var(--kurva); }
 @media (hover: hover) { .lank:hover { text-underline-offset: 7px; } }
+.fler { border-bottom: 1px solid var(--linje); }
+.fler > summary { list-style: none; cursor: pointer; }
+.fler > summary::-webkit-details-marker { display: none; }
+.fler[open] { border-bottom: 0; }
+.fler[open] > summary { display: none; }
 .scen { position: relative; container-type: size; overflow: hidden; height: 320px; height: clamp(17rem, 42svh, 25rem); background: #33463a; color: var(--sno); }
 .scen[data-ton="ljus"] { background: #c9c3b8; color: var(--skog); }
 .scen__tavla { --s: calc(max(100cqw, 100cqh) * var(--zoom, 1)); position: absolute; width: var(--s); height: var(--s);
@@ -102,7 +115,8 @@ s { text-decoration-thickness: 1px; }
 .scen:not([data-ton="ljus"])::after { content: ""; position: absolute; z-index: 4; inset: 0; background: linear-gradient(rgba(20, 32, 24, .5), rgba(20, 32, 24, 0)) top / 100% 112px no-repeat, linear-gradient(rgba(20, 32, 24, 0), rgba(20, 32, 24, var(--golvskugga, .55))) bottom / 100% 88px no-repeat; pointer-events: none; }   
 .scen__betyg { position: absolute; z-index: 5; left: var(--kant); bottom: 16px; display: flex; align-items: center; gap: 6px; font-size: var(--t-liten); font-weight: 500; line-height: 1.3; color: var(--betyg, currentColor); }
 .scen__betyg svg { flex: none; align-self: start; margin-top: 1px; }
-.scen__betyg > span { max-width: var(--betygsrad, none); }      
+@media (max-width: 767px) { .scen[data-fyra] { --t-h1: 2rem; } }      
+.scen__betyg > span { min-width: min-content; max-width: var(--betygsrad, none); }      
 .scen__text h1 { max-width: 4.6em; }                                     
 .topp { position: absolute; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; padding-inline: var(--kant); color: var(--sno); }
 .topp img { width: 92px; height: auto; }
@@ -114,9 +128,8 @@ s { text-decoration-thickness: 1px; }
 .steg__nr { margin-bottom: 4px; font: 500 var(--t-liten)/1.4 var(--sans); color: var(--sten); }
 .steg__topp + .liten { margin: -12px 0 var(--l24); }
 .val { display: grid; gap: 8px; }
-.val--rutor { grid-template-columns: repeat(var(--antal, 3), minmax(0, 1fr)); }
 .ruta { position: relative; display: block; cursor: pointer; }
-.ruta input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.ruta input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; opacity: 0; cursor: inherit; }      
 .ruta__yta { display: grid; gap: 2px; height: 100%; padding: 16px; border-radius: var(--radie); background: var(--vit); box-shadow: inset 0 0 0 1px var(--linje); transition: box-shadow 160ms var(--kurva); }
 @media (hover: hover) { .ruta:hover .ruta__yta { box-shadow: inset 0 0 0 1px var(--sten); } }
 .ruta input:checked + .ruta__yta { box-shadow: inset 0 0 0 2px var(--ek); }
@@ -124,19 +137,10 @@ s { text-decoration-thickness: 1px; }
 .ruta input:disabled + .ruta__yta { background: none; color: var(--sten); }
 .ruta__yta b { font-weight: 500; color: var(--skog); }
 .ruta__yta span { font-size: var(--t-liten); line-height: 1.45; color: var(--sten); }
-.val--rader .ruta__yta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; min-height: 72px; padding: 16px; }
-.val--rader .ruta__yta.har-bild { grid-template-columns: 72px minmax(0, 1fr) auto; padding-left: 12px; }
-.val--rader img { width: 72px; height: 72px; object-fit: contain; mix-blend-mode: multiply; }
 .belopp { font-size: var(--t-liten); font-weight: 500; color: var(--skog) !important; white-space: nowrap; }
-.paket .ruta__yta { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 16px; padding: 24px 16px; }
-.paket .ruta__yta > b { font-size: var(--t-namn); letter-spacing: -.01em; }
-.paket .ruta__yta > .belopp { font-size: var(--t-namn); letter-spacing: -.01em; }
-.paket__rad { grid-column: 1 / -1; }
-.paket .paket__inne { display: none; grid-column: 1 / -1; padding-top: 16px; font-size: var(--t-brod); color: var(--kol); }
-.paket .ruta input:checked + .ruta__yta .paket__inne { display: grid; gap: 16px; }
-.paket__inne img { width: 100%; height: auto; border-radius: 4px; }
 .ek { color: var(--ek) !important; }
 .valkort { gap: var(--l16); }
+.valkort .ruta { min-width: 0; }      
 .valkort .ruta__yta { display: flex; flex-direction: column; gap: 0; padding: 0 0 var(--l24); overflow: hidden; border-radius: var(--radie-stor); box-shadow: none !important; }
 .valkort .ruta__yta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--linje); transition: box-shadow 160ms var(--kurva); pointer-events: none; }
 @media (hover: hover) { .valkort .ruta:hover .ruta__yta::after { box-shadow: inset 0 0 0 1px var(--sten); } }
@@ -152,7 +156,7 @@ s { text-decoration-thickness: 1px; }
 .valkort__ring { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--sten); transition: background-color 160ms var(--kurva), box-shadow 160ms var(--kurva); }
 .valkort .ruta input:checked + .ruta__yta .valkort__ring { background: var(--ek) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23f7f8f5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 11.5 4.3 4.3 8.7-9.3'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: none; }
 .valkort .valkort__under { display: flex; justify-content: space-between; gap: 0 var(--l16); padding: 2px var(--l24) 0 60px; }
-.valkort .valkort__om { padding: var(--l12) var(--l24) 0 60px; font-size: var(--t-brod); line-height: 1.45; color: var(--kol); text-wrap: pretty; }
+.valkort .valkort__om { padding: var(--l12) var(--l24) 0 60px; font-size: var(--t-brod); line-height: 1.45; color: var(--kol); text-wrap: balance; }
 .valkort .valkort__rader { display: grid; gap: var(--l12); padding: 20px var(--l24) 0; }
 .valkort .valkort__rader > span { position: relative; padding-left: 36px; font-size: var(--t-brod); line-height: 1.4; color: var(--skog); text-wrap: pretty; }
 .valkort .valkort__rader small { font-size: inherit; color: var(--sten); }
@@ -164,12 +168,18 @@ s { text-decoration-thickness: 1px; }
 .valkort--par .valkort__bild { aspect-ratio: 5 / 6; }
 .valkort--par .valkort__bild img { width: 62%; }
 .valkort--par .valkort__topp { grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; padding: var(--l16) var(--l16) 0; font-size: var(--t-brod); }
-.valkort--par .valkort__under { flex-direction: column; padding: 4px 4px 0 50px; white-space: nowrap; }
+.valkort--par .valkort__under { flex-direction: column; padding: 4px 4px 0 50px; }
 @media (max-width: 389px) { .valkort--par .valkort__topp { gap: 0 8px; padding-inline: 12px 6px; } .valkort--par .valkort__under { padding: 4px 6px 0 44px; } }
 @media (max-width: 359px) {      
   .valkort:not(.valkort--par) .valkort__topp { grid-template-columns: 24px minmax(0, 1fr); }
   .valkort:not(.valkort--par) .valkort__topp > :nth-child(3) { grid-column: 2; }
   .valkort--par .valkort__under { padding: 6px 12px 0; }
+}
+@media (min-width: 360px) {      
+  .valkort:not(.valkort--par) .valkort__topp { display: flex; flex-wrap: wrap; }
+  .valkort:not(.valkort--par) .valkort__topp > .valkort__ring { flex: none; }
+  .valkort:not(.valkort--par) .valkort__topp > b { flex: 1 1 0; }
+  .valkort:not(.valkort--par) .valkort__topp > span:last-child:not(.valkort__ring) { margin-left: auto; }
 }
 @media (min-width: 768px) { .valkort--par { gap: var(--l16); } .valkort--par .valkort__topp { padding-inline: 20px; gap: 0 12px; font-size: var(--t-namn); } .valkort--par .valkort__under { padding: 4px 20px 0 56px; } .valkort__bild--foto { aspect-ratio: 3 / 2; } }
 .vy { position: relative; display: block; aspect-ratio: 4 / 5; container-type: size; overflow: hidden; }
@@ -178,9 +188,22 @@ s { text-decoration-thickness: 1px; }
   .ruta:hover .vy > .scen__tavla, .ruta:hover .valkort__bild > img { scale: 1.03; }
 }
 .lagg { border-top: 1px solid var(--linje); }
+.lagg ~ .liten { margin-top: var(--l12); }      
 .lagg > li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--linje); }
 .lagg img { width: 64px; height: 64px; object-fit: contain; mix-blend-mode: multiply; }
-.lagg > li:has(> span:empty) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; }      
+.lagg > .lagg__utan { grid-template-columns: minmax(0, 1fr) auto; }      
+.lagg .lagg__foto { object-fit: cover; mix-blend-mode: normal; border-radius: var(--radie); }
+.lagg__mer { position: relative; justify-self: start; min-height: 32px; margin-bottom: -4px; }
+.lagg__mer::after { content: ""; position: absolute; inset: -6px -12px; }      
+.antal { display: grid; grid-template-columns: 48px 32px 48px; align-items: center; text-align: center; }
+.antal output { font-weight: 500; color: var(--skog); }
+.antal__knapp { position: relative; width: 48px; height: 48px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--skog); }
+.antal__knapp::before, .antal__knapp[data-fler]::after { content: ""; position: absolute; left: 17px; top: 23px; width: 14px; height: 1.75px; background: var(--skog); }
+.antal__knapp[data-fler]::after { transform: rotate(90deg); }
+.antal__knapp:disabled { box-shadow: inset 0 0 0 1px var(--linje); }
+.antal__knapp:disabled::before, .antal__knapp:disabled::after { background: var(--lavgra); }
+.lagg li:not([data-vald]) .antal :is([data-farre], output) { visibility: hidden; }
+@media (max-width: 359px) { .antal { grid-template-columns: 44px 24px 44px; } .antal__knapp { width: 44px; height: 44px; } .antal__knapp::before, .antal__knapp[data-fler]::after { left: 15px; top: 21px; } }
 .lagg b { display: block; font-weight: 500; color: var(--skog); }
 .lagg .liten { display: block; }
 .lagg [data-last] { opacity: .6; }
@@ -204,13 +227,12 @@ s { text-decoration-thickness: 1px; }
 .kop .liten { margin-top: 8px; }
 .kop .knapp { margin-top: var(--l24); }
 .kop .knapp + .knapp { margin-top: var(--l16); }
-.kort { padding: 24px; border-radius: var(--radie-stor); background: var(--vit); box-shadow: var(--skugga); }
 .kvitto { display: grid; gap: 12px; }
-.kvitto__rad { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
-.kvitto__rad dd { flex: none; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.kvitto__rad { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.kvitto__rad dt { flex: 1 1 0; }      
+.kvitto__rad dd { flex: none; margin-left: auto; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
 .kvitto__tot { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--linje); }
 .kvitto__tot dd { font-size: var(--t-h2); line-height: 1; letter-spacing: -.03em; color: var(--skog); }
-.kvitto__utan { font-size: var(--t-liten); color: var(--sten); }
 .falla { border-top: 1px solid var(--linje); }
 .falla:last-child { border-bottom: 1px solid var(--linje); }
 .falla summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font: 500 var(--t-namn)/1.3 var(--sans); letter-spacing: -.01em; color: var(--skog); cursor: pointer; list-style: none; }
@@ -219,7 +241,7 @@ s { text-decoration-thickness: 1px; }
 .falla[open] summary::after { background-size: 16px 1.75px, 1.75px 0; }
 .falla__inre { display: grid; gap: 12px; padding: 0 0 var(--l32); }
 .bockar { display: grid; gap: 12px; }
-.bockar li { position: relative; padding-left: 28px; }
+.bockar li { position: relative; padding-left: 28px; text-wrap: pretty; }
 .bockar li::before { content: ""; position: absolute; left: 3px; top: .3em; width: 6px; height: 12px; border: solid var(--ek); border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); }
 .mer { --v: var(--kant); --h: var(--kant); container-type: inline-size; padding: 0 0 var(--l64); }
 .mer > * { margin-left: var(--v); margin-right: var(--h); }
@@ -231,8 +253,10 @@ s { text-decoration-thickness: 1px; }
 .list p { line-height: 1.25; }
 .list b { display: block; font-size: var(--t-namn); font-weight: 500; letter-spacing: -.02em; color: var(--skog); white-space: nowrap; }
 .list .knapp { width: auto; min-height: 48px; padding: 0 24px; }
+@supports (flex-basis: min-content) { .list { flex-wrap: wrap; } .list p { flex: 1 1 min-content; } .list .knapp { flex: 99 1 min-content; max-width: max-content; } }
 dialog { width: min(520px, 100%); max-width: none; max-height: 92dvh; margin: auto auto 0; padding: 32px var(--kant) calc(24px + env(safe-area-inset-bottom)); border: 0; border-radius: 24px 24px 0 0; background: var(--sno); color: var(--kol); overflow: auto; overscroll-behavior: contain; }
 dialog:not([open]) { display: none; }
+dialog { scroll-padding-bottom: 112px; }                              
 dialog::backdrop { background: rgba(20, 41, 26, .55); }
 dialog[open] { animation: upp 240ms var(--kurva); }
 @keyframes upp { from { transform: translateY(24px); opacity: 0; } }
@@ -242,6 +266,7 @@ dialog [data-klar] > h2 + p { margin-top: 12px; }
 .knappar { display: grid; gap: 12px; }
 textarea { display: block; width: 100%; padding: 16px; border: 1px solid var(--sten); border-radius: var(--radie); background: var(--vit); font: inherit; color: inherit; resize: vertical; }
 [data-svarsrad]:not(:empty) { font-weight: 500; color: var(--kol); }
+textarea::placeholder { color: var(--sten); opacity: 1; }      
 textarea:focus { outline: 0; border-color: var(--skog); box-shadow: inset 0 0 0 1px var(--skog); }
 .felruta { display: none; min-height: 100svh; place-content: center; gap: 16px; padding: 24px; }
 html[data-fel] .felruta { display: grid; }
@@ -253,7 +278,7 @@ html[data-fel] :is(main, .fot, .list, .topp) { display: none; }
   .scen__text { padding: 96px 0 0 calc(50% - 280px); }
   .scen__betyg { left: calc(50% - 280px); bottom: 24px; }
   .topp { padding-inline: calc(50% - 280px); }
-  .vag { width: min(560px, 100%); margin-inline: auto; padding: var(--l48) 0 var(--l96); }
+  .vag { width: min(560px, 100%); margin-inline: auto; padding: var(--l48) 0 var(--l64); }
   dialog { margin: auto; border-radius: 24px; padding: 40px; }
   .mer { --v: max(48px, 50cqw - 360px); --h: var(--v); }
 }
@@ -269,7 +294,6 @@ html[data-fel] :is(main, .fot, .list, .topp) { display: none; }
   .steg__nr { margin-top: 5px; }
   .steg__topp { margin-bottom: var(--l32); }
   .steg__topp + .liten { margin: -20px 0 var(--l32); }
-  .kort { padding: 32px; }
   .mer { --v: max(72px, 50cqw - 728px); --h: max(var(--hoger), 50cqw - 696px); padding: var(--l96) 0; }      
   
   .list { inset: 40px calc(max(0px, 50vw - 800px) + var(--hoger) + 456px + var(--spalt) + 16px) auto calc(max(0px, 50vw - 800px) + 40px); padding: 16px 16px 16px 24px; border-radius: 16px; box-shadow: var(--skugga); transition: transform 240ms var(--kurva), opacity 240ms var(--kurva); }
@@ -282,28 +306,49 @@ html[data-fel] :is(main, .fot, .list, .topp) { display: none; }
 @media (prefers-reduced-motion: reduce) { details::details-content { transition: none !important; } }      
 @media print { .fot { background: none; } .fot :is(p, a) { color: var(--sten) !important; } .fot img { filter: brightness(0); } }      
 @media print { .steg:has(input, [data-lagg], [data-fler]), [data-fallor="tjanster"], .greenely, .foreefter, .sedan__foto { display: none !important; } .mer { padding-bottom: 0; } }
-@media print { .list, dialog, .knapp, .lank, .stegare button, .rekommendera, .omdomen { display: none !important; } .tva { display: block; } .steg, .kort, .summering { break-inside: avoid; } }
+@media print { .list, dialog, .knapp, .lank:not([href^="tel:"]), .stegare button, .rekommendera, .omdomen { display: none !important; } .tva { display: block; } .steg, .summering { break-inside: avoid; } }
 @media print {
-  .scen, .tva > .scen { container-type: normal !important; position: static !important; height: auto !important; min-height: 0 !important; background: none !important; }
+  .scen, .tva > .scen { container-type: normal !important; position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; }
   .scen > :not(.scen__text), .scen::before, .scen::after { display: none !important; }
   .scen__text { position: static !important; padding: 80px var(--kant) 0 !important; }
   .scen__text h1 { max-width: none; color: var(--skog) !important; font-size: 2.5rem; } .scen__text h1 br { display: none; }
   .topp { color: var(--kol) !important; } .topp img { filter: brightness(0); }
   .fot, .fot__ring, .fot__marken li, .sedan, main :is(li, tr, dl > div) { break-inside: avoid; }
   :is(h1, h2, h3, summary) { break-after: avoid; }                             
+  .falla summary { break-inside: avoid; }
+  .falla__inre { display: block; } .falla__inre > * + * { margin-top: 12px; } .falla__inre > p:first-child { break-after: avoid; }      
   .stegare { display: block; padding: 0; background: none; box-shadow: none; text-align: left; }
+  
+  .svar__relief, .svar .svar__bild, .summering__bild { display: none !important; }
+  .svar__skog, .svar__skog :is(h1, p) { background: none !important; color: var(--kol) !important; }
+  .svar__topp img { filter: brightness(0); }
+  .svar__ring .lank { display: flex !important; color: var(--kol) !important; }
+  a.lank[href*="kopvillkor"] { display: inline-flex !important; color: var(--kol) !important; }
+  a.lank[href*="kopvillkor"]::after { content: ": " attr(href); }
+  [data-ord] { text-decoration: none !important; }
 }
 @media (max-width: 1099px) { .list { padding-left: max(var(--kant), env(safe-area-inset-left)); padding-right: max(var(--kant), env(safe-area-inset-right)); } }
+@media (min-width: 768px) and (max-width: 1099px) { .list { padding-inline: calc(50% - 280px); } }      
 @supports not (width: 1cqw) {
   .scen__tavla { width: 130vw !important; height: 130vw !important; left: -15vw !important; top: calc(50% - 65vw) !important; }
   .vy .scen__tavla { width: 125% !important; height: 100% !important; left: -12.5% !important; top: 0 !important; }
   .scen__text h1 { font-size: 2.125rem !important; }
+  .summering__bild, .svar__bild { display: none !important; }      
+  @media (min-width: 1100px) { .scen > .scen__tavla { width: 71vw !important; height: 71vw !important; left: -8vw !important; top: calc(50% - 35.5vw) !important; } }      
 }
 @media (forced-colors: active) {
   .ruta__yta, .plus, .stegare, .stegare button, .knapp, .tid__rad { border: 1px solid ButtonText; }
   .ruta input:checked + .ruta__yta, [aria-pressed="true"], .tid__rad:has(:checked) { outline: 3px solid Highlight; }
   .plus::before, .plus::after, .stegare button::before, .stegare button::after { background: ButtonText !important; forced-color-adjust: none; }
+  
+  .fallor__knapp, .antal__knapp, .tillagg__antal, .fallor__val button, .tillagg__val button, .tillagg__modeller button, .greenely__knapp { border: 1px solid ButtonText !important; }
+  [aria-checked="true"] { outline: 3px solid Highlight !important; }
+  .fallor__knapp::before, .fallor__knapp::after, .antal__knapp::before, .antal__knapp::after, .tillagg__antal button::before, .tillagg__antal button::after, .greenely__knapp > span { background: ButtonText !important; forced-color-adjust: none; }
+  .falla summary::after { --ek: LinkText !important; forced-color-adjust: none; }
+  .skal input { appearance: auto !important; -webkit-appearance: auto !important; background: none !important; }
 }
+@media (forced-colors: active) and (prefers-color-scheme: light) { .fot__marken img { filter: invert(1); } }
+@media (forced-colors: active) and (prefers-color-scheme: dark) { img[src*="logotyp-skog"] { filter: brightness(0) invert(1); } }
 
 body { padding: 48px var(--kant) 96px; }
 .o { max-width: 1312px; margin: 0 auto; }
@@ -336,11 +381,9 @@ body { padding: 48px var(--kant) 96px; }
 .par a span { font-weight: 500; color: var(--skog); }
 .par img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--linje); }
 .par a img { box-shadow: 0 0 0 2px var(--ek); }
-.par .tomt { display: flex; align-items: center; justify-content: center; aspect-ratio: 390 / 720; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--linje); }
-.ja { counter-reset: n; border-top: 1px solid var(--linje); }
-.ja li { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 20px 0; border-bottom: 1px solid var(--linje); counter-increment: n; max-width: 860px; }
-.ja li::before { content: counter(n); font-weight: 500; color: var(--ek); }
-.ja b { font-weight: 500; color: var(--skog); }
+.lagen { max-width: 860px; margin-top: 32px; border-top: 1px solid var(--linje); }
+.lagen li { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--linje); }
+.lagen a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 500; color: var(--skog); text-decoration-color: var(--ek); text-underline-offset: 5px; text-decoration-thickness: 1px; }
 @media (min-width: 900px) {
   body { padding: 64px 64px 128px; }
   .mall { grid-template: "text vyer" auto "lista vyer" 1fr / minmax(0, 300px) minmax(0, 1fr); gap: 24px 64px; }
@@ -361,25 +404,17 @@ body { padding: 48px var(--kant) 96px; }
 <path fill-rule="nonzero" fill="#203d25" fill-opacity="1" d="M 618.117188 19.011719 L 598.203125 85.34375 L 578.449219 19.011719 L 534.53125 19.011719 L 578.339844 128.527344 L 553.421875 183.347656 L 594.742188 183.347656 L 614.578125 134.710938 L 662.035156 19.011719 Z M 618.117188 19.011719 "/>
 <path fill-rule="nonzero" fill="#203d25" fill-opacity="1" d="M 76.238281 124.320312 L 94.527344 88.820312 L 68.640625 88.820312 L 94.535156 37.210938 L 120.636719 37.210938 L 102.769531 72.816406 L 128.132812 72.816406 Z M 122.964844 19.011719 L 122.964844 26.621094 C 120.070312 24.1875 116.765625 22.164062 113.050781 20.546875 C 107.066406 17.953125 100.453125 16.652344 93.214844 16.652344 C 82.511719 16.652344 72.988281 19.210938 64.644531 24.328125 C 56.300781 29.441406 49.769531 36.566406 45.050781 45.695312 C 40.324219 54.824219 37.964844 65.214844 37.964844 76.859375 C 37.964844 88.351562 40.324219 98.625 45.050781 107.671875 C 49.769531 116.726562 56.300781 123.847656 64.644531 129.042969 C 72.988281 134.234375 82.511719 136.835938 93.214844 136.835938 C 100.453125 136.835938 107.066406 135.496094 113.050781 132.820312 C 116.71875 131.179688 119.984375 129.164062 122.855469 126.777344 L 122.964844 134.472656 L 163.339844 134.472656 L 163.339844 19.011719 Z M 122.964844 19.011719 "/>
 </svg>
-<h1>Offertmallarna, tredje versionen</h1><p>Sju mallar, 29 offerter. En fråga i taget, ett pris, en knapp. Öppna dem i telefonen först.</p>
-<nav><a class="lank" href="#dom">Det du ville ha bättre</a><a class="lank" href="#mallar">Alla mallar</a><a class="lank" href="#ja">Det som behöver ditt ja</a></nav></header>
-<section id="dom"><h2>Det du ville ha bättre</h2><p style="margin-top:12px;max-width:34em">Vänster är versionen du såg den 23 december. Höger är nu. Tryck på bilden så öppnas stället.</p>
+<h1>Offertmallarna, slutversionen</h1><p>Sju mallar, 30 offerter. En fråga i taget, ett pris, en knapp. Öppna dem i telefonen först.</p>
+<nav><a class="lank" href="#dom">Dina två punkter</a><a class="lank" href="#mallar">Alla mallar</a><a class="lank" href="#lagen">Alla lägen</a></nav></header>
+<section id="dom"><h2>Dina två punkter</h2><p style="margin-top:12px;max-width:34em">Vänster är versionen du godkände. Höger är nu. Tryck på bilden så öppnas sidan.</p>
 <div class="punkter">
-<article class="punkt"><h3>Paketen</h3><p>Ett stort kort per paket: bild, namn, pris, vem det passar och allt som ingår.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-paket-f.webp" alt="Paketen, 23 december" width="780" height="1440" loading="lazy"></div><a href="laddbox-zaptec-go-2.html#steg-paket"><span>Nu</span><img src="a/oversikt/d-paket-n.webp" alt="Paketen, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Elcentralens storlekar</h3><p>Samma stora kort: vem storleken passar, vad som ingår och vad det kostar. Medel bär säljarens förslag.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-storlek-f.webp" alt="Elcentralens storlekar, 23 december" width="780" height="1440" loading="lazy"></div><a href="elcentral.html#steg-storlek"><span>Nu</span><img src="a/oversikt/d-storlek-n.webp" alt="Elcentralens storlekar, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Var ska den sitta?</h3><p>Två stora foton under varandra i stället för två små rutor bredvid varandra. Rätt box på varje foto.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-plats-f.webp" alt="Var ska den sitta?, 23 december" width="780" height="1440" loading="lazy"></div><a href="laddbox-zaptec-go-2.html#steg-placering"><span>Nu</span><img src="a/oversikt/d-plats-n.webp" alt="Var ska den sitta?, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Byta ner till Zaptec Go</h3><p>Första frågan i offerten på Go 2. Bilden, priset och paketen byts direkt.</p><div class="par"><div><span>23 december</span><div class="tomt">Fanns inte</div></div><a href="laddbox-zaptec-go-2.html#steg-modell"><span>Nu</span><img src="a/oversikt/d-modell-n.webp" alt="Byta ner till Zaptec Go, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Biblioteket längst ner</h3><p>"Letar du efter något annat?" Alla sju laddboxar. Kundens val följer med, och det finns en väg tillbaka.</p><div class="par"><div><span>23 december</span><div class="tomt">Fanns inte</div></div><a href="laddbox-zaptec-go-2.html#bibliotek"><span>Nu</span><img src="a/oversikt/d-bibliotek-n.webp" alt="Biblioteket längst ner, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Rekommendera och få rabatt</h3><p>Ett kort igen, som det med Greenely. Kopiera eller dela med ett tryck.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-rekommendera-f.webp" alt="Rekommendera och få rabatt, 23 december" width="780" height="1440" loading="lazy"></div><a href="laddbox-zaptec-go-2.html#rekommendera"><span>Nu</span><img src="a/oversikt/d-rekommendera-n.webp" alt="Rekommendera och få rabatt, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Så går det till</h3><p>Tre steg i ringar och ett riktigt foto, i samma form som på nya ampy.se.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-sedan-f.webp" alt="Så går det till, 23 december" width="780" height="1440" loading="lazy"></div><a href="laddbox-zaptec-go-2.html#sedan"><span>Nu</span><img src="a/oversikt/d-sedan-n.webp" alt="Så går det till, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Vad säger dina grannar?</h3><p>De gröna korten från nya ampy.se. "79 omdömen på Google", inget snittbetyg.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-omdomen-f.webp" alt="Vad säger dina grannar?, 23 december" width="780" height="1440" loading="lazy"></div><a href="laddbox-zaptec-go-2.html#omdomen"><span>Nu</span><img src="a/oversikt/d-omdomen-n.webp" alt="Vad säger dina grannar?, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Certifikaten</h3><p>Ligger i sidfoten, som du ville.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-fot-f.webp" alt="Certifikaten, 23 december" width="780" height="1440" loading="lazy"></div><a href="laddbox-zaptec-go-2.html"><span>Nu</span><img src="a/oversikt/d-fot-n.webp" alt="Certifikaten, nu" width="780" height="1440" loading="lazy"></a></div></article>
-<article class="punkt"><h3>Batteriets två frågor</h3><p>Samma stora foton, så att alla mallar känns som en familj.</p><div class="par"><div><span>23 december</span><img src="a/oversikt/d-reservkraft-f.webp" alt="Batteriets två frågor, 23 december" width="780" height="1440" loading="lazy"></div><a href="batteri-eway-solis.html#steg-strom"><span>Nu</span><img src="a/oversikt/d-reservkraft-n.webp" alt="Batteriets två frågor, nu" width="780" height="1440" loading="lazy"></a></div></article>
+<article class="punkt"><h3>En rad under priset</h3><p>Priset före avdrag är en liten rad ovanför summan. Rabatten med elavtal är en egen rad i listan.</p><div class="par"><div><span>Förut</span><img src="a/oversikt/d-rad-f.webp" alt="En rad under priset, förut" width="780" height="1440" loading="lazy"></div><a href="laddbox-zaptec-go-2.html#summering"><span>Nu</span><img src="a/oversikt/d-rad-n.webp" alt="En rad under priset, nu" width="780" height="1440" loading="lazy"></a></div></article>
+<article class="punkt"><h3>Mer eller mindre lagring</h3><p>Inga plus och minus i kronor. Kunden ser storleken, priset och vad säljaren föreslog, och kommer tillbaka dit med ett tryck.</p><div class="par"><div><span>Förut</span><img src="a/oversikt/d-lagring-f.webp" alt="Mer eller mindre lagring, förut" width="780" height="1440" loading="lazy"></div><a href="batteri-eway-solis.html"><span>Nu</span><img src="a/oversikt/d-lagring-n.webp" alt="Mer eller mindre lagring, nu" width="780" height="1440" loading="lazy"></a></div></article>
 </div></section>
 <section id="mallar">
 <article class="mall"><div class="mall__text"><h2>Nytt solcellsbatteri</h2><p>Hela anläggningen på plats i garaget, och tornet växer när kunden väljer större. Två frågor. Ett mörkt och ett lyst hus förklarar reservkraften utan text.</p></div>
 <div class="vyer"><a href="https://julius447.github.io/Laddboxofferten/batteri-eway-solis.html"><span>I dag</span><img src="a/oversikt/batteri-i.webp" alt="Nytt solcellsbatteri, dagens mall i telefonen" width="780" height="1328" loading="lazy"></a><a class="ny" href="batteri-eway-solis.html"><span>Ny</span><img src="a/oversikt/batteri-m.webp" alt="Nytt solcellsbatteri, den nya i telefonen" width="780" height="1328" loading="lazy"></a><a class="dator" href="batteri-eway-solis.html"><span>Ny på dator</span><img src="a/oversikt/batteri-d.webp" alt="Nytt solcellsbatteri, den nya på dator" width="1440" height="900" loading="lazy"></a></div>
-<div class="mall__lista"><ul><li><a href="batteri-eway-solis.html">Eway + Solis</a><a href="https://julius447.github.io/Laddboxofferten/batteri-eway-solis.html">Dagens</a></li><li><a href="batteri-dyness-solis.html">Dyness + Solis</a><a href="https://julius447.github.io/Laddboxofferten/batteri-dyness-solis.html">Dagens</a></li><li><a href="batteri-saj-hs3.html">SAJ HS3</a><a href="https://julius447.github.io/Laddboxofferten/batteri-saj-hs3.html">Dagens</a></li></ul></div></article>
+<div class="mall__lista"><ul><li><a href="batteri-eway-solis.html">Eway + Solis</a><a href="https://julius447.github.io/Laddboxofferten/batteri-eway-solis.html">Dagens</a></li><li><a href="batteri-eway-pro-solis.html">Eway Pro + Solis</a><a href="https://julius447.github.io/Laddboxofferten/batteri-eway-pro-solis.html">Dagens</a></li><li><a href="batteri-dyness-solis.html">Dyness + Solis</a><a href="https://julius447.github.io/Laddboxofferten/batteri-dyness-solis.html">Dagens</a></li><li><a href="batteri-saj-hs3.html">SAJ HS3</a><a href="https://julius447.github.io/Laddboxofferten/batteri-saj-hs3.html">Dagens</a></li></ul></div></article>
 <article class="mall"><div class="mall__text"><h2>Mer lagring till batteriet</h2><p>En skärm, ett beslut. Varje tryck på plus lägger en modul på tornet, och priset följer med. Vet säljaren vad kunden har hemma visas de modulerna grå och de nya ljusa.</p></div>
 <div class="vyer"><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/eway-9200.html"><span>16 december</span><img src="a/oversikt/utokning-i.webp" alt="Mer lagring till batteriet, dagens mall i telefonen" width="780" height="1328" loading="lazy"></a><a class="ny" href="utokning-eway-9200.html?har=4"><span>Ny</span><img src="a/oversikt/utokning-m.webp" alt="Mer lagring till batteriet, den nya i telefonen" width="780" height="1328" loading="lazy"></a><a class="dator" href="utokning-eway-9200.html?har=4"><span>Ny på dator</span><img src="a/oversikt/utokning-d.webp" alt="Mer lagring till batteriet, den nya på dator" width="1440" height="900" loading="lazy"></a></div>
 <div class="mall__lista"><ul><li><a href="utokning-eway-9200.html?har=4">Eway 9200</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/eway-9200.html">16 december</a></li><li><a href="utokning-eway-7600.html?har=4">Eway 7600</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/eway-7600.html">16 december</a></li><li><a href="utokning-eway-7600-pro.html?har=4">Eway 7600 Pro</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/eway-7600-pro.html">16 december</a></li><li><a href="utokning-dyness-stack100.html?har=3">Dyness Stack100</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/dyness-stack100.html">16 december</a></li><li><a href="utokning-dyness-stack100-pro.html?har=3">Dyness Stack100 Pro</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/dyness-stack100-pro.html">16 december</a></li><li><a href="utokning-dyness-tower-pro.html?har=4">Dyness Tower Pro</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/dyness-tower-pro.html">16 december</a></li><li><a href="utokning-saj-hs2.html?har=4">SAJ HS2</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/saj-hs2.html">16 december</a></li><li><a href="utokning-saj-hs3.html?har=4">SAJ HS3</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/saj-hs3.html">16 december</a></li><li><a href="utokning-saj-hs5-ek70.html?har=4">SAJ HS5 EK70</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/saj-hs5-ek70.html">16 december</a></li><li><a href="utokning-pylontech-force.html?har=4">Pylontech Force H3</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/pylontech-force.html">16 december</a></li><li><a href="utokning-huawei-luna-e0.html?har=1">Huawei LUNA2000 S0</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/huawei-luna-e0.html">16 december</a></li><li><a href="utokning-huawei-luna-e1.html?har=1">Huawei LUNA2000 S1</a><a href="https://julius447.github.io/Laddboxofferten/utkast/utokning/huawei-luna-e1.html">16 december</a></li></ul></div></article>
@@ -399,7 +434,7 @@ body { padding: 48px var(--kant) 96px; }
 <div class="vyer"><a href="https://julius447.github.io/Laddboxofferten/tillagg.html"><span>I dag</span><img src="a/oversikt/tillagg-i.webp" alt="Tillägg, dagens mall i telefonen" width="780" height="1328" loading="lazy"></a><a class="ny" href="tillagg.html"><span>Ny</span><img src="a/oversikt/tillagg-m.webp" alt="Tillägg, den nya i telefonen" width="780" height="1328" loading="lazy"></a><a class="dator" href="tillagg.html"><span>Ny på dator</span><img src="a/oversikt/tillagg-d.webp" alt="Tillägg, den nya på dator" width="1440" height="900" loading="lazy"></a></div>
 <div class="mall__lista"><ul><li><a href="tillagg.html">Tillägg på plats</a><a href="https://julius447.github.io/Laddboxofferten/tillagg.html">Dagens</a></li></ul></div></article>
 </section>
-<section id="ja"><h2>Välj, om du vill något annat</h2><ol class="ja" style="margin-top:32px"><li><span><b>Batteriets sparkalkyl</b><br>Ligger längst ner i dagens mall och är borta här. Vill du ha den tillbaka ska den räkna på offertens eget pris.</span></li><li><span><b>Greenely i serviceofferten</b><br>Visas för alla privatkunder. Frågan är om den ska bort på små elarbeten.</span></li><li><span><b>Elcentralen öppnar på Medel</b><br>Dagens mall öppnar på Liten.</span></li><li><span><b>Knappen i rutan</b><br>"Bekräfta köp" i stället för "Ja, acceptera offerten", så att ingen trycker fel.</span></li><li><span><b>Rekommendera</b><br>Ligger efter summeringen. Den kan också visas först när kunden sagt ja.</span></li></ol></section>
+<section id="lagen"><h2>Efter svaret, och när något är fel</h2><ul class="lagen"><li><a href="laddbox-zaptec-go-2.html?vy=tack">Kunden har sagt ja</a></li><li><a href="laddbox-zaptec-go-2.html?vy=avbojd">Kunden har sagt nej</a></li><li><a href="laddbox-zaptec-go-2.html?vy=angrad">Köpet är ångrat (avslaget än så länge)</a></li><li><a href="besked-ersatt.html">Det finns en nyare offert</a></li><li><a href="besked-tillbaka.html">Offerten är tillbakadragen</a></li><li><a href="besked-ogiltig.html">Länken fungerar inte</a></li><li><a href="besked-snart.html">Offerten är inte klar än</a></li><li><a href="besked-fel.html">Offerten kunde inte visas</a></li></ul></section>
 </div>
 </body>
 </html>

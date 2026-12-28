@@ -2,18 +2,23 @@
 <html lang="sv" data-familj="tillagg" data-vy="offert">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Din tilläggsoffert</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
-<meta property="og:title" content="Offert från Ampy">
+<meta property="og:title" content="Tilläggsoffert från Ampy">
 <meta property="og:description" content="Se vad som ingår, vad det kostar och svara direkt.">
 <meta property="og:image" content="https://julius447.github.io/Laddboxofferten/utkast/3/a/img/delning-tillagg.jpg">
 <meta name="theme-color" content="#f7f8f5">
+<meta name="color-scheme" content="only light">
+<link rel="icon" type="image/png" href="a/img/logotyp-ampy-ikon-180.png">
+<link rel="apple-touch-icon" href="a/img/logotyp-ampy-ikon-180.png">
 <link rel="preload" href="a/typsnitt/InstrumentSerif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="a/tillagg.css?4adfdef5">
-<style>html[data-utan] .steg, html[data-utan] .greenely, html[data-utan] .rekommendera, html[data-utan] .bibliotek, html[data-utan] .omdomen button, html[data-utan] .foreefter__grepp, html[data-utan] .summering, html[data-utan] .list, html[data-utan] .stegare button, html[data-utan] .kop .knapp, html[data-utan] .tillagget .knapp, html[data-utan] [data-ruta], html[data-utan] [data-dela], html[data-utan] [data-fallor="tjanster"] { display: none !important; } html[data-utan] .utan-skript { display: block !important; } html[data-utan] .stegare { display: block; }</style><noscript><style>.steg, .greenely, .rekommendera, .bibliotek, .omdomen button, .foreefter__grepp, .summering, .list, .stegare button, .kop .knapp, .tillagget .knapp, [data-ruta], [data-dela], [data-fallor="tjanster"] { display: none !important; } .utan-skript { display: block !important; } .stegare { display: block; }</style></noscript>
-<script>addEventListener("click", function (e) { if (!window.Offert && e.target.closest) window.tidigt = e.target.closest("[data-acceptera],[data-ruta]"); }, true);</script>
+<style>img { max-width: 40vw; height: auto; }</style>
+<link rel="stylesheet" href="a/tillagg.css?c4c707ac">
+<style>.felruta { display: none; } html[data-fel] .felruta { display: grid; } [data-av] { display: var(--med-stil, none); } html:not([data-vy="offert"]) [data-vy-bara="offert"], html:not([data-vy="tack"]) [data-vy-bara="tack"], html:not([data-vy="avbojd"]) [data-vy-bara="avbojd"], html:not([data-vy="angrad"]) [data-vy-bara="angrad"] { display: none !important; }html[data-utan] .steg:not(#steg-jobb), html[data-utan] #steg-jobb .till, html[data-utan] #steg-jobb .steg__nr, html[data-utan] .greenely, html[data-utan] .rekommendera, html[data-utan] .bibliotek, html[data-utan] .omdomen button, html[data-utan] .foreefter__grepp, html[data-utan] [data-kraver-skript], html[data-utan] [data-svarsknappar], html[data-utan] .list, html[data-utan] .stegare button, html[data-utan] .kop .knapp, html[data-utan] .tillagget .knapp, html[data-utan] [data-ruta]:not([data-ord]), html[data-utan] [data-dela], html[data-utan] [data-fallor="tjanster"] { display: none !important; } html[data-utan] .utan-skript { display: block !important; } html[data-utan] .stegare { display: block; } html[data-utan] [data-ord] { text-decoration: none; pointer-events: none; }</style><noscript><style>.steg:not(#steg-jobb), #steg-jobb .till, #steg-jobb .steg__nr, .greenely, .rekommendera, .bibliotek, .omdomen button, .foreefter__grepp, [data-kraver-skript], [data-svarsknappar], .list, .stegare button, .kop .knapp, .tillagget .knapp, [data-ruta]:not([data-ord]), [data-dela], [data-fallor="tjanster"] { display: none !important; } .utan-skript { display: block !important; } .stegare { display: block; } [data-ord] { text-decoration: none; pointer-events: none; }</style></noscript>
+<script>addEventListener("click", function (e) { if (window.Offert || !e.target.closest) return; window.tidigt = e.target.closest("[data-acceptera],[data-ruta]"); if (window.tidigt) setTimeout(function () { if (window.Offert) return; document.documentElement.setAttribute("data-utan", ""); var u = document.querySelector(".utan-skript"); if (u) u.scrollIntoView({ block: "center" }); }, 5000); }, true);
+["error", "load"].forEach(function (n) { addEventListener(n, function (e) { var t = e.target; if (t.tagName === "IMG" && !t.alt) t.style.visibility = n === "error" ? "hidden" : ""; }, true); });</script>
 </head>
 <body>
 <div class="felruta">
@@ -21,7 +26,7 @@
   <p>Prova att ladda om sidan. Hjälper inte det, ring så går vi igenom den.</p>
   <p><a class="namn" href="tel:+46102657979">010-265&nbsp;79&nbsp;79</a></p>
 </div>
-<header class="topp" data-ton="ljus"><img src="a/img/logotyp-ampy-logotyp-skog.svg" alt="Ampy" width="92" height="28"><a href="tel:+46102657979">010-265 79 79</a></header>
+<header class="topp" data-ton="ljus"><img src="a/img/logotyp-ampy-logotyp-skog.svg" alt="Ampy" width="92" height="28"><a href="tel:+46102657979">010-⁠265 79 79</a></header>
 <main data-vy-bara="offert">
 <div class="tva">
 
@@ -35,7 +40,7 @@
 <li><div class="tillagget__rad"><span>Perific lastbalansering, Perific Max</span><span class="hel">2 650 kr</span></div><p class="liten">Sänker laddningen när huset drar mycket</p></li>
 <li><div class="tillagget__rad"><span>Zaptec Chill kabelhållare</span><span class="hel">495 kr</span></div></li>
 <li><div class="tillagget__rad"><span>RFID-taggar, 5-pack</span><span class="hel">450 kr</span></div><p class="liten">Håll brickan mot laddboxen så startar laddningen</p></li>
-<li><div class="tillagget__rad"><span>Extra arbetstimme på plats, <span class="hel">2 st</span></span><span class="hel">1 700 kr</span></div><p class="liten">850 kr per timme</p></li>
+<li><div class="tillagget__rad"><span>Extra arbetstimme på plats, <span class="hel">2 st</span></span><span class="hel">1 700 kr</span></div><p class="liten">850 kr per timme</p></li>
   </ul>
   <div class="tillagget__pris"><p class="pris"><span class="dold">Tillägget kostar</span><span><span aria-hidden="true">+</span><span data-ut="attBetala" data-form="tal">5 295</span></span><small>kr</small></p><p class="liten">inkl. moms, efter <br>skattereduktion</p></div>
   <p class="liten" data-om="godkantPris" hidden>Du har redan godkänt <span class="hel"><span data-ut="godkantPris" data-form="tal"></span> kr.</span> Nytt pris <span class="hel"><span data-ut="nyttPris" data-form="tal"></span> kr.</span></p>
@@ -46,10 +51,10 @@
     <button class="lank" type="button" data-ruta="avboj" data-om-oppen>Avböj tillägget</button>
   </div>
   </div>
-  <p class="utan-skript" hidden style="display:none">Ring <a href="tel:+46102657979">010-265 79 79</a>, så hjälper vi dig att svara.</p>
+  <p class="utan-skript" hidden style="display:none">Ring <a href="tel:+46102657979">010-⁠265 79 79</a>, så hjälper vi dig att svara.</p>
 </section>
 <section class="tillagget__mer">
-  <details class="falla"><summary><span>Avdraget<span class="liten">Redan draget i priset</span></span></summary><dl class="falla__inre"><div><dt>Grön teknik-avdrag</dt><dd>Perific lastbalansering, Perific Max</dd><dd>Zaptec Chill kabelhållare</dd><dd>RFID-taggar, 5-pack</dd></div><div><dt>ROT-avdrag</dt><dd>Extra arbetstimme på plats</dd></div></dl></details>
+  <details class="falla"><summary><span>Avdraget<span class="liten">Redan draget i priset</span></span></summary><div class="falla__inre"><dl><div><dt>Grön teknik-avdrag</dt><dd>Perific lastbalansering, Perific Max</dd><dd>Zaptec Chill kabelhållare</dd><dd>RFID-taggar, 5-pack</dd></div><div><dt>ROT-avdrag</dt><dd>Extra arbetstimme på plats</dd></div></dl><p class="liten">ROT-avdraget är 30 procent av arbetet. Vi begär avdraget från Skatteverket.</p></div></details>
   <a class="lank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">Läs våra köpvillkor</a>
 </section>
 </div>
@@ -67,44 +72,47 @@
         <div class="svar__inre">
           <div class="svar__status"><p><b>Accepterat <span class="hel" data-idag></span></b><span class="liten">Offert 2026-0644</span></p><svg class="svar__bock" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><path d="M10.5 16.4l3.7 3.7 7.3-8" pathLength="1"/></svg></div>
           <dl class="kvitto summering__kvitto" data-kvitto="full"></dl>
-  <div class="summering__under">
-    <p data-ut="prisnot">inkl. moms, efter skattereduktion</p>
+  <div class="liten summering__under">
+    <p><span data-ut="prisnot">inkl. moms, efter skattereduktion</span></p>
+    <p data-om="saljrabatt" data-ut="saljrabatt.hel" hidden></p>
   </div>
         </div>
       </article>
-      <div class="svar__ring"><p>Har du en fråga?<a class="lank" href="tel:+46102657979">Ring 010-265 79 79</a></p></div>
+      <div class="svar__ring"><p>Har du en fråga?<a class="lank" href="tel:+46102657979">Ring 010-⁠265 79 79</a></p></div>
     </div>
   </div>
   <div class="svar__efter">
     
     
     
+    
+    
     <a class="lank" href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">Läs våra köpvillkor</a>
-    <button class="lank" type="button" data-ruta="angra">Ångra köpet</button>
+    <button class="lank" type="button" data-ruta="angra">Ångra tillägget</button>
   </div>
 </main>
 <main class="svar svar--lugn" data-vy-bara="avbojd">
   <header class="svar__topp"><img src="a/img/logotyp-ampy-logotyp-skog.svg" alt="Ampy" width="92" height="28"></header>
   <div class="svar__inne">
-    <h1>Tack, du har nu avböjt tillägget</h1>
-    <div class="svar__ring"><p>Vill du ha en ny offert, eller ändrade du dig?<a class="lank" href="tel:+46102657979">Ring 010-265 79 79</a></p></div>
+    <div class="svar__rubrik"><h1>Tack, du har nu avböjt tillägget</h1></div>
+    <div class="svar__ring"><p>Vill du ha en ny tilläggsoffert, eller har du ändrat dig?<a class="lank" href="tel:+46102657979">Ring 010-⁠265 79 79</a></p></div>
   </div>
 </main>
 <main class="svar svar--lugn" data-vy-bara="angrad">
   <header class="svar__topp"><img src="a/img/logotyp-ampy-logotyp-skog.svg" alt="Ampy" width="92" height="28"></header>
   <div class="svar__inne">
-    <h1>Köpet är ångrat.</h1>
-    <article class="svar__kvitto svar__kvitto--angrat" aria-label="Kvitto på att köpet är ångrat">
-      <p>Vi har tagit emot det</p>
+    <h1>Tillägget är ångrat.</h1>
+    <article class="svar__kvitto svar__kvitto--angrat" aria-label="Kvitto på att tillägget är ångrat">
+      <p>Vi har tagit emot ditt besked, <span class="hel">Anders</span></p>
       <p class="svar__nar"><span class="hel" data-idag></span> <span class="hel">klockan <span data-klockan></span></span></p>
       <p class="svar__vad"><span>Ditt tillägg</span> <span class="hel">Offert 2026-0644</span></p>
     </article>
-    <div class="svar__ring"><p>Blev det fel?<a class="lank" href="tel:+46102657979">Ring 010-265 79 79</a></p></div>
+    <div class="svar__ring"><p>Blev det fel?<a class="lank" href="tel:+46102657979">Ring 010-⁠265 79 79</a></p></div>
   </div>
 </main>
 <footer class="fot">
   <div class="fot__inne">
-    <div class="fot__ring"><h2>Prata med en elektriker</h2><a class="fot__tel" href="tel:+46102657979">010-265 79 79</a></div>
+    <div class="fot__ring"><h2>Prata med en elektriker</h2><a class="fot__tel" href="tel:+46102657979" style="--n:6.45">010-265 79 79</a></div>
     <ul class="fot__marken" aria-label="Behörigheter och försäkring">
       <li><span><img src="a/img/fot-elsakerhetsverket-sno.svg" alt="Elsäkerhetsverket" width="72" height="64" style="--b:72" loading="lazy" decoding="async"></span>Registrerade</li>
       <li><span><img src="a/img/fot-installatorsforetagen-sno.svg" alt="Installatörsföretagen" width="145" height="38" style="--b:145" loading="lazy" decoding="async"></span>Medlemmar</li>
@@ -114,32 +122,33 @@
     <p class="fot__bolag"><span>Ampy Nordic AB, org.nr 559254-9819</span><span>Offert 2026-0644</span></p>
   </div>
   <div class="fot__scen" aria-hidden="true">
-    <picture><source media="(max-width: 639px)" type="image/webp" srcset="a/img/fot-scen-mobil-780-bak.webp 780w, a/img/fot-scen-mobil-1170-bak.webp 1170w" sizes="100vw" width="1170" height="1020">
-    <img class="fot__bak" src="a/img/fot-scen-1440-bak.webp" srcset="a/img/fot-scen-1440-bak.webp 1440w, a/img/fot-scen-2880-bak.webp 2880w" sizes="(min-width: 1920px) 1920px, 100vw" width="2880" height="1320" alt="" loading="lazy" decoding="async"></picture>
+    <img class="fot__bak fot__smal" loading="lazy" decoding="async" srcset="a/img/fot-scen-mobil-780-bak.webp 780w, a/img/fot-scen-mobil-1170-bak.webp 1170w" sizes="100vw" src="a/img/fot-scen-mobil-780-bak.webp" width="1170" height="1020" alt="">
+    <img class="fot__bak fot__vid" loading="lazy" decoding="async" src="a/img/fot-scen-1440-bak.webp" srcset="a/img/fot-scen-1440-bak.webp 1440w, a/img/fot-scen-2880-bak.webp 2880w" sizes="(min-width: 1920px) 1920px, 100vw" width="2880" height="1320" alt="">
     <img class="fot__logo" src="a/img/logotyp-ampy-logotyp-sno.svg" width="624" height="167" alt="">
-    <picture><source media="(max-width: 639px)" type="image/webp" srcset="a/img/fot-scen-mobil-780-fram.webp 780w, a/img/fot-scen-mobil-1170-fram.webp 1170w" sizes="100vw" width="1170" height="1020">
-    <img class="fot__fram" src="a/img/fot-scen-1440-fram.webp" srcset="a/img/fot-scen-1440-fram.webp 1440w, a/img/fot-scen-2880-fram.webp 2880w" sizes="(min-width: 1920px) 1920px, 100vw" width="2880" height="1320" alt="" loading="lazy" decoding="async"></picture>
+    <img class="fot__fram fot__smal" loading="lazy" decoding="async" srcset="a/img/fot-scen-mobil-780-fram.webp 780w, a/img/fot-scen-mobil-1170-fram.webp 1170w" sizes="100vw" src="a/img/fot-scen-mobil-780-fram.webp" width="1170" height="1020" alt="">
+    <img class="fot__fram fot__vid" loading="lazy" decoding="async" src="a/img/fot-scen-1440-fram.webp" srcset="a/img/fot-scen-1440-fram.webp 1440w, a/img/fot-scen-2880-fram.webp 2880w" sizes="(min-width: 1920px) 1920px, 100vw" width="2880" height="1320" alt="">
   </div>
 </footer>
 <div class="list" role="region" aria-label="Tillägget kostar" data-borta><p><b data-ut="attBetala">5 295 kr</b></p><button class="knapp" type="button" data-acceptera>Acceptera tillägget</button></div>
 <dialog class="summering__ruta" id="ruta-acceptera" aria-labelledby="summering-r">
   <div class="summering__topp"><h2 id="summering-r" tabindex="-1" autofocus>Stämmer allt?</h2><div class="summering__bild" aria-hidden="true" hidden></div></div>
   <dl class="kvitto summering__kvitto" data-kvitto="kort"></dl>
-  <div class="summering__under">
-    <p data-ut="prisnot">inkl. moms, efter skattereduktion</p>
+  <div class="liten summering__under">
+    <p><span data-ut="prisnot">inkl. moms, efter skattereduktion</span></p>
+    <p data-om="saljrabatt" data-ut="saljrabatt.hel" hidden></p>
   </div>
-  <p class="liten summering__villkor"><span class="hel">Du godkänner <a href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkoren</a>.</span> <span class="hel">14 dagars ångerrätt.</span></p>
-  <p class="liten" data-svarsrad role="alert"></p>
   <div class="knappar">
+    <p class="liten summering__villkor"><span class="hel">Du godkänner <a href="https://ampy.se/kopvillkor" target="_blank" rel="noopener">köpvillkoren</a>.</span> <span class="hel">14 dagars ångerrätt.</span></p>
+    <p class="liten" data-svarsrad role="alert"></p>
     <button class="knapp" type="button" data-svar="ja">Bekräfta köp</button>
     <button class="knapp knapp--ram" type="button" data-stang>Inte än</button>
   </div>
 </dialog>
-<dialog id="ruta-fraga" aria-labelledby="rf"><form novalidate><h2 id="rf" tabindex="-1" autofocus>Vad vill du veta eller ändra?</h2><textarea name="fraga" rows="4" aria-labelledby="rf" aria-describedby="rf-svar" placeholder="Skriv din fråga här"></textarea><p class="liten" id="rf-svar" data-svarsrad role="alert"></p><div class="knappar"><button class="knapp">Skicka frågan</button><a class="knapp knapp--ram" href="tel:+46102657979">Ring 010-265 79 79</a><button class="lank" type="button" data-stang>Stäng</button></div></form><div data-klar hidden><h2 tabindex="-1">Frågan är mottagen.</h2><p>Vi svarar dig. Tillägget ligger kvar.</p><button class="knapp" type="button" data-stang>Tillbaka till tillägget</button></div></dialog>
+<dialog id="ruta-fraga" aria-labelledby="rf"><form novalidate><h2 id="rf" tabindex="-1" autofocus>Vad vill du veta eller ändra?</h2><textarea name="fraga" rows="4" aria-labelledby="rf" aria-describedby="rf-svar" placeholder="Skriv din fråga här"></textarea><p class="liten" id="rf-svar" data-svarsrad role="alert"></p><div class="knappar"><button class="knapp">Skicka frågan</button><a class="knapp knapp--ram" href="tel:+46102657979">Ring 010-⁠265 79 79</a><button class="lank" type="button" data-stang>Stäng</button></div></form><div data-klar hidden><h2 tabindex="-1">Frågan är mottagen.</h2><p>Vi svarar dig. Tillägget ligger kvar.</p><button class="knapp" type="button" data-stang>Tillbaka till tillägget</button></div></dialog>
 <dialog id="ruta-avboj" aria-labelledby="rn"><form novalidate><h2 id="rn" tabindex="-1" autofocus>Vill du avböja tillägget?</h2><fieldset class="skal"><legend>Vill du berätta varför? Frivilligt.</legend><label><input type="radio" name="skal" value="pris"><span>Priset passade inte</span></label><label><input type="radio" name="skal" value="behov"><span>Vi behöver inte tillägget</span></label></fieldset><p class="liten" data-svarsrad role="alert"></p><div class="knappar"><button class="knapp knapp--ram">Avböj tillägget</button><button class="lank" type="button" data-stang>Nej, behåll det</button></div></form></dialog>
-<dialog id="ruta-angra" aria-labelledby="rg"><form novalidate><h2 id="rg" tabindex="-1" autofocus>Vill du ångra köpet?</h2><p>Tillägget avbokas direkt. Har vi hunnit börja betalar du för det som är gjort.</p><p class="liten" data-svarsrad role="alert"></p><div class="knappar"><button class="knapp knapp--ram">Ja, ångra köpet</button><button class="lank" type="button" data-stang>Nej, behåll det</button></div></form></dialog>
-<script type="application/json" id="offert">{"id":"tillagg","familj":"tillagg","offertnr":"2026-0644","kund":{"namn":"Anders","fornamn":"Anders"},"saljare":{"namn":null,"fornamn":null,"bild":null,"tel":"010-265 79 79","rad":"Har räknat på ditt jobb"},"rubrik":"Hej Anders, här kommer din tilläggsoffert","ingress":"I offerten ser du tydligt vad som ingår, priset för varje del och totalpriset längst ned. Inget arbete påbörjas förrän du har accepterat.","produkt":{"namn":"Ditt tillägg","bild":null,"fakta":[]},"valbart":false,"steg":[],"tjanster":[],"artiklar":[{"id":"perific-max","namn":"Perific lastbalansering, Perific Max","pris":2650,"brutto":5300,"avdrag":"gt","text":"Perific Max passar alla elmätare och kan dessutom styra laddningen efter din egen solelproduktion.","kraver":null,"bild":"assets/img/perific-max.webp","antal":1},{"id":"zaptec-chill","namn":"Zaptec Chill kabelhållare","pris":495,"brutto":990,"avdrag":"gt","text":"kabelhållare","kraver":null,"bild":"assets/img/kabelhallare.webp","antal":1},{"id":"rfid-5-pack","namn":"RFID-taggar, 5-pack","pris":450,"brutto":900,"avdrag":"gt","text":null,"kraver":null,"bild":"assets/img/rfid.webp","antal":1},{"id":"arbetstimme","namn":"Extra arbetstimme på plats","pris":850,"brutto":null,"avdrag":"rot","text":null,"kraver":null,"bild":null,"antal":2}],"ord":{"marke":{"gt":"Grön teknik-avdrag","rot":"ROT-avdrag","utan":"Utan avdrag"},"prisnot":{"gt":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan."},"rot":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan."},"utan":{"kort":"inkl. moms","hel":"inkl. moms."},"gt+rot":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdragen dras direkt på fakturan."},"gt+utan":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan. Rader utan avdrag är märkta."},"rot+utan":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan. Rader utan avdrag är märkta."},"gt+rot+utan":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdragen dras direkt på fakturan. Rader utan avdrag är märkta."}},"avdragGt":"50 % avdrag för grön teknik","attBetala":"Att betala","acceptera":"Acceptera tillägget","avboj":"Avböj tillägget","avbojFraga":"Vill du berätta varför? Frivilligt.","avbojSkal":[{"id":"pris","namn":"Priset passade inte"},{"id":"behov","namn":"Vi behöver inte tillägget"}],"tack":"Ditt tillägg är nu accepterat!","avbojd":"Tack, du har nu avböjt tillägget"},"ingar":["Perific lastbalansering, Perific Max","Zaptec Chill","RFID-taggar, 5-pack","Extra arbetstimme på plats"],"tillkomma":[],"villkor":["Läs våra köpvillkor"],"villkorLank":"https://ampy.se/kopvillkor","moder":{"typ":"laddbox","godkantPris":null},"rekommendera":null,"greenely":false,"pott":null,"personer":null,"varfor":"Huvudsäkringen klarar inte bil och spis samtidigt. Därför lastbalansering och två timmar till. Resten har du bett om.","forbered":null,"tillkommaIngress":null,"slug":"tillagg"}</script>
-<script src="a/tillagg.js?4adfdef5"></script>
+<dialog id="ruta-angra" aria-labelledby="rg"><form novalidate><h2 id="rg" tabindex="-1" autofocus>Vill du ångra tillägget?</h2><p><span>Ditt tillägg</span>, <span class="hel">offert 2026-0644</span>. <span class="hel">Beställt av Anders.</span></p><p>Har vi hunnit börja betalar du för det som är gjort. Du får ett kvitto på mejl eller sms.</p><p class="liten" data-svarsrad role="alert"></p><div class="knappar"><button class="knapp knapp--ram">Ja, ångra tillägget</button><button class="lank" type="button" data-stang>Nej, behåll det</button></div></form></dialog>
+<script type="application/json" id="offert">{"id":"tillagg","familj":"tillagg","offertnr":"2026-0644","prov":true,"steg":[],"tjanster":[],"ord":{"marke":{"gt":"Grön teknik-avdrag","rot":"ROT-avdrag","utan":"Utan avdrag"},"prisnot":{"gt":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan."},"rot":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan."},"utan":{"kort":"inkl. moms","hel":"inkl. moms."},"gt+rot":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdragen dras direkt på fakturan."},"gt+utan":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan. Rader utan avdrag är märkta."},"rot+utan":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdraget dras direkt på fakturan. Rader utan avdrag är märkta."},"gt+rot+utan":{"kort":"inkl. moms, efter skattereduktion","hel":"inkl. moms, efter skattereduktion. Avdragen dras direkt på fakturan. Rader utan avdrag är märkta."}},"avdragGt":"50 % avdrag för grön teknik","attBetala":"Att betala","acceptera":"Acceptera tillägget","avboj":"Avböj tillägget","avbojFraga":"Vill du berätta varför? Frivilligt.","avbojSkal":[{"id":"pris","namn":"Priset passade inte"},{"id":"behov","namn":"Vi behöver inte tillägget"}],"tack":"Ditt tillägg är nu accepterat!","avbojd":"Tack, du har nu avböjt tillägget"},"ingar":[],"greenely":false,"tillkomma":[],"artiklar":[{"id":"perific-max","namn":"Perific lastbalansering, Perific Max","pris":2650,"brutto":5300,"avdrag":"gt","text":"Perific Max passar alla elmätare och kan dessutom styra laddningen efter din egen solelproduktion.","kraver":null,"bild":"assets/img/perific-max.webp","antal":1},{"id":"zaptec-chill","namn":"Zaptec Chill kabelhållare","pris":495,"brutto":990,"avdrag":"gt","text":"kabelhållare","kraver":null,"bild":"assets/img/kabelhallare.webp","antal":1},{"id":"rfid-5-pack","namn":"RFID-taggar, 5-pack","pris":450,"brutto":900,"avdrag":"gt","text":null,"kraver":null,"bild":"bilder/laddbox/laddbrickor.webp","antal":1},{"id":"arbetstimme","namn":"Extra arbetstimme på plats","pris":850,"brutto":null,"avdrag":"rot","text":null,"kraver":null,"bild":null,"antal":2}],"moder":{"typ":"laddbox","godkantPris":null},"saljare":{"tel":"010-265 79 79"},"produkt":{"namn":"Ditt tillägg"}}</script>
+<script src="a/tillagg.js?c4c707ac" fetchpriority="high"></script>
 <script>if (!window.Offert && !document.documentElement.hasAttribute("data-fel")) document.documentElement.setAttribute("data-utan", "");</script>
 </body>
 </html>
