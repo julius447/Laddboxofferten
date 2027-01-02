@@ -57,10 +57,11 @@
   R.steg = function (D) {
     var S = {}; D.steg.forEach(function (s) { S[s.id] = s; if (s.typ === "antal") s.typ = "ett"; });
     if (D.tjanster && D.tjanster.length) S.tjanster = { id: "tjanster", typ: "flera", val: D.tjanster };
+    Object.defineProperty(S, "elavtal", { value: D.greenely ? !!D.greenely.forvald : null });
     return S;
   };
   R.forval = function (S) {
-    var v = { elavtal: false };
+    var v = { elavtal: S.elavtal === true };
     Object.keys(S).forEach(function (k) { var s = S[k]; v[k] = s.typ === "ett" ? String(s.forval != null ? s.forval : s.val[0].id) : kopia(s.forval || {}); });
     return v;
   };
@@ -69,7 +70,7 @@
     n = Math.floor(+n) || 0; return n < 1 ? 0 : Math.max(x.min || 1, Math.min(x.max || 1, n));
   };
   R.giltig = function (S, v) {
-    var ut = R.forval(S); ut.elavtal = !!v.elavtal;
+    var ut = R.forval(S); if (S.elavtal != null && v.elavtal != null) ut.elavtal = !!v.elavtal;
     Object.keys(S).forEach(function (k) {
       var s = S[k]; if (v[k] == null) return;
       if (s.typ === "ett") { if (!s.givet && finns(s, v[k])) ut[k] = String(v[k]); return; }
@@ -92,7 +93,7 @@
   };
   R.skriv = function (S, val) {
     var ut = []; Object.keys(S).forEach(function (k) { if (S[k].typ === "ett") ut.push(k + ":" + val[k]); else Object.keys(val[k] || {}).forEach(function (id) { ut.push(k + "." + id + ":" + val[k][id]); }); });
-    if (val.elavtal) ut.push("elavtal:1"); return ut.join(",");
+    if (val.elavtal) ut.push("elavtal:1"); else if (S.elavtal) ut.push("elavtal:0"); return ut.join(",");
   };
   R.okanda = function (S, text) {
     return String(text || "").split(",").filter(function (x) {
@@ -235,9 +236,9 @@
     return ut;
   };
   R.franKorg = function (C, S, k) {
-    if (!k) return {}; var v = {};
-    if (typeof k.val === "string") return R.las(S, k.val);
-    if (k.elavtal) v.elavtal = true;
+    if (!k) return { elavtal: false }; var v = {};
+    if (typeof k.val === "string") { v = R.las(S, k.val); if (v.elavtal == null) v.elavtal = !!k.elavtal; return v; }
+    v.elavtal = !!k.elavtal;
     function tal(x) { return x && typeof x === "object" ? x.varde : x; }
     function heter(x, o) { return !!x && !!x.etikett && String(o.etikett || o.id).toLowerCase() === String(x.etikett).toLowerCase(); }
     function ett(s, f) { var x = S[s] && finn(S[s].val, f); if (x) v[s] = String(x.id); }
@@ -282,8 +283,8 @@
     tillbaka: "Den här offerten gäller inte längre. Ring {tel} så hjälper vi dig.",
     besvarad: "Vi har redan fått ett svar på offerten. Sidan laddas om och visar det.",
     andrat: "Vi har redan fått ett svar på offerten, och det gäller. Ring {tel} om du vill ändra något.",
-    rabattNy: "Rabatten har ändrats, så köpet gick inte igenom. Läs raden om rabatten här ovanför och tryck på Bekräfta köp igen, eller ring {tel}.",
-    rabattBort: "Rabatten gäller inte längre, så köpet gick inte igenom. Vill du köpa ändå, tryck på Bekräfta köp igen. Har du en fråga, ring {tel}.",
+    rabattNy: "Rabatten har ändrats, så köpet gick inte igenom. Läs raden om rabatten här ovanför och tryck på Bekräfta igen, eller ring {tel}.",
+    rabattBort: "Rabatten gäller inte längre, så köpet gick inte igenom. Vill du köpa ändå, tryck på Bekräfta igen. Har du en fråga, ring {tel}.",
     visning: "Det här är en förhandsvisning, så inget skickades. Din egen offert öppnar du från vårt sms eller mejl.",
     bild: "Bilden gick inte att läsa. Prova en annan bild.",
     bildNat: "Bilden kunde inte skickas.",
@@ -391,9 +392,10 @@
   function hel(t) { return String(t).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) (kWh|kW|W|V|kr|st|mm|cm|m|meter|A|GHz|%|år|moduler|arbetsdagar|dagars?|timmar|timme)(?![\wåäö])/g, "$1\u00a0$2"); }
   function esc(s) { return hel(String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")); }
   function kopia(x) { return JSON.parse(JSON.stringify(x)); }
-  var steg = Val.steg(D), rena = Val.rena, q = new URLSearchParams(location.search), nyckel = (X ? X.nyckel : "offert3-" + D.offertnr) + "-" + D.id;
+  var steg = Val.steg(D), rena = Val.rena, q = new URLSearchParams(location.search), nyckel = (X ? X.nyckel : "offert3-" + D.offertnr + (steg.elavtal ? "-elavtal" : "")) + "-" + D.id;
   function finns(s, id) { return s.val.filter(function (x) { return String(x.id) === String(id); })[0]; }
   function skrivLank() { return Val.skriv(steg, val); }
+  function attMinnas() { var v = kopia(val); if (steg.elavtal == null) delete v.elavtal; return v; }
   var svarat = !!(X && X.besvarad), spar = {}; if (!svarat) try { spar = JSON.parse(localStorage.getItem(nyckel)) || {}; } catch (_) {}
   var lank = svarat ? "" : q.get("val") || PROV && q.get("v") || "", settLank = [].concat(spar.lankar || []), minns = !!spar.val && (!lank || settLank.indexOf(lank) >= 0);
   var val = Val.giltig(steg, X && X.sparat ? X.sparat(steg) : minns ? spar.val : lank ? Val.las(steg, lank) : {});
@@ -458,7 +460,7 @@
   var rost, klocka, tidiga = svarat ? [] : $$("input[type=radio]:checked").filter(function (e) { return !e.defaultChecked; });
   function ut(orsak) {
     berakna(); fyll();
-    if (orsak && !svarat) try { if (lank && settLank.indexOf(lank) < 0) settLank.push(lank); localStorage.setItem(nyckel, JSON.stringify({ lankar: settLank, val: val, undan: undan, innan: innan, iPaketet: iPaketet, eget: eget })); } catch (_) {}
+    if (orsak && !svarat) try { if (lank && settLank.indexOf(lank) < 0) settLank.push(lank); localStorage.setItem(nyckel, JSON.stringify({ lankar: settLank, val: attMinnas(), undan: undan, innan: innan, iPaketet: iPaketet, eget: eget })); } catch (_) {}
     lyss.forEach(function (f) { f(r, orsak); });
     if (orsak && rost) sagPris();
     passa(); listen();
